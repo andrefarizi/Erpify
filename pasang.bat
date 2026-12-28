@@ -6,9 +6,9 @@ if not exist .env copy .env.example .env >nul
 php artisan key:generate --no-interaction || goto gagal
 call npm install --no-audit --no-fund || goto gagal
 call npm run build || goto gagal
-php artisan erp:pasang --contoh || goto gagal
+php artisan erpify:pasang --contoh || goto gagal
 echo.
-echo Buka http://sistem_erp.test di browser, atau jalankan: php artisan serve
+echo Buka http://erpify.test di browser, atau jalankan: php artisan serve
 pause
 exit /b 0
 :gagal

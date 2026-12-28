@@ -1,8 +1,8 @@
 -- Memasang aturan, Row Level Security, dan hak akses ke tiap tabel.
 
 do $$ begin
-  if not exists (select from pg_roles where rolname = 'erp_app') then
-    create role erp_app nologin;
+  if not exists (select from pg_roles where rolname = 'erpify_app') then
+    create role erpify_app nologin;
   end if;
 end $$;
 
@@ -12,7 +12,7 @@ begin
   execute format('alter table %I enable row level security', t);
   execute format('create policy tenant on %I using (company_id = (select app_company_id()))', t);
   execute format('create trigger audit after insert or update or delete on %I for each row execute function write_audit()', t);
-  execute format('grant select, insert, update, delete on %I to erp_app', t);
+  execute format('grant select, insert, update, delete on %I to erpify_app', t);
 end $$;
 
 -- Panggil untuk setiap dokumen baru, setelah setup_tenant_table untuk kedua tabelnya.
@@ -31,7 +31,7 @@ select setup_tenant_table(t) from unnest(array[
   'goods_receipts', 'goods_receipt_lines', 'stock_adjustments', 'stock_adjustment_lines',
   'stock_transfers', 'stock_transfer_lines'
 ]) t;
-revoke update on product_units from erp_app;
+revoke update on product_units from erpify_app;
 
 select setup_document('purchase_requisitions', 'purchase_requisition_lines', 'PR');
 select setup_document('purchase_orders', 'purchase_order_lines', 'PO');
@@ -47,22 +47,22 @@ do $$ declare t text; begin
   foreach t in array array['audit_logs', 'journal_entries', 'journal_lines', 'stock_movements', 'stock_balances', 'document_sequences'] loop
     execute format('alter table %I enable row level security', t);
     execute format('create policy tenant on %I using (company_id = (select app_company_id()))', t);
-    execute format('grant select on %I to erp_app', t);
+    execute format('grant select on %I to erpify_app', t);
   end loop;
   foreach t in array array['audit_logs', 'journal_entries', 'journal_lines', 'stock_movements'] loop
     execute format('create trigger append_only before update or delete or truncate on %I for each statement execute function forbid_change()', t);
   end loop;
 end $$;
-grant insert on journal_entries, journal_lines to erp_app; -- untuk jurnal umum manual
+grant insert on journal_entries, journal_lines to erpify_app; -- untuk jurnal umum manual
 
 -- Company baru dibuat oleh pemilik database, bukan oleh aplikasi.
 alter table companies enable row level security;
 create policy tenant on companies using (id = (select app_company_id()));
 create trigger audit after insert or update or delete on companies for each row execute function write_audit();
 create trigger audit after insert or update or delete on users for each row execute function write_audit();
-grant select, update on companies to erp_app;
-grant select, insert, update on users to erp_app;
-grant select on permissions to erp_app;
+grant select, update on companies to erpify_app;
+grant select, insert, update on users to erpify_app;
+grant select on permissions to erpify_app;
 
 -- Supaya user bisa memilih perusahaan setelah login, sebelum app.company_id diisi.
 create policy own_membership on user_roles for select using (user_id = (select app_user_id()));

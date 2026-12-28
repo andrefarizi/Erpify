@@ -2,7 +2,7 @@
 -- Semua berkas di folder ini dijalankan berurutan oleh database/migrations.
 --
 -- Cara pakai dari aplikasi:
---   * Koneksi aplikasi memakai user yang menjadi anggota role erp_app, bukan pemilik tabel,
+--   * Koneksi aplikasi memakai user yang menjadi anggota role erpify_app, bukan pemilik tabel,
 --     supaya Row Level Security berlaku.
 --   * Awali setiap transaksi dengan baris ini, setelah memastikan user memang anggota company itu:
 --       select set_config('app.company_id', '1', true), set_config('app.user_id', '7', true);
