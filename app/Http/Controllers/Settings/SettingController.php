@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Settings;
+
+use App\Http\Controllers\Controller;
 
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -16,7 +18,7 @@ class SettingController extends Controller
     {
         Gate::authorize('users.manage');
 
-        return view('settings.users', [
+        return view('pages.settings.users', [
             'rows' => DB::table('user_roles as ur')->join('users as u', 'u.id', 'ur.user_id')->join('roles as r', 'r.id', 'ur.role_id')->leftJoin('branches as b', 'b.id', 'ur.branch_id')
                 ->orderBy('u.name')->get(['u.id', 'u.name', 'u.email', 'u.is_active', 'r.name as role', 'b.name as branch']),
             'roles' => DB::table('roles')->orderBy('name')->pluck('name', 'id'),
@@ -61,7 +63,7 @@ class SettingController extends Controller
         $roles = DB::table('roles')->orderBy('name')->get();
         $role = $roles->firstWhere('id', $request->integer('peran')) ?? $roles->first();
 
-        return view('settings.roles', compact('roles', 'role') + [
+        return view('pages.settings.roles', compact('roles', 'role') + [
             'codes' => DB::table('permissions')->orderBy('code')->pluck('code'),
             'granted' => $role ? DB::table('role_permissions')->where('role_id', $role->id)->pluck('permission_code')->all() : [],
         ]);

@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Stock;
+
+use App\Http\Controllers\Controller;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -23,7 +25,7 @@ class StockController extends Controller
             ->orderBy('p.name')->selectRaw('p.id, p.sku, p.name, p.min_stock, coalesce(s.qty, 0) as qty, coalesce(s.value, 0) as value')->paginate(15)->withQueryString();
         $balances = DB::table('stock_balances')->whereIn('product_id', $rows->pluck('id'))->whereIn('warehouse_id', $warehouses->keys())->get()->groupBy('product_id')->map->pluck('qty', 'warehouse_id');
 
-        return view('stock.index', compact('warehouses', 'rows', 'balances'));
+        return view('pages.stock.index', compact('warehouses', 'rows', 'balances'));
     }
 
     public function card(Request $request, int $id): View
@@ -37,6 +39,6 @@ class StockController extends Controller
             ->selectRaw('id, qty, value, moved_on, source_type, source_id, sum(qty) over (order by id) as balance')
             ->orderByDesc('id')->paginate(20)->withQueryString();
 
-        return view('stock.card', compact('product', 'warehouses', 'warehouse', 'balance', 'rows') + ['sources' => source_documents($rows->items())]);
+        return view('pages.stock.card', compact('product', 'warehouses', 'warehouse', 'balance', 'rows') + ['sources' => source_documents($rows->items())]);
     }
 }
