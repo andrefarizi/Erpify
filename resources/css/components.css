@@ -1,0 +1,62 @@
+@layer components {
+    .kartu {
+        @apply rounded-2xl border border-abu-200 bg-white shadow-[0_2px_10px_rgb(20_42_102/0.05)];
+    }
+    .tombol,
+    .tombol-utama,
+    .tombol-putih,
+    .tombol-merah,
+    .tombol-teks {
+        @apply inline-flex h-10 items-center justify-center gap-1.5 rounded-[10px] px-4 font-semibold whitespace-nowrap;
+    }
+    .tombol-utama {
+        @apply bg-brand-600 text-white hover:bg-brand-700;
+    }
+    .tombol-putih {
+        @apply border border-abu-300 bg-white hover:bg-abu-50;
+    }
+    .tombol-merah {
+        @apply bg-merah-700 text-white hover:bg-merah-800;
+    }
+    .tombol-teks {
+        @apply text-brand-600 hover:bg-abu-100;
+    }
+    .isian {
+        @apply h-10 w-full rounded-[10px] border border-abu-300 bg-white px-3 placeholder:text-abu-500 focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600 aria-invalid:border-merah-700;
+    }
+    .tabel {
+        @apply w-full;
+    }
+    .tabel th {
+        @apply h-10 bg-abu-50 px-3 text-left text-[11px] font-semibold whitespace-nowrap text-abu-500 first:rounded-l-[10px] last:rounded-r-[10px];
+    }
+    .tabel td {
+        @apply h-[52px] border-b border-abu-200 px-3 py-2;
+    }
+    .tabel td:first-child {
+        min-width: 10rem;
+    }
+    .tabel tbody tr:last-child td {
+        @apply border-b-0;
+    }
+    .tabel tfoot td {
+        @apply border-t border-b-0 border-abu-300 font-semibold;
+    }
+    .tabel .angka {
+        @apply text-right whitespace-nowrap;
+    }
+    /* Menu samping */
+    .menu-modul,
+    .menu-isi {
+        @apply flex items-center rounded-[10px] hover:bg-abu-50 aria-[current=page]:bg-brand-50 aria-[current=page]:font-semibold aria-[current=page]:text-brand-600;
+    }
+    .menu-modul {
+        @apply h-10 gap-3 px-3 font-semibold text-abu-600;
+    }
+    .menu-buka {
+        @apply text-abu-900;
+    }
+    .menu-isi {
+        @apply h-9 pl-11 text-abu-600;
+    }
+}

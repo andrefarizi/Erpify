@@ -1,0 +1,23 @@
+@layer base {
+    body {
+        @apply bg-abu-50 text-[13px]/5 text-abu-900 antialiased;
+        font-variant-numeric: tabular-nums;
+    }
+    h1 {
+        @apply text-[26px]/[34px] font-bold tracking-tight;
+    }
+    h2 {
+        @apply text-[17px]/6 font-semibold tracking-tight;
+    }
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-brand-600;
+    }
+    a,
+    button,
+    summary {
+        @apply cursor-pointer;
+    }
+    dialog::backdrop {
+        background: rgb(20 42 102 / 0.55);
+    }
+}

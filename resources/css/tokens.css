@@ -1,0 +1,31 @@
+/* Nilai diambil dari halaman Fondasi di Figma. */
+@theme {
+    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-brand-50: #eff4ff;
+    --color-brand-100: #bcd0ff;
+    --color-brand-500: #3a6cf4;
+    --color-brand-600: #2a5be0;
+    --color-brand-700: #2149b8;
+    --color-abu-50: #f5f7fa;
+    --color-abu-100: #edf0f5;
+    --color-abu-200: #e4e9f0;
+    --color-abu-300: #cbd3de;
+    --color-abu-400: #8a95a6;
+    --color-abu-500: #677489;
+    --color-abu-600: #4a5669;
+    --color-abu-900: #141b2a;
+    --color-hijau-50: #e6f7ee;
+    --color-hijau-500: #1c9a68;
+    --color-hijau-700: #14713f;
+    --color-kuning-50: #fff4dc;
+    --color-kuning-700: #8f5500;
+    --color-merah-50: #feecec;
+    --color-merah-700: #c5302a;
+    --color-merah-800: #9e241f;
+    --color-modul-kuning: #f2b01e;
+    --color-modul-hijau: #27b67a;
+    --color-modul-merah-muda: #ef5f98;
+    --color-modul-biru: #3b8cf6;
+    --color-modul-oranye: #f5853f;
+    --color-modul-abu: #a9b4c3;
+}
