@@ -1,30 +1,22 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Dashboard;
 
+use App\Documents\Inbox;
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function __invoke(Request $request): View
+    public function __invoke(Request $request, Inbox $inbox): View
     {
         $branch = session('branch_id');
-        $waiting = collect();
-        foreach (config('documents') as $type => $doc) {
-            if (Gate::allows("{$doc['table']}.approve")) {
-                $waiting = $waiting->concat(DB::table("{$doc['table']} as d")->where('d.branch_id', $branch)
-                    ->when($doc['flow'] === 'approval', fn ($q) => $q->where('d.status', 'submitted')->where('d.created_by', '<>', $request->user()->id), fn ($q) => $q->where('d.status', 'draft'))
-                    ->selectRaw("d.id, d.number, d.created_at, {$doc['party']} as party, {$doc['total']} as total")->orderBy('d.id')->limit(5)->get()
-                    ->each(fn ($d) => $d->type = $type));
-            }
-        }
         $stock = DB::table('stock_balances as s')->join('warehouses as w', 'w.id', 's.warehouse_id')->where('w.branch_id', $branch);
 
-        return view('home', [
-            'waiting' => $waiting->sortBy('created_at')->take(8),
+        return view('pages.dashboard.home', [
+            'waiting' => $inbox->waiting($request->user()->id),
             'value' => (clone $stock)->sum('s.value'),
             'toReceive' => DB::table('purchase_orders')->where(['branch_id' => $branch, 'status' => 'approved'])
                 ->whereExists(fn ($q) => $q->from('purchase_order_lines as l')->whereColumn('l.doc_id', 'purchase_orders.id')
