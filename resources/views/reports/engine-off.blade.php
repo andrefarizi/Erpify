@@ -1,1 +1,0 @@
-<x-alert tone="warning" title="Mesin hitung belum berjalan">Jalankan <code class="font-semibold">cargo run --release</code> di folder <code class="font-semibold">engine</code>, lalu muat ulang halaman ini.</x-alert>
