@@ -1,9 +1,115 @@
+@import '@fontsource-variable/plus-jakarta-sans';
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../../config/documents.php';
 
+/* Nilai diambil dari halaman Fondasi di Figma. */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-brand-50: #eff4ff;
+    --color-brand-600: #2a5be0;
+    --color-brand-700: #2149b8;
+    --color-abu-50: #f5f7fa;
+    --color-abu-100: #edf0f5;
+    --color-abu-200: #e4e9f0;
+    --color-abu-300: #cbd3de;
+    --color-abu-400: #8a95a6;
+    --color-abu-500: #677489;
+    --color-abu-600: #4a5669;
+    --color-abu-900: #141b2a;
+    --color-hijau-50: #e6f7ee;
+    --color-hijau-500: #1c9a68;
+    --color-hijau-700: #14713f;
+    --color-kuning-50: #fff4dc;
+    --color-kuning-700: #8f5500;
+    --color-merah-50: #feecec;
+    --color-merah-700: #c5302a;
+    --color-merah-800: #9e241f;
+    --color-modul-pembelian: #f2b01e;
+    --color-modul-gudang: #27b67a;
+    --color-modul-keuangan: #3b8cf6;
+}
+
+@layer base {
+    body {
+        @apply bg-abu-50 text-[13px]/5 text-abu-900 antialiased;
+        font-variant-numeric: tabular-nums;
+    }
+    h1 {
+        @apply text-[26px]/[34px] font-bold tracking-tight;
+    }
+    h2 {
+        @apply text-[17px]/6 font-semibold tracking-tight;
+    }
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-brand-600;
+    }
+    a,
+    button,
+    summary {
+        @apply cursor-pointer;
+    }
+    dialog::backdrop {
+        background: rgb(20 42 102 / 0.55);
+    }
+}
+
+@layer components {
+    .kartu {
+        @apply rounded-2xl border border-abu-200 bg-white shadow-[0_2px_10px_rgb(20_42_102/0.05)];
+    }
+    .tombol,
+    .tombol-utama,
+    .tombol-putih,
+    .tombol-merah,
+    .tombol-teks {
+        @apply inline-flex h-10 items-center justify-center gap-1.5 rounded-[10px] px-4 font-semibold whitespace-nowrap;
+    }
+    .tombol-utama {
+        @apply bg-brand-600 text-white hover:bg-brand-700;
+    }
+    .tombol-putih {
+        @apply border border-abu-300 bg-white hover:bg-abu-50;
+    }
+    .tombol-merah {
+        @apply bg-merah-700 text-white hover:bg-merah-800;
+    }
+    .tombol-teks {
+        @apply text-brand-600 hover:bg-abu-100;
+    }
+    .isian {
+        @apply h-10 w-full rounded-[10px] border border-abu-300 bg-white px-3 placeholder:text-abu-500 focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600 aria-invalid:border-merah-700;
+    }
+    .tabel {
+        @apply w-full;
+    }
+    .tabel th {
+        @apply h-10 bg-abu-50 px-3 text-left text-[11px] font-semibold whitespace-nowrap text-abu-500 first:rounded-l-[10px] last:rounded-r-[10px];
+    }
+    .tabel td {
+        @apply h-[52px] border-b border-abu-200 px-3 py-2;
+    }
+    .tabel tbody tr:last-child td {
+        @apply border-b-0;
+    }
+    .tabel tfoot td {
+        @apply border-t border-b-0 border-abu-300 font-semibold;
+    }
+    .tabel .angka {
+        @apply text-right whitespace-nowrap;
+    }
+}
+
+@media print {
+    .tak-cetak {
+        display: none !important;
+    }
+    body {
+        background: white;
+    }
+    .kartu {
+        border: 0;
+        box-shadow: none;
+    }
 }
