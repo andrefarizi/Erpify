@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Menguji erp.sql di database sementara. Jalankan: ./test.sh
+# Menguji semua berkas .sql di folder ini di database sementara. Jalankan: ./test.sh
 # Butuh psql yang bisa masuk sebagai superuser (atur lewat PGHOST, PGUSER, dan seterusnya bila perlu).
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -9,7 +9,7 @@ createdb "$PGDATABASE"
 trap 'dropdb --force "$PGDATABASE"' EXIT
 sql() { psql -X -q -o /dev/null -v ON_ERROR_STOP=1 "$@"; }
 
-sql -f erp.sql
+cat [0-9]*.sql | sql -1
 sql <<'SQL'
 -- Dijalankan sebagai pemilik: dua perusahaan untuk menguji isolasi data.
 insert into companies (code, name) values ('A', 'PT A'), ('B', 'PT B');

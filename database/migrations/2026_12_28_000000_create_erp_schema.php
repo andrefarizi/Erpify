@@ -5,8 +5,6 @@ use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
-    public $withinTransaction = false; // erp.sql punya begin dan commit sendiri
-
     public function up(): void
     {
         $app = config('database.connections.pgsql');
@@ -24,7 +22,9 @@ return new class extends Migration
               drop type if exists doc_status, account_type cascade;
             end $$;
             SQL);
-        DB::unprepared(file_get_contents(database_path('schema/erp.sql')));
+        foreach (glob(database_path('schema/0[1-8]_*.sql')) as $file) {
+            DB::unprepared(file_get_contents($file));
+        }
 
         $user = '"'.str_replace('"', '""', $app['username']).'"';
         $verb = DB::scalar('select 1 from pg_roles where rolname = ?', [$app['username']]) ? 'alter' : 'create';
