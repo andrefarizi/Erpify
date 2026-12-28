@@ -1,0 +1,14 @@
+[package]
+name = "erp-engine"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+
+[dependencies]
+axum = "0.8"
+chrono = { version = "0.4", default-features = false, features = ["serde", "clock"] }
+rust_decimal = { version = "1", features = ["db-tokio-postgres", "serde-float"] }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal"] }
+tokio-postgres = { version = "0.7", features = ["with-chrono-0_4"] }
