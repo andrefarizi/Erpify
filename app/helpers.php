@@ -1,6 +1,8 @@
 <?php
 
+use App\Support\Modules;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 
 function rupiah(string|float|int|null $n): string
 {
@@ -21,10 +23,10 @@ function tanggal(?string $date, string $format = 'j M Y'): string
 /** Nomor dan jenis dokumen asal untuk baris yang punya source_type dan source_id. */
 function source_documents(array $rows): array
 {
-    $types = array_column(array_map(fn ($type, $doc) => [$doc['table'], $type], array_keys(config('documents')), config('documents')), 1, 0);
+    $types = array_flip(array_map(fn ($doc) => $doc->table, array_filter(Modules::documents(), fn ($doc) => ! $doc->isRecord)));
     $found = [];
     foreach (collect($rows)->whereNotNull('source_type')->groupBy('source_type') as $table => $group) {
-        foreach (Illuminate\Support\Facades\DB::table($table)->whereIn('id', $group->pluck('source_id'))->pluck('number', 'id') as $id => $number) {
+        foreach (DB::table($table)->whereIn('id', $group->pluck('source_id'))->pluck('number', 'id') as $id => $number) {
             $found["$table:$id"] = ['type' => $types[$table], 'id' => $id, 'number' => $number];
         }
     }
