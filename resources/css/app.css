@@ -90,6 +90,9 @@
     .tabel td {
         @apply h-[52px] border-b border-abu-200 px-3 py-2;
     }
+    .tabel td:first-child {
+        min-width: 10rem;
+    }
     .tabel tbody tr:last-child td {
         @apply border-b-0;
     }
