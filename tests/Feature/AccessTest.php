@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use App\Support\Modules;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
@@ -27,15 +28,15 @@ class AccessTest extends TestCase
         $id = fn (string $table) => DB::table($table)->value('id');
         $this->as('hendra');
         $urls = ['/', '/stok', '/stok?q=kopi&menipis=1', '/stok/'.$id('products'), '/umur-stok', '/jurnal', '/jurnal/'.$id('journal_entries'), '/neraca-saldo', '/pemeriksaan-data', '/riwayat', '/pengguna', '/hak-akses', '/dokumen/penyesuaian/'.$id('stock_adjustments')];
-        foreach (array_keys(config('documents')) as $type) {
+        foreach (Modules::documents() as $type => $doc) {
             array_push($urls, "/dokumen/$type", "/dokumen/$type?q=100%25&status=draft", "/dokumen/$type/buat");
         }
-        foreach (config('masters') as $type => $master) {
-            array_push($urls, "/data/$type", "/data/$type?q=a", "/data/$type/tambah", "/data/$type/".$id($master['table']));
+        foreach (Modules::masters() as $type => $master) {
+            array_push($urls, "/data/$type", "/data/$type?q=a", "/data/$type/tambah", "/data/$type/".DB::table($master->table)->where($master->where())->value('id'));
         }
+        array_push($urls, '/persetujuan', '/cari', '/cari?q=kopi', '/cari?q=%25', '/modul', '/kasir', ...array_map(fn ($m) => "/modul/$m", array_keys(Modules::all())));
         foreach ($urls as $url) {
-            $status = $this->as('hendra')->get($url)->status();
-            $this->assertContains($status, str_contains($url, '/data/pelanggan/') ? [200, 404] : [200], $url);
+            $this->assertSame(200, $this->as('hendra')->get($url)->status(), $url);
         }
     }
 
@@ -46,7 +47,11 @@ class AccessTest extends TestCase
         $this->as('sari')->get('/data/produk/tambah')->assertForbidden();
         $this->as('sari')->get('/dokumen/penyesuaian')->assertForbidden();
         $this->as('rina')->get('/dokumen/transfer/buat')->assertForbidden();
-        $this->as('sari')->get('/')->assertOk()->assertDontSee('Neraca saldo');
+        $this->as('sari')->get('/modul/keuangan')->assertOk()->assertDontSee('Neraca saldo');
+        $this->as('putri')->get('/modul/keuangan')->assertForbidden();
+        $this->as('putri')->get('/dokumen/faktur')->assertForbidden();
+        $this->as('putri')->get('/data/kendaraan')->assertForbidden();
+        $this->as('putri')->get('/cari?q=INV')->assertOk()->assertDontSee('INV/MDN');
         // cabang yang bukan haknya
         $this->as('sari', 'Pematangsiantar')->get('/')->assertRedirect('/cabang');
     }
@@ -77,8 +82,8 @@ class AccessTest extends TestCase
         $this->as('tio')->get('/stok')->assertForbidden();
 
         $unit = DB::table('units')->where('code', 'PCS')->value('id');
-        $this->as('hendra')->from('/x')->post('/data/produk', ['sku' => 'KOP-250', 'name' => 'Ganda', 'min_stock' => 0, 'unit_id' => $unit])->assertSessionHasErrors('aturan');
-        $this->as('hendra')->post('/data/produk', ['sku' => 'TEH-100', 'name' => '<script>alert(1)</script>', 'min_stock' => 0, 'is_active' => 1, 'unit_id' => $unit])->assertSessionHasNoErrors();
+        $this->as('hendra')->from('/x')->post('/data/produk', ['sku' => 'KOP-250', 'name' => 'Ganda', 'min_stock' => 0, 'price' => 1000, 'unit_id' => $unit])->assertSessionHasErrors('aturan');
+        $this->as('hendra')->post('/data/produk', ['sku' => 'TEH-100', 'name' => '<script>alert(1)</script>', 'min_stock' => 0, 'price' => 1000, 'is_active' => 1, 'unit_id' => $unit])->assertSessionHasNoErrors();
         $this->as('hendra')->get('/data/produk')->assertDontSee('<script>alert(1)', false);
         $this->as('hendra')->get('/dokumen/pesanan/buat')->assertDontSee('<script>alert(1)', false);
         $id = DB::table('products')->where('sku', 'TEH-100')->value('id');

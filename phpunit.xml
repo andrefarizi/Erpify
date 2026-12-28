@@ -8,7 +8,8 @@
         <env name="APP_ENV" value="testing"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="CACHE_STORE" value="array"/>
-        <env name="DB_DATABASE" value="sistem_erp_test"/>
+        <env name="DB_DATABASE" value="erpify_test"/>
+        <env name="ENGINE_URL" value="http://127.0.0.1:9"/>
         <env name="SESSION_DRIVER" value="array"/>
     </php>
 </phpunit>
