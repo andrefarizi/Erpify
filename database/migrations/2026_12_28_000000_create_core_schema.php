@@ -29,6 +29,6 @@ return new class extends Migration
         $user = '"'.str_replace('"', '""', $app['username']).'"';
         $verb = DB::scalar('select 1 from pg_roles where rolname = ?', [$app['username']]) ? 'alter' : 'create';
         DB::unprepared("$verb role $user login password ".DB::getPdo()->quote($app['password']));
-        DB::unprepared("grant erp_app to $user");
+        DB::unprepared("grant erpify_app to $user");
     }
 };
