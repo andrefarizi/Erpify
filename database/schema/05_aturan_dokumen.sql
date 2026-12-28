@@ -16,7 +16,7 @@ begin
   return format('%s/%s/%s/%s', p_type, b.code, v_period, lpad(n::text, greatest(5, length(n::text)), '0'));
 end $$;
 
--- Argumen trigger: prefix nomor, tabel baris.
+-- Argumen trigger: prefix nomor, tabel baris. Tabel yang punya kolom prefix memakai isi kolom itu.
 create or replace function guard_document() returns trigger language plpgsql as $$
 declare
   has_lines boolean;
@@ -50,7 +50,7 @@ begin
 
   if format('%s>%s', old.status, new.status) <> all (array[
     'draft>submitted', 'submitted>draft', 'submitted>approved', 'submitted>rejected', 'approved>void',
-    'draft>posted', 'posted>void'
+    'draft>posted', 'approved>posted', 'posted>void'
   ]) then
     raise exception 'Status dokumen tidak bisa berubah dari % ke %', old.status, new.status;
   end if;
@@ -64,10 +64,10 @@ begin
 
   execute format('select exists (select from %I where doc_id = $1)', tg_argv[1]) into has_lines using new.id;
   if not has_lines then
-    raise exception 'Dokumen belum punya baris barang';
+    raise exception 'Dokumen belum punya baris';
   end if;
   -- Nomor baru dipakai saat keluar dari draft, jadi draft yang dihapus tidak membuat nomor bolong.
-  new.number := coalesce(new.number, next_number(new.branch_id, tg_argv[0], new.doc_date));
+  new.number := coalesce(new.number, next_number(new.branch_id, coalesce(to_jsonb(new)->>'prefix', tg_argv[0]), new.doc_date));
   return new;
 end $$;
 

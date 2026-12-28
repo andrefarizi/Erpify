@@ -3,7 +3,7 @@
 # Butuh psql yang bisa masuk sebagai superuser (atur lewat PGHOST, PGUSER, dan seterusnya bila perlu).
 set -euo pipefail
 cd "$(dirname "$0")"
-export PGDATABASE=erp_schema_test PGOPTIONS='-c client_min_messages=warning'
+export PGDATABASE=erpify_schema_test PGOPTIONS='-c client_min_messages=warning'
 dropdb --if-exists --force "$PGDATABASE"
 createdb "$PGDATABASE"
 trap 'dropdb --force "$PGDATABASE"' EXIT
@@ -37,7 +37,7 @@ end $$;
 SQL
 
 # Semua uji di bawah berjalan sebagai aplikasi, user 1 di perusahaan 1.
-as_app="set role erp_app; select set_config('app.company_id', '1', false), set_config('app.user_id', '1', false) \\g /dev/null"
+as_app="set role erpify_app; select set_config('app.company_id', '1', false), set_config('app.user_id', '1', false) \\g /dev/null"
 
 sql <<SQL
 $as_app
@@ -197,6 +197,23 @@ for id in $(seq 2 41); do
 done
 wait
 [ ! -s "$out" ] || { cat "$out"; exit 1; }
+
+# Dokumen umum memakai prefix sendiri dan mengikuti aturan status yang sama.
+sql <<SQL
+$as_app
+insert into records (branch_id, type, prefix, doc_date, party) values (1, 'tiket', 'TK', '2026-12-12', 'Toko A'), (1, 'bbm', 'BM', '2026-12-12', 'BK 1');
+select expect_error('update records set status = ''submitted'' where id = 1', 'belum punya baris');
+insert into record_lines (doc_id, data) values (1, '{}'), (2, '{}');
+update records set status = 'submitted';
+select expect_eq('nomor per jenis', (select string_agg(number, ' ' order by id) from records), 'TK/MDN/2026/12/00001 BM/MDN/2026/12/00001');
+select expect_error('update records set status = ''posted'' where id = 1', 'tidak bisa berubah');
+update records set status = 'approved' where id = 1;
+update records set status = 'posted' where id = 1;
+select expect_error('update records set party = ''x'' where id = 1', 'tidak bisa diedit');
+select expect_error('delete from record_lines where doc_id = 1', 'masih draft');
+select set_config('app.company_id', '2', false) \\g /dev/null
+select expect_eq('dokumen umum terpisah per perusahaan', (select count(*) from records), 0::bigint);
+SQL
 
 # Enam penerimaan penuh untuk satu PO, dibuat dan diposting sekaligus: tepat satu yang berhasil, tanpa deadlock.
 sql <<SQL
