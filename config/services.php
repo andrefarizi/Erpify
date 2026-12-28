@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    // Layanan Rust untuk laporan yang berat dihitung
+    'engine' => [
+        'url' => env('ENGINE_URL', 'http://127.0.0.1:4100'),
+        'token' => env('ENGINE_TOKEN'),
+    ],
+
 ];
