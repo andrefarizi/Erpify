@@ -1,10 +1,11 @@
 <?php
 
+use App\Support\Modules;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
-Artisan::command('erp:pasang {--contoh : Isi data contoh}', function () {
+Artisan::command('erpify:pasang {--contoh : Isi data contoh}', function () {
     if (! extension_loaded('pdo_pgsql')) {
         $this->error('Ekstensi PHP pdo_pgsql belum aktif. Di Laragon: menu PHP, Extensions, centang pdo_pgsql dan pgsql, lalu ulangi.');
 
@@ -41,6 +42,7 @@ Artisan::command('erp:pasang {--contoh : Isi data contoh}', function () {
     DB::purge('pgsql_owner');
     config(['database.connections.pgsql_owner' => ['password' => $password] + $owner, 'database.connections.pgsql.password' => $values['DB_PASSWORD'] ?? config('database.connections.pgsql.password')]);
     $this->call('migrate', ['--database' => 'pgsql_owner', '--force' => true]);
+    Modules::syncPermissions('pgsql_owner');
     if ($this->option('contoh') && ! DB::connection('pgsql_owner')->table('companies')->exists()) {
         $this->call('db:seed', ['--database' => 'pgsql_owner', '--force' => true]);
     }
