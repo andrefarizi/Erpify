@@ -599,7 +599,7 @@ begin
   if new.qty < 0 then
     if bal.qty + new.qty < 0 then
       raise exception 'Stok % tidak cukup: tersedia %, diminta %',
-        (select sku from products where id = new.product_id), bal.qty, -new.qty;
+        (select sku from products where id = new.product_id), trim_scale(bal.qty), trim_scale(-new.qty);
     end if;
     -- Saat stok habis, seluruh sisa nilai ikut keluar supaya tidak tertinggal selisih pembulatan.
     new.value := case when bal.qty + new.qty = 0 then -bal.value else round(bal.value * new.qty / bal.qty, 2) end;
