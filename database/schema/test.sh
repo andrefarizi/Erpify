@@ -198,6 +198,28 @@ done
 wait
 [ ! -s "$out" ] || { cat "$out"; exit 1; }
 
+# Enam penerimaan penuh untuk satu PO, dibuat dan diposting sekaligus: tepat satu yang berhasil, tanpa deadlock.
+sql <<SQL
+$as_app
+insert into purchase_orders (branch_id, doc_date, vendor_id) select 1, '2026-12-12', id from partners where code = 'V1';
+insert into purchase_order_lines (doc_id, product_id, unit_id, qty, unit_price) select max(id), 1, 1, 10, 1000 from purchase_orders;
+update purchase_orders set status = 'submitted' where id = (select max(id) from purchase_orders);
+update purchase_orders set status = 'approved' where id = (select max(id) from purchase_orders);
+SQL
+for _ in $(seq 6); do
+  sql >/dev/null 2>>"$out" <<SQL &
+begin;
+$as_app
+insert into goods_receipts (branch_id, doc_date, po_id, warehouse_id) select 1, '2026-12-13', max(id), 1 from purchase_orders returning id \\gset
+insert into goods_receipt_lines (doc_id, po_line_id, qty) select :id, max(id), 10 from purchase_order_lines;
+select pg_sleep(0.5);
+update goods_receipts set status = 'posted' where id = :id;
+commit;
+SQL
+done
+wait
+[ "$(grep -c 'melebihi jumlah di PO' "$out")" = 5 ] && ! grep -q deadlock "$out" || { cat "$out"; exit 1; }
+
 # Pemeriksaan akhir: ringkasan stok = mutasi, dan nilai stok = akun persediaan di jurnal.
 sql <<'SQL'
 select expect_eq('stok rebutan habis', (select (qty, value)::text from stock_balances where product_id = 3), '(0.0000,0.00)');

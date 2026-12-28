@@ -664,7 +664,8 @@ declare
 begin
   if new.status = 'posted' then
     -- Kunci PO supaya dua penerimaan bersamaan tidak melebihi pesanan.
-    perform from purchase_orders where id = new.po_id and status = 'approved' for update;
+    -- NO KEY: baris PO sudah dipegang foreign key, FOR UPDATE penuh akan membuat keduanya deadlock.
+    perform from purchase_orders where id = new.po_id and status = 'approved' for no key update;
     if not found then
       raise exception 'PO belum disetujui atau sudah dibatalkan';
     end if;
