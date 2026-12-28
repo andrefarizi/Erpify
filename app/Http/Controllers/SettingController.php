@@ -29,7 +29,7 @@ class SettingController extends Controller
         Gate::authorize('users.manage');
         $data = $request->validate([
             'name' => 'required|string|max:100', 'email' => 'required|email|max:150', 'password' => ['required', Password::min(10)->letters()->numbers()],
-            'role_id' => 'required|exists:roles,id', 'branch_id' => 'nullable|exists:branches,id',
+            'role_id' => 'bail|required|integer|exists:roles,id', 'branch_id' => 'bail|nullable|integer|exists:branches,id',
         ], attributes: ['name' => 'nama', 'password' => 'kata sandi', 'role_id' => 'peran', 'branch_id' => 'cabang']);
         if (User::whereRaw('lower(email) = ?', [mb_strtolower($data['email'])])->exists()) {
             return back()->withInput()->withErrors(['email' => 'Email ini sudah terdaftar.']);

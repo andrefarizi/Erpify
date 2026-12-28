@@ -61,7 +61,7 @@ class MasterController extends Controller
     {
         $this->authorized('produk');
         DB::table('products')->find($id) ?? abort(404);
-        $data = $request->validate(['unit_id' => 'required|exists:units,id', 'factor' => 'required|numeric|gt:0|max:999999|not_in:1'], attributes: ['unit_id' => 'satuan', 'factor' => 'isi']);
+        $data = $request->validate(['unit_id' => 'bail|required|integer|exists:units,id', 'factor' => 'required|numeric|gt:0|max:999999|not_in:1'], attributes: ['unit_id' => 'satuan', 'factor' => 'isi']);
         DB::table('product_units')->insert($data + ['product_id' => $id]);
 
         return back()->with('ok', 'Satuan ditambahkan.');
@@ -90,7 +90,7 @@ class MasterController extends Controller
             }
         }
         if ($type === 'produk' && ! $id) {
-            $request->validate(['unit_id' => 'required|exists:units,id'], attributes: ['unit_id' => 'satuan dasar']);
+            $request->validate(['unit_id' => 'bail|required|integer|exists:units,id'], attributes: ['unit_id' => 'satuan dasar']);
         }
 
         return $request->validate($rules, attributes: array_map(lcfirst(...), $labels));

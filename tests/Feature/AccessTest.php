@@ -84,4 +84,22 @@ class AccessTest extends TestCase
         $id = DB::table('products')->where('sku', 'TEH-100')->value('id');
         $this->as('hendra')->post("/data/produk/$id/satuan", ['unit_id' => DB::table('units')->where('code', 'DUS12')->value('id'), 'factor' => 12])->assertSessionHasNoErrors();
     }
+
+    public function test_alamat_dan_isian_ngawur_tidak_membuat_error(): void
+    {
+        $this->as('hendra');
+        foreach (['/dokumen/pesanan?q[]=1', '/dokumen/pesanan?status[]=1', '/stok?q[]=1', '/data/produk?q[]=1', '/dokumen/pesanan?page=-5'] as $url) {
+            $this->get($url)->assertOk();
+        }
+        $this->get('/dokumen/pesanan/99999999999999999999')->assertNotFound();
+        $this->get('/neraca-saldo?sampai=abc')->assertRedirect();
+
+        $line = ['product_id' => 1, 'unit_id' => 1, 'qty' => 1];
+        foreach ([['product_id' => ['1']], ['product_id' => '99999999999999999999'], ['qty' => 0], ['qty' => '1e30'], ['qty' => 'abc']] as $bad) {
+            $this->post('/dokumen/permintaan', ['doc_date' => today()->toDateString(), 'note' => 'x', 'lines' => [$bad + $line]])->assertSessionHasErrors('lines.0.'.key($bad));
+        }
+        foreach (['1900-01-01', '9999-12-31', 'besok'] as $date) {
+            $this->post('/dokumen/permintaan', ['doc_date' => $date, 'note' => 'x', 'lines' => [$line]])->assertSessionHasErrors('doc_date');
+        }
+    }
 }

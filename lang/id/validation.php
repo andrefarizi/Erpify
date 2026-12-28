@@ -2,6 +2,9 @@
 
 return [
     'array' => ':Attribute tidak valid.',
+    'after' => ':Attribute terlalu lama. Periksa tahunnya.',
+    'date_format' => ':Attribute tidak dikenali.',
+    'integer' => 'Pilih :attribute dari daftar.',
     'before_or_equal' => ':Attribute tidak boleh melewati hari ini.',
     'boolean' => ':Attribute tidak valid.',
     'date' => ':Attribute bukan tanggal yang benar.',

@@ -187,19 +187,19 @@ class DocumentController extends Controller
         if ($request->input('aksi') === 'ajukan' && $doc->flow === 'posting') {
             Gate::authorize("$doc->table.approve");
         }
-        $rules = ['doc_date' => 'required|date|before_or_equal:today', 'lines' => 'required|array|min:1|max:200'];
+        $rules = ['doc_date' => 'required|date_format:Y-m-d|after:2000-01-01|before_or_equal:today', 'lines' => 'required|array|min:1|max:200'];
         foreach ($doc->fields as $name => [, , $rule]) {
             $rules[$name] = $rule;
         }
         $max = 'numeric|max:99999999999';
         $line = [
-            'product_id' => 'required|exists:products,id', 'unit_id' => 'required|exists:product_units,unit_id',
+            'product_id' => 'bail|required|integer|exists:products,id', 'unit_id' => 'bail|required|integer|exists:product_units,unit_id',
             'qty' => $type === 'penyesuaian' ? "required|$max|min:-99999999999|not_in:0" : "required|$max|gt:0",
-            'unit_price' => "required|$max|min:0", 'value' => "nullable|$max|min:0", 'po_line_id' => 'required|exists:purchase_order_lines,id',
+            'unit_price' => "required|$max|min:0", 'value' => "nullable|$max|min:0", 'po_line_id' => 'bail|required|integer|exists:purchase_order_lines,id',
         ];
         $lines = (array) $request->input('lines', []);
         if ($type === 'penerimaan') {
-            $rules['po_id'] = 'required|exists:purchase_orders,id';
+            $rules['po_id'] = 'bail|required|integer|exists:purchase_orders,id';
             $lines = array_filter($lines, fn ($l) => (float) ($l['qty'] ?? 0) !== 0.0); // barang yang belum datang dilewati
         }
         $request->merge(['lines' => array_values($lines)]);
@@ -207,7 +207,7 @@ class DocumentController extends Controller
             $rules["lines.*.$name"] = $line[$name];
         }
         if ($type === 'pesanan') {
-            $rules['lines.*.requisition_line_id'] = 'nullable|exists:purchase_requisition_lines,id';
+            $rules['lines.*.requisition_line_id'] = 'bail|nullable|integer|exists:purchase_requisition_lines,id';
         }
         $labels = ['doc_date' => 'tanggal', 'lines' => 'barang', 'lines.*.product_id' => 'barang', 'lines.*.unit_id' => 'satuan', 'lines.*.qty' => 'jumlah', 'lines.*.unit_price' => 'harga', 'lines.*.value' => 'nilai'];
         foreach ($doc->fields as $name => [$label]) {

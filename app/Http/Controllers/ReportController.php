@@ -32,7 +32,7 @@ class ReportController extends Controller
     public function trialBalance(Request $request): View
     {
         Gate::authorize('journals.view');
-        $until = $request->validate(['sampai' => 'nullable|date'], attributes: ['sampai' => 'tanggal'])['sampai'] ?? today()->toDateString();
+        $until = $request->validate(['sampai' => 'nullable|date_format:Y-m-d'], attributes: ['sampai' => 'tanggal'])['sampai'] ?? today()->toDateString();
         $rows = DB::table('journal_lines as l')->join('journal_entries as j', 'j.id', 'l.entry_id')->join('accounts as a', 'a.id', 'l.account_id')
             ->where('j.branch_id', session('branch_id'))->where('j.entry_date', '<=', $until)
             ->groupBy('a.id', 'a.code', 'a.name')->orderBy('a.code')

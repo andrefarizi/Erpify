@@ -18,6 +18,7 @@ class SetTenant
 
     public function handle(Request $request, Closure $next, string $mode = 'branch'): Response
     {
+        $request->query->replace(array_filter($request->query(), is_scalar(...))); // ?q[]=1 dianggap tidak diisi
         $user = $request->user();
         if (! $user->is_active) {
             Auth::logout();
