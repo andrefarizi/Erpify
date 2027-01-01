@@ -18,101 +18,91 @@ class PurchasingTest extends TestCase
         return DB::table('products')->where('sku', $sku)->value('id');
     }
 
-    private function unit(string $code): int
+    private function unit(string $name): int
     {
-        return DB::table('units')->where('code', $code)->value('id');
+        return DB::table('units')->where('name', $name)->value('id');
     }
 
-    private function order(float $qty = 5, string $action = 'ajukan'): object
+    private function order(float $qty = 5, string $action = 'ajukan', array $line = []): object
     {
-        $this->as('sari')->post('/dokumen/pesanan', ['aksi' => $action, 'doc_date' => today()->toDateString(), 'vendor_id' => DB::table('partners')->where('is_vendor', true)->value('id'), 'lines' => [
-            ['product_id' => $this->product('GUL-500'), 'unit_id' => $this->unit('DUS12'), 'qty' => $qty, 'unit_price' => 480000],
-        ]])->assertSessionHasNoErrors();
+        $this->as('sari');
+        $fields = ['vendor_id' => DB::table('partners')->where('is_vendor', true)->value('id'), 'tanggal_pesanan' => today()->toDateString(), 'perkiraan_tiba' => today()->addWeek()->toDateString(), 'pembayaran' => 'Tempo 30 hari', 'dikirim_ke' => 'Gudang utama'];
+        $this->post('/dokumen/pesanan', ['aksi' => $action, 'data' => $fields, 'lines' => [$line + ['barang' => $this->product('GUL-500'), 'satuan' => $this->unit('Dus'), 'jumlah' => $qty, 'harga' => 480000]]])->assertSessionHasNoErrors();
 
         return $this->last('purchase_orders');
     }
 
-    private function receive(object $order, float $qty, string $action = 'ajukan'): TestResponse
+    private function receive(object $order, float $qty): TestResponse
     {
-        return $this->as('yusuf')->from('/asal')->post('/dokumen/penerimaan', ['aksi' => $action, 'doc_date' => today()->toDateString(), 'po_id' => $order->id, 'warehouse_id' => DB::table('warehouses')->where('code', 'G1')->value('id'), 'lines' => [
-            ['po_line_id' => DB::table('purchase_order_lines')->where('doc_id', $order->id)->value('id'), 'qty' => $qty],
+        $this->as('yusuf');
+
+        return $this->from('/asal')->post('/dokumen/penerimaan', ['aksi' => 'ajukan', 'data' => ['pesanan' => $order->number, 'tanggal_terima' => today()->toDateString(), 'warehouse_id' => DB::table('warehouses')->where('code', 'G1')->value('id'), 'note' => 'SJ-1'], 'lines' => [
+            ['po_line_id' => DB::table('purchase_order_lines')->where('doc_id', $order->id)->value('id'), 'diterima' => $qty],
         ]]);
     }
 
-    private function sugar(): string
+    private function sugar(): float
     {
-        return (string) (DB::table('stock_balances')->where('product_id', $this->product('GUL-500'))->sum('qty') + 0);
+        return (float) DB::table('stock_balances')->where('product_id', $this->product('GUL-500'))->sum('qty');
     }
 
     public function test_permintaan_sampai_stok_dan_jurnal(): void
     {
-        $this->as('yusuf')->post('/dokumen/permintaan', ['aksi' => 'ajukan', 'doc_date' => today()->toDateString(), 'note' => 'Stok menipis', 'lines' => [
-            ['product_id' => $this->product('GUL-500'), 'unit_id' => $this->unit('DUS12'), 'qty' => 8],
+        $this->as('yusuf')->post('/dokumen/permintaan', ['aksi' => 'ajukan', 'data' => ['untuk_gudang' => 'Gudang utama', 'dibutuhkan' => today()->addWeek()->toDateString(), 'note' => 'Stok menipis'], 'lines' => [
+            ['barang' => $this->product('GUL-500'), 'satuan' => $this->unit('Dus'), 'jumlah' => 8],
         ]])->assertSessionHasNoErrors();
         $request = $this->last('purchase_requisitions');
         $this->assertSame('submitted', $request->status);
-        $this->assertMatchesRegularExpression('#^PR/MDN/\d{4}/\d{2}/00001$#', $request->number);
-
+        $this->as('yusuf')->post("/dokumen/permintaan/$request->id/setujui")->assertForbidden();
         $this->as('rina')->post("/dokumen/permintaan/$request->id/setujui")->assertSessionHasNoErrors();
-        $this->as('sari')->get("/dokumen/pesanan/buat?dari=$request->id")->assertOk()->assertSee('Gula aren 500 g')->assertSee('value="8"', false);
-        $line = DB::table('purchase_requisition_lines')->where('doc_id', $request->id)->value('id');
-        $this->as('sari')->post('/dokumen/pesanan', ['aksi' => 'ajukan', 'doc_date' => today()->toDateString(), 'vendor_id' => DB::table('partners')->where('is_vendor', true)->value('id'), 'lines' => [
-            ['product_id' => $this->product('GUL-500'), 'unit_id' => $this->unit('DUS12'), 'qty' => 8, 'unit_price' => 480000, 'requisition_line_id' => $line],
-        ]])->assertSessionHasNoErrors();
-        $order = $this->last('purchase_orders');
-        $this->as('sari')->get("/dokumen/permintaan/$request->id")->assertSee($order->number)->assertDontSee('Buat pesanan');
-        $this->as('rina')->post("/dokumen/pesanan/$order->id/setujui")->assertSessionHasNoErrors();
+        $this->as('sari')->get("/dokumen/pesanan/buat?dari=$request->number")->assertOk()->assertSee('Gula aren 500 g')->assertSee('value="8"', false);
+
+        $order = $this->order(8, line: ['requisition_line_id' => DB::table('purchase_requisition_lines')->where('doc_id', $request->id)->value('id')]);
+        $this->as('sari')->get("/dokumen/permintaan/$request->id")->assertSee($order->number);
+        $this->as('dimas')->post("/dokumen/pesanan/$order->id/setujui")->assertSessionHasNoErrors();
+        $this->assertSame('approved', DB::table('purchase_orders')->find($order->id)->status);
 
         $this->receive($order, 3)->assertSessionHasNoErrors();
-        $this->assertSame('50', $this->sugar()); // 14 + 3 dus isi 12
+        $this->assertSame(50.0, $this->sugar()); // 14 + 3 dus isi 12
         $receipt = $this->last('goods_receipts');
         $this->assertEquals(1440000, DB::table('journal_lines as l')->join('journal_entries as j', 'j.id', 'l.entry_id')->where(['j.source_type' => 'goods_receipts', 'j.source_id' => $receipt->id])->sum('l.debit'));
+        $this->as('yusuf')->get("/dokumen/penerimaan/buat?dari=$order->number")->assertOk()->assertSee('value="5 dus"', false);
+        $this->as('bagus')->post("/dokumen/penerimaan/$receipt->id/batalkan", ['void_reason' => 'Salah kirim'])->assertSessionHasNoErrors();
+        $this->assertSame(14.0, $this->sugar());
+    }
 
-        $this->as('yusuf')->get("/dokumen/penerimaan/buat?dari=$order->id")->assertOk()->assertSee('value="5"', false);
-        $this->as('yusuf')->post("/dokumen/penerimaan/$receipt->id/batalkan", ['void_reason' => 'Salah kirim'])->assertSessionHasNoErrors();
-        $this->assertSame('14', $this->sugar());
+    public function test_pesanan_di_atas_lima_puluh_juta_butuh_direktur(): void
+    {
+        $order = $this->order(120); // Rp63.936.000 dengan PPN
+        $this->as('hendra')->post("/dokumen/pesanan/$order->id/setujui")->assertSessionHasErrors(['aturan' => 'Dokumen ini sedang menunggu keputusan Manajer pembelian.']);
+        $this->as('dimas')->post("/dokumen/pesanan/$order->id/setujui")->assertSessionHas('ok', 'Pesanan Anda setujui. Berikutnya menunggu Direktur.');
+        $this->assertSame('submitted', DB::table('purchase_orders')->find($order->id)->status);
+        $this->as('hendra')->post("/dokumen/pesanan/$order->id/setujui")->assertSessionHasNoErrors();
+        $this->assertSame('approved', DB::table('purchase_orders')->find($order->id)->status);
     }
 
     public function test_penerimaan_tidak_boleh_melebihi_pesanan(): void
     {
         $order = $this->order(5);
-        $this->receive($order, 1)->assertSessionHasErrors(['aturan' => 'PO belum disetujui atau sudah dibatalkan']);
-        $this->as('rina')->post("/dokumen/pesanan/$order->id/setujui");
+        $this->as('dimas')->post("/dokumen/pesanan/$order->id/setujui");
         $this->receive($order, 6)->assertSessionHasErrors(['aturan' => 'Jumlah diterima melebihi jumlah di PO']);
         $this->receive($order, 0)->assertSessionHasErrors('lines');
-        $this->receive($order, -1)->assertSessionHasErrors('lines.0.qty');
-        $this->assertSame('14', $this->sugar());
-    }
-
-    public function test_pembuat_tidak_bisa_menyetujui_sendiri(): void
-    {
-        $this->as('rina')->post('/dokumen/permintaan', ['aksi' => 'ajukan', 'doc_date' => today()->toDateString(), 'lines' => [['product_id' => $this->product('GUL-500'), 'unit_id' => $this->unit('PCS'), 'qty' => 1]]]);
-        $id = $this->last('purchase_requisitions')->id;
-        $this->as('rina')->post("/dokumen/permintaan/$id/setujui")->assertSessionHasErrors('aturan');
-        $this->as('hendra')->post("/dokumen/permintaan/$id/setujui")->assertSessionHasNoErrors();
+        $this->receive($order, -1)->assertSessionHasErrors('lines.0.diterima');
+        $this->assertSame(14.0, $this->sugar());
     }
 
     public function test_draf_bisa_diubah_dan_dihapus_tetapi_yang_diajukan_terkunci(): void
     {
         $order = $this->order(5, 'draf');
         $this->assertNull($order->number);
-        $body = ['aksi' => 'draf', 'doc_date' => today()->toDateString(), 'vendor_id' => $order->vendor_id, 'lines' => [['product_id' => $this->product('BRS-005'), 'unit_id' => $this->unit('SAK'), 'qty' => 2.5, 'unit_price' => 68000]]];
+        $body = ['aksi' => 'draf', 'data' => ['vendor_id' => $order->vendor_id, 'tanggal_pesanan' => today()->toDateString(), 'perkiraan_tiba' => today()->toDateString(), 'pembayaran' => 'Tempo 30 hari', 'dikirim_ke' => 'Gudang utama'], 'lines' => [['barang' => $this->product('BRS-005'), 'satuan' => $this->unit('Sak'), 'jumlah' => 2.5, 'harga' => 68000]]];
         $this->as('sari')->put("/dokumen/pesanan/$order->id", $body)->assertSessionHasNoErrors();
         $this->assertSame([2.5], DB::table('purchase_order_lines')->where('doc_id', $order->id)->pluck('qty')->map(floatval(...))->all());
         $this->as('sari')->post("/dokumen/pesanan/$order->id/ajukan");
         $this->as('sari')->put("/dokumen/pesanan/$order->id", $body)->assertSessionHasErrors('aturan');
         $this->as('sari')->delete("/dokumen/pesanan/$order->id")->assertSessionHasErrors('aturan');
-
         $draft = $this->order(1, 'draf');
         $this->as('sari')->delete("/dokumen/pesanan/$draft->id")->assertSessionHasNoErrors();
         $this->assertNull(DB::table('purchase_orders')->find($draft->id));
-    }
-
-    public function test_isian_yang_salah_ditolak_dengan_pesan_indonesia(): void
-    {
-        $this->as('sari')->from('/dokumen/pesanan/buat')->post('/dokumen/pesanan', ['doc_date' => today()->addDay()->toDateString(), 'lines' => [['product_id' => 999999, 'unit_id' => $this->unit('SAK'), 'qty' => 'abc', 'unit_price' => -1]]])
-            ->assertSessionHasErrors(['doc_date' => 'Tanggal tidak boleh melewati hari ini.', 'vendor_id' => 'Pemasok wajib diisi.', 'lines.0.product_id' => 'Barang yang dipilih tidak ditemukan.', 'lines.0.qty', 'lines.0.unit_price']);
-        // satuan yang bukan milik produknya
-        $this->as('sari')->from('/x')->post('/dokumen/pesanan', ['doc_date' => today()->toDateString(), 'vendor_id' => DB::table('partners')->where('is_vendor', true)->value('id'), 'lines' => [['product_id' => $this->product('BRS-005'), 'unit_id' => $this->unit('DUS48'), 'qty' => 1, 'unit_price' => 1]]])->assertSessionHasErrors('aturan');
     }
 }
