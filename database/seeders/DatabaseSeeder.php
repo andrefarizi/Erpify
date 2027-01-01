@@ -15,6 +15,6 @@ class DatabaseSeeder extends Seeder
             throw new RuntimeException('Data contoh tidak boleh diisi di server produksi.');
         }
 
-        DB::transaction(fn () => $this->call([CompanySeeder::class, MasterSeeder::class, RecordSeeder::class]));
+        DB::transaction(fn () => $this->call([CompanySeeder::class, MasterSeeder::class, RecordSeeder::class, TradeSeeder::class, StockSeeder::class, PeopleSeeder::class, FinanceSeeder::class, PipelineSeeder::class, TimelineSeeder::class]));
     }
 }
