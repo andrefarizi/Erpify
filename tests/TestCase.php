@@ -39,7 +39,7 @@ abstract class TestCase extends BaseTestCase
     {
         $this->app['auth']->forgetGuards();
         $this->flushSession();
-        $this->actingAs(User::where('email', "$name@tobarasa.test")->firstOrFail());
+        $this->actingAs(User::where('email', "$name@tobarasa.id")->firstOrFail());
         DB::select("select set_config('app.company_id', '1', false)");
         $id = DB::table('branches')->where('name', $branch)->value('id');
 
