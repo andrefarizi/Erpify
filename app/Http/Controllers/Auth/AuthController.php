@@ -22,6 +22,7 @@ class AuthController extends Controller
             return back()->onlyInput('email')->withErrors(['email' => 'Email atau kata sandi salah.']);
         }
         $request->session()->regenerate();
+        DB::table('users')->where('id', Auth::id())->update(['last_login_at' => now()]);
 
         return redirect()->route('branch');
     }
@@ -42,7 +43,9 @@ class AuthController extends Controller
             return $this->enter($branches->first());
         }
 
-        return view('pages.auth.branch', compact('branches'));
+        $company = (int) $request->query('perusahaan', session('company_id') ?? $branches->first()?->company_id);
+
+        return view('pages.auth.branch', compact('branches', 'company'));
     }
 
     public function choose(Request $request): RedirectResponse
@@ -65,10 +68,10 @@ class AuthController extends Controller
         return $companies->flatMap(function ($company) use ($user) {
             SetTenant::use($company->id, $user);
 
-            return DB::table('branches as b')->where('b.company_id', $company->id)->orderBy('b.name')
+            return DB::table('branches as b')->where('b.company_id', $company->id)->where('b.is_active', true)->orderBy('b.id')
                 ->whereExists(fn ($q) => $q->from('user_roles as u')->where('u.user_id', $user)->whereColumn('u.company_id', 'b.company_id')
                     ->where(fn ($w) => $w->whereNull('u.branch_id')->orWhereColumn('u.branch_id', 'b.id')))
-                ->selectRaw('b.id, b.company_id, b.name, ? as company', [$company->name])->get();
+                ->selectRaw("b.id, b.company_id, b.name, ? as company, (select string_agg(distinct r.name, ', ') from user_roles u join roles r on r.id = u.role_id where u.user_id = ? and (u.branch_id is null or u.branch_id = b.id)) as role", [$company->name, $user])->get();
         });
     }
 }
