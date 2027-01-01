@@ -29,7 +29,7 @@ class TradeSeeder extends Seeder
         'Grosir Padang Bulan' => [[118.5], [6, 40.3], [25, 35.2], [51, 47.82]],
         'Kedai Kopi Lintong' => [[31.08, 9.4, 12.6, 15.2, 16.82, 11.3]],
         'Toko Amanah' => [[24.3, 18.4], [72, 32.6]],
-        '*' => [[10.86135, 4.86, 9.2, 6.4, 5.1, 7.8, 3.9, 4.7, 6.2, 5.6, 4.4, 3.8, 7.1, 5.2, 4.1, 6.9, 3.3, 5.8, 4.6, 7.3, 2.9, 5.4, 4.2, 6.1, 3.7, 3.5, 7.07865], [97, 8.2], [118, 6.5]],
+        '*' => [[10.86135, 4.86, 9.2, 6.4, 5.1, 7.8, 3.9, 4.7, 6.2, 5.6, 4.4, 3.8, 7.1, 5.2, 4.1, 6.9, 3.3, 5.8, 4.6, 7.3, 2.8, 5.4, 4.2, 6.1, 3.7, 3.5, 7.17865], [97, 8.2], [118, 6.5]],
     ];
 
     private const PAYABLE = [
@@ -74,7 +74,7 @@ class TradeSeeder extends Seeder
         $sales = Sample::read('penjualan')['documents'];
         $finance = Sample::read('keuangan')['documents'];
         $target = array_map(fn ($m) => $m * 1.11, self::SALES);
-        $invoices = $this->open(self::RECEIVABLE, $customers, ['10.86135' => 'Toko Berkah Jaya', '4.86' => 'RM Pagaruyung']);
+        $invoices = $this->open(self::RECEIVABLE, $customers, ['10.86135' => 'Toko Berkah Jaya', '4.86' => 'RM Pagaruyung', '2.8' => 'Warung Bu Tini']);
         [$invoices, $receipts] = $this->settled($invoices, $target, null, self::RECEIVED_LAST, [96, 69, 17], $this->weights($customers), $sales['faktur']['rows'], $finance['uang-masuk']['rows'], 'pelanggan');
         $numbers = $this->write('faktur', $invoices, $sales['faktur']['rows'], ['jatuh_tempo', 'pelanggan', 'tanggal_faktur']);
         $this->write('uang-masuk', $receipts, $finance['uang-masuk']['rows'], ['pelanggan', 'tanggal_terima'], $numbers);

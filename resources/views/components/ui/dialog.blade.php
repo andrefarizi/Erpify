@@ -1,6 +1,6 @@
-@props(['id', 'title', 'action', 'button', 'open' => false, 'fields' => null, 'danger' => true])
-<dialog id="{{ $id }}" class="m-auto w-full max-w-[460px] rounded-2xl p-6" aria-labelledby="{{ $id }}-judul" @if ($open) data-open @endif>
-    <form method="post" action="{{ $action }}">
+@props(['id', 'title', 'action', 'button', 'open' => false, 'fields' => null, 'danger' => true, 'width' => 'max-w-[460px]'])
+<dialog id="{{ $id }}" class="m-auto max-h-[90vh] w-full {{ $width }} rounded-2xl p-6" aria-labelledby="{{ $id }}-judul" @if ($open) data-open @endif>
+    <form method="post" action="{{ $action }}" enctype="multipart/form-data">
         @csrf
         <h2 id="{{ $id }}-judul">{{ $title }}</h2><p class="mt-2 text-abu-600">{{ $slot }}</p>
         @if ($fields)<div class="mt-5 space-y-4">{{ $fields }}</div>@endif

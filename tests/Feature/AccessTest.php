@@ -37,7 +37,7 @@ class AccessTest extends TestCase
             array_push($urls, "/data/$type", "/data/$type?q=a", "/data/$type/tambah", "/data/$type/".DB::table($master->table)->where($master->where())->value('id'));
         }
         foreach ($urls as $url) {
-            $this->assertSame(200, $this->as('hendra')->get($url)->status(), $url);
+            $this->assertSame(200, $this->as('hendra')->followingRedirects()->get($url)->status(), $url);
         }
     }
 

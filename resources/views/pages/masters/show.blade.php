@@ -15,11 +15,7 @@
 @if ($tab === 'Riwayat perubahan')
     <x-ui.changes :rows="$changes" />
 @elseif ($tab === 'Ringkasan')
-    @if ($stats = $profile->stats())
-        <div class="grid gap-4 sm:grid-cols-2 {{ count($stats) === 3 ? 'xl:grid-cols-3' : 'xl:grid-cols-4' }}">
-            @foreach ($stats as [$title, $big, $note])<div class="kartu px-5 py-[18px]"><p class="text-xs/[18px] text-abu-600">{{ $title }}</p><p class="mt-1 truncate text-2xl/8 font-bold tracking-tight">{{ $big }}</p><p class="mt-1 truncate text-xs/[18px] text-abu-600">{{ $note }}</p></div>@endforeach
-        </div>
-    @endif
+    @if ($stats = $profile->stats())<x-ui.figures :items="$stats" />@endif
     <section class="kartu p-5">
         <h2 class="flex h-9 items-center">Data utama</h2>
         <dl class="mt-3 flex flex-wrap gap-x-6 gap-y-4 pb-1">

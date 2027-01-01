@@ -51,7 +51,7 @@ final class Ledger
         return collect($out);
     }
 
-    /** @return Collection<string, object{id: int, name: string, type: string, parent: ?string}> */
+    /** @return Collection<string, object{id: int, name: string, type: string, parent: ?string}> bagan akun, urut kode */
     public function accounts(): Collection
     {
         return once(fn () => DB::table('accounts')->orderBy('code')->selectRaw("id, code, name, type, data->>'induk' as parent")->get()->keyBy('code'));
@@ -122,10 +122,23 @@ final class Ledger
         return $this->flows($from, $until)->groupBy(fn ($r) => $group($r->code))->map->sum('amount')->all();
     }
 
+    /** Keterangan jurnal akun ini bila di periode itu cuma ada satu, misalnya "Pembelian rak gudang". */
+    public function only(string $code, string $from, string $until): ?string
+    {
+        $names = $this->flows($from, $until)->where('code', $code)->pluck('description')->unique();
+
+        return $names->count() === 1 ? $names->first() : null;
+    }
+
     /** Baris jurnal satu akun beserta anaknya, urut tanggal. */
     public function movements(string $code, string $from, string $until): Collection
     {
-        return $this->lines($until, $from)->where(fn ($q) => $q->where('a.code', $code)->orWhereRaw("a.data->>'induk' = ?", [$code]))
+        $codes = [$code];
+        foreach ($this->accounts() as $child => $account) { // urut kode, jadi anak selalu sesudah induknya
+            in_array($account->parent, $codes, true) && $codes[] = (string) $child;
+        }
+
+        return $this->lines($until, $from)->whereIn('a.code', $codes)
             ->groupBy('j.id', 'j.number', 'j.entry_date', 'j.description')->orderBy('j.entry_date')->orderBy('j.id')
             ->selectRaw('j.id, j.number, j.entry_date, j.description, greatest(sum(l.debit - l.credit), 0) as debit, greatest(sum(l.credit - l.debit), 0) as credit')->get()->filter(fn ($r) => $r->debit != $r->credit)->values();
     }

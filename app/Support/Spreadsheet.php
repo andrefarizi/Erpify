@@ -2,13 +2,14 @@
 
 namespace App\Support;
 
+use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
 use RuntimeException;
 use SimpleXMLElement;
 use ZipArchive;
 
 /**
- * Membaca lembar pertama berkas Excel (.xlsx) atau CSV menjadi baris-baris tulisan.
+ * Membaca dan menulis lembar pertama berkas Excel (.xlsx) atau CSV menjadi baris-baris tulisan.
  * shortcut: rumus dan tanggal Excel dibaca apa adanya, pakai pustaka PhpSpreadsheet bila berkas serumit itu mulai dipakai
  */
 final class Spreadsheet
@@ -21,6 +22,52 @@ final class Spreadsheet
         $rows = strtolower($file->getClientOriginalExtension()) === 'xlsx' ? self::xlsx($file->getRealPath()) : self::csv($file->getRealPath());
 
         return array_values(array_filter($rows, fn ($r) => trim(implode('', $r)) !== ''));
+    }
+
+    /**
+     * Membuat berkas .xlsx satu lembar. Angka tetap menjadi angka, jadi bisa dijumlahkan di Excel.
+     *
+     * @param  list<list<string|float|int|null>>  $rows
+     */
+    public static function write(array $rows): string
+    {
+        $sheet = '';
+        foreach ($rows as $y => $row) {
+            $sheet .= '<row r="'.($y + 1).'">';
+            foreach (array_values($row) as $x => $value) {
+                $ref = ($x > 25 ? chr(64 + intdiv($x, 26)) : '').chr(65 + $x % 26).($y + 1);
+                $sheet .= match (true) {
+                    $value === null || $value === '' => '',
+                    is_string($value) => "<c r=\"$ref\" t=\"inlineStr\"><is><t xml:space=\"preserve\">".htmlspecialchars($value, ENT_XML1 | ENT_SUBSTITUTE).'</t></is></c>',
+                    default => "<c r=\"$ref\"><v>".round($value, 2).'</v></c>',
+                };
+            }
+            $sheet .= '</row>';
+        }
+        $head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+        $office = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+        $main = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+        $package = 'http://schemas.openxmlformats.org/package/2006';
+        $type = 'application/vnd.openxmlformats-officedocument.spreadsheetml';
+        $path = tempnam(sys_get_temp_dir(), 'xlsx');
+        $zip = new ZipArchive;
+        $zip->open($path, ZipArchive::OVERWRITE);
+        $zip->addFromString('[Content_Types].xml', "$head<Types xmlns=\"$package/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"$type.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"$type.worksheet+xml\"/></Types>");
+        $zip->addFromString('_rels/.rels', "$head<Relationships xmlns=\"$package/relationships\"><Relationship Id=\"r1\" Type=\"$office/officeDocument\" Target=\"xl/workbook.xml\"/></Relationships>");
+        $zip->addFromString('xl/workbook.xml', "$head<workbook xmlns=\"$main\" xmlns:r=\"$office\"><sheets><sheet name=\"Laporan\" sheetId=\"1\" r:id=\"r1\"/></sheets></workbook>");
+        $zip->addFromString('xl/_rels/workbook.xml.rels', "$head<Relationships xmlns=\"$package/relationships\"><Relationship Id=\"r1\" Type=\"$office/worksheet\" Target=\"worksheets/sheet1.xml\"/></Relationships>");
+        $zip->addFromString('xl/worksheets/sheet1.xml', "$head<worksheet xmlns=\"$main\"><cols><col min=\"1\" max=\"1\" width=\"34\" customWidth=\"1\"/><col min=\"2\" max=\"12\" width=\"20\" customWidth=\"1\"/></cols><sheetData>$sheet</sheetData></worksheet>");
+        $zip->close();
+        $content = file_get_contents($path);
+        unlink($path);
+
+        return $content;
+    }
+
+    /** @param list<list<string|float|int|null>> $rows */
+    public static function download(string $name, array $rows): Response
+    {
+        return response(self::write($rows), 200, ['Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'Content-Disposition' => 'attachment; filename="'.$name.'.xlsx"']);
     }
 
     private static function csv(string $path): array

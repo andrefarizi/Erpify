@@ -11,7 +11,7 @@ final class Menu
     /** Hak akses halaman yang bukan daftar dokumen atau data induk. */
     private const PAGES = [
         'perbandingan-harga' => 'pembelian.view', 'stok' => 'stock.view', 'kartu-stok' => 'stock.view', 'kedaluwarsa' => 'stock.view',
-        'prospek' => 'penjualan.view', 'kasir' => 'kasir.create', 'hutang' => 'keuangan.view', 'piutang' => 'keuangan.view', 'kas-bank' => 'keuangan.view',
+        'prospek' => 'penjualan.view', 'kasir' => 'kasir.create', 'jurnal' => 'journals.view', 'hutang' => 'keuangan.view', 'piutang' => 'keuangan.view', 'kas-bank' => 'keuangan.view',
         'rekonsiliasi' => 'keuangan.view', 'laporan' => 'journals.view', 'kehadiran' => 'sdm.view', 'penggajian' => 'sdm.view', 'penilaian' => 'sdm.view',
         'perusahaan' => 'users.manage', 'pengguna' => 'users.manage', 'hak-akses' => 'users.manage', 'alur-persetujuan' => 'users.manage',
         'nomor-dokumen' => 'users.manage', 'riwayat' => 'audit_logs.view',

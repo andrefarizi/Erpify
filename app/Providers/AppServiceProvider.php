@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Finance\Ledger;
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -11,6 +12,11 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->app->bind(Ledger::class, fn () => Ledger::here());
+    }
+
     public function boot(): void
     {
         // Kode hak akses sama dengan isi tabel permissions, misalnya purchase_orders.approve.

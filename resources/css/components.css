@@ -46,6 +46,16 @@
     .tabel tfoot td {
         @apply border-t border-b-0 border-abu-300 font-semibold;
     }
+    .baris-rapat td {
+        @apply h-[45px];
+    }
+    /* Baris jumlah di kaki tabel, juga setelah baris biasa */
+    .tabel tbody tr:has(+ .jumlah) td {
+        @apply border-b-0;
+    }
+    .tabel tbody .jumlah td {
+        @apply h-[45px] border-t border-b-0 border-abu-300 font-semibold;
+    }
     .tabel .angka {
         @apply text-right whitespace-nowrap;
     }

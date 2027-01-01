@@ -52,9 +52,9 @@ function source_documents(array $rows): array
 {
     $types = array_flip(array_map(fn ($doc) => $doc->table, array_filter(Modules::documents(), fn ($doc) => ! $doc->isRecord)));
     $found = [];
-    foreach (collect($rows)->whereNotNull('source_type')->groupBy('source_type') as $table => $group) {
-        foreach (DB::table($table)->whereIn('id', $group->pluck('source_id'))->pluck('number', 'id') as $id => $number) {
-            $found["$table:$id"] = ['type' => $types[$table], 'id' => $id, 'number' => $number];
+    foreach (collect($rows)->whereNotNull('source_id')->groupBy('source_type') as $table => $group) {
+        foreach (DB::table($table)->whereIn('id', $group->pluck('source_id'))->get(['id', 'number', ...$table === 'records' ? ['type'] : []]) as $row) {
+            $found["$table:$row->id"] = ['type' => $row->type ?? $types[$table], 'id' => $row->id, 'number' => $row->number];
         }
     }
 
