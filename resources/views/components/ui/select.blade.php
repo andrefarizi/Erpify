@@ -1,0 +1,2 @@
+@props(['options', 'value' => null, 'label', 'width' => 'w-[170px]'])
+<span class="relative block {{ $width }}"><select aria-label="{{ $label }}" {{ $attributes->class('isian appearance-none pr-10') }}>@foreach ($options as $key => $text)<option value="{{ $key }}" @selected((string) $key === (string) $value)>{{ $text }}</option>@endforeach</select><x-ui.icon name="chevron-down" class="pointer-events-none absolute top-[11px] right-3 size-[18px] text-abu-600" /></span>

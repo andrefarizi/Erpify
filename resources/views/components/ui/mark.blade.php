@@ -1,0 +1,1 @@
+<svg viewBox="0 0 28 28" {{ $attributes }} aria-hidden="true"><rect width="28" height="28" rx="9" fill="#2a5be0"/><g fill="#fff"><rect x="7" y="8" width="14" height="3" rx="1.5"/><rect x="7" y="13" width="9" height="3" rx="1.5" opacity=".75"/><rect x="7" y="18" width="14" height="3" rx="1.5"/></g></svg>

@@ -1,0 +1,2 @@
+@props(['placeholder', 'name' => 'q'])
+<label class="relative block w-full sm:w-[300px]"><x-ui.icon name="search" class="pointer-events-none absolute top-1/2 left-3 size-[18px] -translate-y-1/2 text-abu-500" /><input type="search" name="{{ $name }}" value="{{ request($name) }}" placeholder="{{ $placeholder }}" aria-label="{{ $placeholder }}" class="isian h-(--tombol) border-abu-200 pl-[38px]"></label>
