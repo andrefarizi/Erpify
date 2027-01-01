@@ -1,0 +1,286 @@
+{
+ "masters": {
+  "cabang": [
+   {
+    "name": "Medan",
+    "data": {
+     "ket": "Kantor pusat",
+     "kode": "MDN",
+     "kepala_cabang": "Hendra Lim",
+     "gudang": "3",
+     "pengguna": 28,
+     "alamat": "Jl. Gatot Subroto 128,",
+     "ringkas": "MDN, kantor pusat",
+     "angka": []
+    }
+   },
+   {
+    "name": "Pematangsiantar",
+    "data": {
+     "ket": "Dibuka 2025",
+     "kode": "PMS",
+     "kepala_cabang": "Tigor Saragih",
+     "gudang": "1",
+     "pengguna": 6
+    }
+   }
+  ],
+  "pengguna": [
+   {
+    "name": "Rina Siregar",
+    "data": {
+     "ket": "rina@tobarasa.id",
+     "peran": "Admin pembelian",
+     "cabang": "Medan",
+     "terakhir_masuk": "Hari ini, 08.21",
+     "verifikasi_dua_langkah": "Aktif",
+     "karyawan": "TRG-011",
+     "ringkas": "rina@tobarasa.id",
+     "angka": [],
+     "terkait": [
+      [
+       [
+        "Chrome di Windows"
+       ],
+       [
+        "Medan"
+       ],
+       [
+        "Sekarang"
+       ],
+       [
+        "Perangkat ini"
+       ]
+      ],
+      [
+       [
+        "Aplikasi Android, Samsung A55"
+       ],
+       [
+        "Medan"
+       ],
+       [
+        "Kemarin, 20.14"
+       ],
+       [
+        "Aktif"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Dimas Prakoso",
+    "data": {
+     "ket": "dimas@tobarasa.id",
+     "peran": "Manajer pembelian",
+     "cabang": "Semua cabang",
+     "terakhir_masuk": "Hari ini, 08.27"
+    }
+   },
+   {
+    "name": "Maria Simbolon",
+    "data": {
+     "ket": "maria@tobarasa.id",
+     "peran": "Kepala gudang",
+     "cabang": "Medan",
+     "terakhir_masuk": "Hari ini, 06.50"
+    }
+   },
+   {
+    "name": "Sari Nasution",
+    "data": {
+     "ket": "sari@tobarasa.id",
+     "peran": "Staf keuangan",
+     "cabang": "Medan",
+     "terakhir_masuk": "Hari ini, 08.05"
+    }
+   },
+   {
+    "name": "Yusuf Lubis",
+    "data": {
+     "ket": "yusuf@tobarasa.id",
+     "peran": "Staf gudang",
+     "cabang": "Medan",
+     "terakhir_masuk": "Kemarin, 07.02"
+    }
+   },
+   {
+    "name": "Hendra Lim",
+    "data": {
+     "ket": "hendra@tobarasa.id",
+     "peran": "Direktur",
+     "cabang": "Semua cabang",
+     "terakhir_masuk": "26 Des 2026"
+    }
+   },
+   {
+    "name": "Tigor Saragih",
+    "stage": "Undangan terkirim",
+    "data": {
+     "ket": "tigor@tobarasa.id",
+     "peran": "Kepala cabang",
+     "cabang": "Pematangsiantar"
+    }
+   },
+   {
+    "name": "Lestari Ginting",
+    "data": {
+     "ket": "lestari@tobarasa.id",
+     "peran": "Sales",
+     "cabang": "Medan",
+     "terakhir_masuk": "Hari ini, 08.24"
+    }
+   }
+  ],
+  "peran": [
+   {
+    "name": "Direktur",
+    "data": {
+     "ket": "Semua cabang, semua hak",
+     "pengguna": 1,
+     "bisa_menyetujui": "Semua"
+    }
+   },
+   {
+    "name": "Manajer pembelian",
+    "data": {
+     "ket": "Menyetujui pembelian sampai Rp50 juta",
+     "pengguna": 1,
+     "bisa_menyetujui": "Pembelian"
+    }
+   },
+   {
+    "name": "Admin pembelian",
+    "data": {
+     "ket": "Mengelola permintaan dan pesanan",
+     "pengguna": 3,
+     "bisa_menyetujui": "Permintaan",
+     "bisa_melihat": "Pembelian, Gudang, Data induk",
+     "bisa_membuat": "Permintaan, pesanan",
+     "batas_nilai": 10000000,
+     "ringkas": "3 pengguna",
+     "angka": [],
+     "terkait": [
+      [
+       [
+        "RS",
+        "Rina Siregar",
+        "rina@tobarasa.id"
+       ],
+       [
+        "Medan"
+       ],
+       [
+        "Hari ini, 08.21"
+       ]
+      ],
+      [
+       [
+        "TM",
+        "Tio Manurung",
+        "tio@tobarasa.id"
+       ],
+       [
+        "Medan"
+       ],
+       [
+        "24 Des 2026"
+       ]
+      ],
+      [
+       [
+        "NA",
+        "Nur Aisyah",
+        "nur@tobarasa.id"
+       ],
+       [
+        "Pematangsiantar"
+       ],
+       [
+        "Hari ini, 08.40"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Kepala gudang",
+    "data": {
+     "ket": "Menyetujui penyesuaian stok",
+     "pengguna": 2,
+     "bisa_menyetujui": "Penyesuaian stok"
+    }
+   },
+   {
+    "name": "Staf gudang",
+    "data": {
+     "ket": "Menerima dan mengirim barang",
+     "pengguna": 9
+    }
+   },
+   {
+    "name": "Staf keuangan",
+    "data": {
+     "ket": "Mencatat tagihan dan pembayaran",
+     "pengguna": 4
+    }
+   },
+   {
+    "name": "Sales",
+    "data": {
+     "ket": "Penawaran dan pesanan",
+     "pengguna": 8
+    }
+   },
+   {
+    "name": "SDM",
+    "data": {
+     "ket": "Karyawan dan gaji",
+     "pengguna": 2,
+     "bisa_menyetujui": "Cuti dan klaim"
+    }
+   }
+  ],
+  "pajak": [
+   {
+    "name": "PPN 11%",
+    "data": {
+     "ket": "Pembelian dan penjualan",
+     "tarif": 11,
+     "akun": "2210 Hutang PPN",
+     "berlaku_sejak": "2022-04-01",
+     "akun_keluaran": "2210 Hutang PPN",
+     "akun_masukan": "1410 PPN masukan",
+     "ringkas": "Pembelian dan penjualan",
+     "angka": []
+    }
+   },
+   {
+    "name": "Bebas PPN",
+    "data": {
+     "ket": "Bahan pokok tertentu",
+     "tarif": 0,
+     "berlaku_sejak": "2020-01-01"
+    }
+   },
+   {
+    "name": "PPh 23",
+    "data": {
+     "ket": "Jasa angkut dan sewa",
+     "tarif": 2,
+     "akun": "2230 Hutang PPh 23",
+     "berlaku_sejak": "2020-01-01"
+    }
+   },
+   {
+    "name": "PPh 21",
+    "data": {
+     "ket": "Gaji karyawan",
+     "akun": "2220 Hutang PPh 21",
+     "berlaku_sejak": "2024-01-01"
+    }
+   }
+  ]
+ }
+}

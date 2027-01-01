@@ -1,0 +1,364 @@
+{
+ "masters": {
+  "karyawan": [
+   {
+    "name": "Rina Siregar",
+    "data": {
+     "ket": "Admin pembelian",
+     "nik": "TRG-011",
+     "cabang": "Medan",
+     "mulai": "2021-03-02",
+     "kontrak": "Tetap"
+    }
+   },
+   {
+    "name": "Dimas Prakoso",
+    "data": {
+     "ket": "Manajer pembelian",
+     "nik": "TRG-004",
+     "cabang": "Medan",
+     "mulai": "2019-01-05",
+     "kontrak": "Tetap"
+    }
+   },
+   {
+    "name": "Maria Simbolon",
+    "data": {
+     "ket": "Kepala gudang",
+     "nik": "TRG-006",
+     "cabang": "Medan",
+     "mulai": "2019-08-12",
+     "kontrak": "Tetap"
+    }
+   },
+   {
+    "name": "Yusuf Lubis",
+    "data": {
+     "ket": "Staf gudang",
+     "nik": "TRG-018",
+     "cabang": "Medan",
+     "mulai": "2023-02-03",
+     "kontrak": "Kontrak",
+     "telepon": "0813 6100 2287",
+     "email": "yusuf@tobarasa.id",
+     "alamat": "Jl. Letda Sujono 15, Medan",
+     "atasan": "Maria Simbolon",
+     "shift": "Pagi, 07.00 sampai 15.00",
+     "ringkas": "TRG-018, Staf gudang",
+     "angka": [
+      [
+       "3 tahun 10 bulan",
+       "Sejak 3 Feb 2023"
+      ],
+      [
+       "5 hari",
+       "Dari 12 hari"
+      ],
+      [
+       "96%",
+       "8 kali terlambat"
+      ],
+      [
+       "2 Feb 2027",
+       "36 hari lagi"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "CT/MDN/2026/12/00021"
+       ],
+       [
+        "Cuti tahunan"
+       ],
+       [
+        "2 sampai 4 Jan 2027"
+       ],
+       [
+        "Menunggu"
+       ]
+      ],
+      [
+       [
+        "CLM/MDN/2026/12/00014"
+       ],
+       [
+        "Klaim bensin"
+       ],
+       [
+        "-"
+       ],
+       [
+        "-"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Joko Santoso",
+    "data": {
+     "ket": "Sopir",
+     "nik": "TRG-015",
+     "cabang": "Medan",
+     "mulai": "2022-06-20",
+     "kontrak": "Tetap"
+    }
+   },
+   {
+    "name": "Andi Wijaya",
+    "data": {
+     "ket": "Sales",
+     "nik": "TRG-021",
+     "cabang": "Medan",
+     "mulai": "2024-04-01",
+     "kontrak": "Kontrak"
+    }
+   },
+   {
+    "name": "Putri Harahap",
+    "data": {
+     "ket": "Sales",
+     "nik": "TRG-023",
+     "cabang": "Medan",
+     "mulai": "2024-07-01",
+     "kontrak": "Kontrak"
+    }
+   },
+   {
+    "name": "Lestari Ginting",
+    "data": {
+     "ket": "Sales",
+     "nik": "TRG-026",
+     "cabang": "Medan",
+     "mulai": "2025-01-06",
+     "kontrak": "Kontrak"
+    }
+   }
+  ]
+ },
+ "documents": {
+  "cuti": {
+   "counts": {
+    "Semua": 88,
+    "Menunggu": 1,
+    "Disetujui": 81,
+    "Ditolak": 6
+   },
+   "rows": [
+    {
+     "number": "CT/MDN/2026/12/00021",
+     "status": "submitted",
+     "data": {
+      "karyawan": "Yusuf Lubis",
+      "jenis": "Cuti tahunan",
+      "lama": 2,
+      "pengganti": "Ucok Marbun",
+      "alasan": "Acara keluarga",
+      "mulai": "2027-01-02",
+      "sampai": "2027-01-04"
+     },
+     "lines": [
+      {
+       "hari": "2027-01-02",
+       "shift": "Pagi",
+       "pengganti": "Ucok Marbun",
+       "sisa_cuti": 4,
+       "hari_ket": "Sabtu"
+      },
+      {
+       "hari": "2027-01-04",
+       "shift": "Pagi",
+       "pengganti": "Ucok Marbun",
+       "sisa_cuti": 3,
+       "hari_ket": "Senin"
+      }
+     ]
+    },
+    {
+     "number": "CT/MDN/2026/12/00020",
+     "status": "approved",
+     "date": "2026-12-28",
+     "data": {
+      "karyawan": "Putri Harahap",
+      "jenis": "Cuti tahunan",
+      "lama": 1
+     }
+    },
+    {
+     "number": "CT/MDN/2026/12/00019",
+     "status": "approved",
+     "date": "2026-12-23",
+     "data": {
+      "karyawan": "Joko Santoso",
+      "jenis": "Sakit",
+      "lama": 1
+     }
+    },
+    {
+     "number": "CT/MDN/2026/12/00018",
+     "status": "rejected",
+     "date": "2026-12-22",
+     "data": {
+      "karyawan": "Andi Wijaya",
+      "jenis": "Izin",
+      "lama": 1
+     }
+    },
+    {
+     "number": "CT/MDN/2026/12/00017",
+     "status": "approved",
+     "date": "2026-12-18",
+     "data": {
+      "karyawan": "Dewi Tarigan",
+      "jenis": "Sakit",
+      "lama": 1
+     }
+    },
+    {
+     "number": "CT/MDN/2026/12/00016",
+     "status": "approved",
+     "data": {
+      "karyawan": "Ucok Marbun",
+      "jenis": "Cuti tahunan",
+      "lama": 2
+     }
+    },
+    {
+     "number": "CT/MDN/2026/12/00015",
+     "status": "void",
+     "data": {
+      "karyawan": "Lestari Ginting",
+      "jenis": "Cuti tahunan",
+      "lama": 2
+     }
+    },
+    {
+     "number": "CT/MDN/2026/12/00014",
+     "status": "approved",
+     "date": "2026-12-28",
+     "data": {
+      "karyawan": "Bagus Hartanto",
+      "jenis": "Cuti tahunan",
+      "lama": 1
+     }
+    }
+   ]
+  },
+  "klaim": {
+   "counts": {
+    "Semua": 61,
+    "Menunggu": 1,
+    "Dibayar": 56,
+    "Ditolak": 4
+   },
+   "rows": [
+    {
+     "number": "CLM/MDN/2026/12/00016",
+     "status": "submitted",
+     "amount": 412000,
+     "data": {
+      "karyawan": "Andi Wijaya",
+      "untuk": "Kunjungan pelanggan",
+      "tanggal": "2026-12-28",
+      "dibayar_lewat": "Gaji berikutnya",
+      "batas_per_bulan": 1500000
+     },
+     "lines": [
+      {
+       "pengeluaran": "Bensin",
+       "hari": "2026-12-22",
+       "struk": "Ada",
+       "nilai": 200000,
+       "pengeluaran_ket": "Kunjungan ke Binjai"
+      },
+      {
+       "pengeluaran": "Makan siang",
+       "hari": "2026-12-22",
+       "struk": "Ada",
+       "nilai": 180000,
+       "pengeluaran_ket": "Bersama Haji Rahmat"
+      },
+      {
+       "pengeluaran": "Parkir",
+       "hari": "2026-12-22",
+       "struk": "Ada",
+       "nilai": 32000,
+       "pengeluaran_ket": "Tiga lokasi"
+      }
+     ]
+    },
+    {
+     "number": "CLM/MDN/2026/12/00015",
+     "status": "posted",
+     "amount": 385000,
+     "data": {
+      "karyawan": "Joko Santoso",
+      "untuk": "Bensin dan tol",
+      "tanggal": "2026-12-27"
+     }
+    },
+    {
+     "number": "CLM/MDN/2026/12/00014",
+     "status": "posted",
+     "amount": 150000,
+     "data": {
+      "karyawan": "Yusuf Lubis",
+      "untuk": "Bensin",
+      "tanggal": "2026-12-27"
+     }
+    },
+    {
+     "number": "CLM/MDN/2026/12/00013",
+     "status": "posted",
+     "amount": 268000,
+     "data": {
+      "karyawan": "Putri Harahap",
+      "untuk": "Kunjungan pelanggan",
+      "tanggal": "2026-12-24"
+     }
+    },
+    {
+     "number": "CLM/MDN/2026/12/00012",
+     "status": "rejected",
+     "amount": 45000,
+     "data": {
+      "karyawan": "Ucok Marbun",
+      "untuk": "Parkir",
+      "tanggal": "2026-12-23"
+     }
+    },
+    {
+     "number": "CLM/MDN/2026/12/00011",
+     "status": "posted",
+     "amount": 520000,
+     "data": {
+      "karyawan": "Lestari Ginting",
+      "untuk": "Makan tamu",
+      "tanggal": "2026-12-22"
+     }
+    },
+    {
+     "number": "CLM/MDN/2026/12/00010",
+     "status": "submitted",
+     "amount": 390000,
+     "data": {
+      "karyawan": "Joko Santoso",
+      "untuk": "Kunjungan pelanggan",
+      "tanggal": "2026-12-21"
+     }
+    },
+    {
+     "number": "CLM/MDN/2026/12/00009",
+     "status": "posted",
+     "amount": 214000,
+     "data": {
+      "karyawan": "Andi Wijaya",
+      "untuk": "Bensin dan tol",
+      "tanggal": "2026-12-19"
+     }
+    }
+   ]
+  }
+ }
+}

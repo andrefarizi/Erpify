@@ -1,0 +1,725 @@
+{
+ "masters": {
+  "promo": [
+   {
+    "name": "Grosir akhir tahun",
+    "stage": "Berjalan",
+    "data": {
+     "ket": "Diskon 5% di atas Rp10 juta",
+     "berlaku_untuk": "Semua pelanggan",
+     "mulai": "2026-12-01",
+     "selesai": "2026-12-31",
+     "dipakai": 42,
+     "potongan": 21400000,
+     "jenis": "Diskon persen",
+     "nilai": 5,
+     "syarat": "Pesanan di atas Rp10.000.000",
+     "bisa_digabung": "Tidak",
+     "ringkas": "Diskon 5% untuk pesanan di atas Rp10.000.000",
+     "angka": [
+      [
+       "42 kali",
+       "Oleh 19 pelanggan"
+      ],
+      [
+       "Rp21.400.000",
+       "Dari batas Rp30.000.000"
+      ],
+      [
+       "Rp428.000.000",
+       "18% dari penjualan Desember"
+      ],
+      [
+       "3 hari",
+       "Selesai 31 Des 2026"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "SO/MDN/2026/12/00091"
+       ],
+       [
+        "Toko Berkah Jaya"
+       ],
+       [
+        "Rp10.861.350"
+       ],
+       [
+        "Rp515.000"
+       ]
+      ],
+      [
+       [
+        "SO/MDN/2026/12/00086"
+       ],
+       [
+        "Kedai Kopi Lintong"
+       ],
+       [
+        "Rp23.040.000"
+       ],
+       [
+        "Rp1.092.000"
+       ]
+      ],
+      [
+       [
+        "SO/MDN/2026/12/00079"
+       ],
+       [
+        "Koperasi Harapan"
+       ],
+       [
+        "Rp34.200.000"
+       ],
+       [
+        "Rp1.621.000"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Paket kopi dan gula",
+    "stage": "Berjalan",
+    "data": {
+     "ket": "Beli 10 dus gratis 1",
+     "berlaku_untuk": "Pelanggan grosir",
+     "mulai": "2026-12-01",
+     "selesai": "2027-01-31",
+     "dipakai": 18,
+     "potongan": 9720000
+    }
+   },
+   {
+    "name": "Imlek 2027",
+    "stage": "Terjadwal",
+    "data": {
+     "ket": "Diskon 8% semua teh",
+     "berlaku_untuk": "Semua pelanggan",
+     "mulai": "2027-02-01",
+     "selesai": "2027-02-17",
+     "dipakai": 0,
+     "potongan": 0
+    }
+   },
+   {
+    "name": "Habiskan stok cokelat",
+    "stage": "Berjalan",
+    "data": {
+     "ket": "Diskon 20%",
+     "berlaku_untuk": "Toko dan kedai",
+     "mulai": "2026-12-20",
+     "selesai": "2027-01-12",
+     "dipakai": 7,
+     "potongan": 1488000
+    }
+   }
+  ]
+ },
+ "documents": {
+  "penawaran": {
+   "counts": {
+    "Semua": 134,
+    "Draf": 3,
+    "Dikirim": 9,
+    "Diterima": 98,
+    "Kalah": 24
+   },
+   "rows": [
+    {
+     "number": "QT/MDN/2026/12/00067",
+     "status": "submitted",
+     "date": "2026-12-28",
+     "amount": 18516221,
+     "data": {
+      "pelanggan": "Minimarket Simpang Pos",
+      "berlaku_sampai": "2027-01-04",
+      "sales": "Sari Nasution",
+      "pembayaran": "Tempo 14 hari",
+      "daftar_harga": "Grosir",
+      "diskon": 12
+     },
+     "lines": [
+      {
+       "barang": "Kopi Sidikalang 250 g",
+       "jumlah": 10,
+       "satuan": "Dus",
+       "harga": 1320000,
+       "total": 13200000,
+       "sku": "KOP-250"
+      },
+      {
+       "barang": "Gula aren 500 g",
+       "jumlah": 8,
+       "satuan": "Dus",
+       "harga": 590000,
+       "total": 4720000,
+       "sku": "GUL-500"
+      },
+      {
+       "barang": "Beras Tanjung 5 kg",
+       "jumlah": 14,
+       "satuan": "Sak",
+       "harga": 74000,
+       "total": 1036000,
+       "sku": "BRS-005"
+      }
+     ]
+    },
+    {
+     "number": "QT/MDN/2026/12/00066",
+     "status": "approved",
+     "date": "2026-12-27",
+     "amount": 18720000,
+     "data": {
+      "pelanggan": "Minimarket Simpang Pos",
+      "berlaku_sampai": "2027-01-03",
+      "sales": "Yusuf Lubis"
+     }
+    },
+    {
+     "number": "QT/MDN/2026/12/00065",
+     "status": "posted",
+     "date": "2026-12-27",
+     "amount": 41250000,
+     "data": {
+      "pelanggan": "Warung Bu Tini",
+      "berlaku_sampai": "2027-01-02",
+      "sales": "Maria Simbolon"
+     }
+    },
+    {
+     "number": "QT/MDN/2026/12/00064",
+     "status": "approved",
+     "date": "2026-12-24",
+     "amount": 9860000,
+     "data": {
+      "pelanggan": "RM Pagaruyung",
+      "berlaku_sampai": "2026-12-30",
+      "sales": "Dimas Prakoso"
+     }
+    },
+    {
+     "number": "QT/MDN/2026/12/00063",
+     "status": "posted",
+     "date": "2026-12-23",
+     "amount": 12600000,
+     "data": {
+      "pelanggan": "Toko Sinar Pagi",
+      "berlaku_sampai": "2026-12-30",
+      "sales": "Andi Wijaya"
+     }
+    },
+    {
+     "number": "QT/MDN/2026/12/00062",
+     "status": "rejected",
+     "date": "2026-12-22",
+     "amount": 7425000,
+     "data": {
+      "pelanggan": "Koperasi Harapan",
+      "berlaku_sampai": "2026-12-29",
+      "sales": "Putri Harahap"
+     }
+    },
+    {
+     "number": "QT/MDN/2026/12/00061",
+     "status": "draft",
+     "date": "2026-12-21",
+     "amount": 31080000,
+     "data": {
+      "pelanggan": "Kedai Kopi Lintong",
+      "berlaku_sampai": "2026-12-28",
+      "sales": "Joko Santoso"
+     }
+    },
+    {
+     "number": "QT/MDN/2026/12/00060",
+     "status": "void",
+     "stage": "Lewat waktu",
+     "date": "2026-12-19",
+     "amount": 5940000,
+     "data": {
+      "pelanggan": "Toko Amanah",
+      "berlaku_sampai": "2026-12-26",
+      "sales": "Lestari Ginting"
+     }
+    }
+   ]
+  },
+  "pesanan-penjualan": {
+   "counts": {
+    "Semua": 312,
+    "Draf": 5,
+    "Menunggu": 2,
+    "Belum dikirim": 9,
+    "Terkirim": 291
+   },
+   "rows": [
+    {
+     "number": "SO/MDN/2026/12/00091",
+     "status": "approved",
+     "amount": 10861350,
+     "data": {
+      "pelanggan": "Toko Berkah Jaya",
+      "tanggal_kirim": "2027-01-04",
+      "dikirim": "0 dari 30",
+      "alamat": "Jl. Setia Budi 41",
+      "pembayaran": "Tempo 30 hari",
+      "dari_penawaran": "QT/MDN/2026/12/00062",
+      "gudang": "Gudang utama"
+     },
+     "lines": [
+      {
+       "barang": "Kopi Sidikalang 250 g",
+       "jumlah": 4,
+       "satuan": "Dus",
+       "harga": 1320000,
+       "total": 5280000,
+       "sku": "KOP-250"
+      },
+      {
+       "barang": "Gula aren 500 g",
+       "jumlah": 6,
+       "satuan": "Dus",
+       "harga": 590000,
+       "total": 3540000,
+       "sku": "GUL-500"
+      },
+      {
+       "barang": "Beras Tanjung 5 kg",
+       "jumlah": 20,
+       "satuan": "Sak",
+       "harga": 74000,
+       "total": 1480000,
+       "sku": "BRS-005"
+      }
+     ]
+    },
+    {
+     "number": "SO/MDN/2026/12/00090",
+     "status": "approved",
+     "stage": "Lewat batas kredit",
+     "amount": 18720000,
+     "data": {
+      "pelanggan": "Minimarket Simpang Pos",
+      "tanggal_kirim": "2027-01-03",
+      "dikirim": "0 dari 12"
+     }
+    },
+    {
+     "number": "SO/MDN/2026/12/00089",
+     "status": "posted",
+     "amount": 41250000,
+     "data": {
+      "pelanggan": "Warung Bu Tini",
+      "tanggal_kirim": "2027-01-02",
+      "dikirim": "Lengkap"
+     }
+    },
+    {
+     "number": "SO/MDN/2026/12/00088",
+     "status": "approved",
+     "stage": "Sebagian dikirim",
+     "amount": 9860000,
+     "data": {
+      "pelanggan": "RM Pagaruyung",
+      "tanggal_kirim": "2026-12-30",
+      "dikirim": "8 dari 20"
+     }
+    },
+    {
+     "number": "SO/MDN/2026/12/00087",
+     "status": "posted",
+     "amount": 12600000,
+     "data": {
+      "pelanggan": "Toko Sinar Pagi",
+      "tanggal_kirim": "2026-12-30",
+      "dikirim": "Lengkap"
+     }
+    },
+    {
+     "number": "SO/MDN/2026/12/00086",
+     "status": "posted",
+     "amount": 7425000,
+     "data": {
+      "pelanggan": "Koperasi Harapan",
+      "tanggal_kirim": "2026-12-29",
+      "dikirim": "Lengkap"
+     }
+    },
+    {
+     "number": "SO/MDN/2026/12/00085",
+     "status": "draft",
+     "amount": 31080000,
+     "data": {
+      "pelanggan": "Kedai Kopi Lintong",
+      "tanggal_kirim": "2026-12-28",
+      "dikirim": "0 dari 6"
+     }
+    },
+    {
+     "number": "SO/MDN/2026/12/00084",
+     "status": "void",
+     "amount": 5940000,
+     "data": {
+      "pelanggan": "Toko Amanah",
+      "tanggal_kirim": "2026-12-26",
+      "dikirim": "0 dari 9"
+     }
+    }
+   ]
+  },
+  "surat-jalan": {
+   "counts": {
+    "Semua": 305,
+    "Siap kirim": 4,
+    "Dalam perjalanan": 6,
+    "Diterima": 293
+   },
+   "rows": [
+    {
+     "number": "SJ/MDN/2026/12/00112",
+     "status": "approved",
+     "date": "2026-12-28",
+     "data": {
+      "pesanan": "SO/MDN/2026/12/00091",
+      "pelanggan": "Toko Berkah Jaya",
+      "sopir": "Joko Santoso",
+      "alamat": "Jl. Setia Budi 41",
+      "kendaraan": "BK 8123 XY",
+      "berangkat": "2026-12-28T09:00"
+     },
+     "lines": [
+      {
+       "barang": "Kopi Sidikalang 250 g",
+       "dipesan": 4,
+       "dikirim": 4,
+       "satuan": "Dus",
+       "rak": "A-03",
+       "sku": "KOP-250"
+      },
+      {
+       "barang": "Gula aren 500 g",
+       "dipesan": 6,
+       "dikirim": 6,
+       "satuan": "Dus",
+       "rak": "B-01",
+       "sku": "GUL-500"
+      },
+      {
+       "barang": "Beras Tanjung 5 kg",
+       "dipesan": 20,
+       "dikirim": 20,
+       "satuan": "Sak",
+       "rak": "A-01",
+       "sku": "BRS-005"
+      }
+     ]
+    },
+    {
+     "number": "SJ/MDN/2026/12/00111",
+     "status": "approved",
+     "date": "2026-12-27",
+     "data": {
+      "pesanan": "SO/MDN/2026/12/00090",
+      "pelanggan": "Minimarket Simpang Pos",
+      "sopir": "Ucok Marbun"
+     }
+    },
+    {
+     "number": "SJ/MDN/2026/12/00110",
+     "status": "posted",
+     "date": "2026-12-27",
+     "data": {
+      "pesanan": "SO/MDN/2026/12/00088",
+      "pelanggan": "Warung Bu Tini",
+      "sopir": "Joko Santoso"
+     }
+    },
+    {
+     "number": "SJ/MDN/2026/12/00109",
+     "status": "posted",
+     "date": "2026-12-24",
+     "data": {
+      "pesanan": "SO/MDN/2026/12/00087",
+      "pelanggan": "RM Pagaruyung",
+      "sopir": "Joko Santoso"
+     }
+    },
+    {
+     "number": "SJ/MDN/2026/12/00108",
+     "status": "posted",
+     "date": "2026-12-23",
+     "data": {
+      "pesanan": "SO/MDN/2026/12/00086",
+      "pelanggan": "Toko Sinar Pagi",
+      "sopir": "Ucok Marbun"
+     }
+    },
+    {
+     "number": "SJ/MDN/2026/12/00107",
+     "status": "draft",
+     "date": "2026-12-22",
+     "data": {
+      "pesanan": "SO/MDN/2026/12/00084",
+      "pelanggan": "Koperasi Harapan",
+      "sopir": "Joko Santoso"
+     }
+    },
+    {
+     "number": "SJ/MDN/2026/12/00106",
+     "status": "posted",
+     "date": "2026-12-21",
+     "data": {
+      "pesanan": "SO/MDN/2026/12/00083",
+      "pelanggan": "Kedai Kopi Lintong",
+      "sopir": "Joko Santoso"
+     }
+    },
+    {
+     "number": "SJ/MDN/2026/12/00105",
+     "status": "rejected",
+     "stage": "Ditolak pelanggan",
+     "date": "2026-12-19",
+     "data": {
+      "pesanan": "SO/MDN/2026/12/00081",
+      "pelanggan": "Toko Amanah",
+      "sopir": "Ucok Marbun"
+     }
+    }
+   ]
+  },
+  "faktur": {
+   "counts": {
+    "Semua": 301,
+    "Belum dibayar": 23,
+    "Lewat jatuh tempo": 11,
+    "Lunas": 267
+   },
+   "rows": [
+    {
+     "number": "INV/MDN/2026/12/00104",
+     "status": "approved",
+     "amount": 10861350,
+     "data": {
+      "pelanggan": "Toko Berkah Jaya",
+      "tanggal_faktur": "2026-12-28",
+      "jatuh_tempo": "2027-01-04",
+      "sisa": 10861350,
+      "surat_jalan": "SJ/MDN/2026/12/00112",
+      "faktur_pajak": "Belum diunggah"
+     },
+     "lines": [
+      {
+       "barang": "Kopi Sidikalang 250 g",
+       "jumlah": 4,
+       "satuan": "Dus",
+       "harga": 1320000,
+       "total": 5280000,
+       "sku": "KOP-250"
+      },
+      {
+       "barang": "Gula aren 500 g",
+       "jumlah": 6,
+       "satuan": "Dus",
+       "harga": 590000,
+       "total": 3540000,
+       "sku": "GUL-500"
+      },
+      {
+       "barang": "Beras Tanjung 5 kg",
+       "jumlah": 20,
+       "satuan": "Sak",
+       "harga": 74000,
+       "total": 1480000,
+       "sku": "BRS-005"
+      }
+     ]
+    },
+    {
+     "number": "INV/MDN/2026/12/00103",
+     "status": "approved",
+     "stage": "Lewat 12 hari",
+     "amount": 18720000,
+     "data": {
+      "pelanggan": "Minimarket Simpang Pos",
+      "tanggal_faktur": "2026-12-27",
+      "jatuh_tempo": "2027-01-03",
+      "sisa": 18720000
+     }
+    },
+    {
+     "number": "INV/MDN/2026/12/00102",
+     "status": "posted",
+     "amount": 41250000,
+     "data": {
+      "pelanggan": "Warung Bu Tini",
+      "tanggal_faktur": "2026-12-27",
+      "jatuh_tempo": "2027-01-02",
+      "sisa": 0
+     }
+    },
+    {
+     "number": "INV/MDN/2026/12/00101",
+     "status": "approved",
+     "stage": "Dibayar sebagian",
+     "amount": 9860000,
+     "data": {
+      "pelanggan": "RM Pagaruyung",
+      "tanggal_faktur": "2026-12-24",
+      "jatuh_tempo": "2026-12-30",
+      "sisa": 4860000
+     }
+    },
+    {
+     "number": "INV/MDN/2026/12/00100",
+     "status": "posted",
+     "amount": 12600000,
+     "data": {
+      "pelanggan": "Toko Sinar Pagi",
+      "tanggal_faktur": "2026-12-23",
+      "jatuh_tempo": "2026-12-30",
+      "sisa": 0
+     }
+    },
+    {
+     "number": "INV/MDN/2026/12/00099",
+     "status": "posted",
+     "amount": 7425000,
+     "data": {
+      "pelanggan": "Koperasi Harapan",
+      "tanggal_faktur": "2026-12-22",
+      "jatuh_tempo": "2026-12-29",
+      "sisa": 0
+     }
+    },
+    {
+     "number": "INV/MDN/2026/12/00098",
+     "status": "approved",
+     "stage": "Lewat 3 hari",
+     "amount": 31080000,
+     "data": {
+      "pelanggan": "Kedai Kopi Lintong",
+      "tanggal_faktur": "2026-12-21",
+      "jatuh_tempo": "2026-12-28",
+      "sisa": 31080000
+     }
+    },
+    {
+     "number": "INV/MDN/2026/12/00097",
+     "status": "posted",
+     "amount": 5940000,
+     "data": {
+      "pelanggan": "Toko Amanah",
+      "tanggal_faktur": "2026-12-19",
+      "jatuh_tempo": "2026-12-26",
+      "sisa": 0
+     }
+    }
+   ]
+  },
+  "retur-penjualan": {
+   "counts": {
+    "Semua": 26,
+    "Menunggu barang": 1,
+    "Selesai": 23,
+    "Ditolak": 2
+   },
+   "rows": [
+    {
+     "number": "SRT/MDN/2026/12/00008",
+     "status": "approved",
+     "amount": 622155,
+     "data": {
+      "faktur": "INV/MDN/2026/12/00104",
+      "pelanggan": "Toko Berkah Jaya",
+      "alasan": "Kemasan bocor",
+      "penggantian": "Potong piutang"
+     },
+     "lines": [
+      {
+       "barang": "Gula aren 500 g",
+       "jumlah": 1,
+       "satuan": "Dus",
+       "kembali_ke": "Karantina",
+       "total": 560500,
+       "sku": "GUL-500"
+      }
+     ]
+    },
+    {
+     "number": "SRT/MDN/2026/12/00007",
+     "status": "posted",
+     "amount": 18720000,
+     "data": {
+      "faktur": "INV/MDN/2026/12/00098",
+      "pelanggan": "Minimarket Simpang Pos",
+      "alasan": "Salah kirim"
+     }
+    },
+    {
+     "number": "SRT/MDN/2026/12/00006",
+     "status": "posted",
+     "amount": 41250000,
+     "data": {
+      "faktur": "INV/MDN/2026/12/00091",
+      "pelanggan": "Warung Bu Tini",
+      "alasan": "Tidak laku"
+     }
+    },
+    {
+     "number": "SRT/MDN/2026/12/00005",
+     "status": "posted",
+     "amount": 9860000,
+     "data": {
+      "faktur": "INV/MDN/2026/12/00089",
+      "pelanggan": "RM Pagaruyung",
+      "alasan": "Kemasan bocor"
+     }
+    },
+    {
+     "number": "SRT/MDN/2026/12/00004",
+     "status": "rejected",
+     "amount": 12600000,
+     "data": {
+      "faktur": "INV/MDN/2026/12/00088",
+      "pelanggan": "Toko Sinar Pagi",
+      "alasan": "Salah kirim"
+     }
+    },
+    {
+     "number": "SRT/MDN/2026/12/00003",
+     "status": "posted",
+     "amount": 7425000,
+     "data": {
+      "faktur": "INV/MDN/2026/12/00086",
+      "pelanggan": "Koperasi Harapan",
+      "alasan": "Tidak laku"
+     }
+    },
+    {
+     "number": "SRT/MDN/2026/12/00002",
+     "status": "approved",
+     "amount": 31080000,
+     "data": {
+      "faktur": "INV/MDN/2026/12/00085",
+      "pelanggan": "Kedai Kopi Lintong",
+      "alasan": "Kemasan bocor"
+     }
+    },
+    {
+     "number": "SRT/MDN/2026/12/00001",
+     "status": "posted",
+     "amount": 5940000,
+     "data": {
+      "faktur": "INV/MDN/2026/12/00083",
+      "pelanggan": "Toko Amanah",
+      "alasan": "Salah kirim"
+     }
+    }
+   ]
+  }
+ }
+}

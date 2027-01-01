@@ -1,0 +1,590 @@
+{
+ "masters": {
+  "mesin-kasir": [
+   {
+    "name": "Kasir 1",
+    "stage": "Buka",
+    "data": {
+     "ket": "Toko Gatot Subroto",
+     "kasir_sekarang": "Putri Harahap",
+     "buka_sejak": "2026-12-28T08:00",
+     "penjualan_hari_ini": 8420000,
+     "tempat": "Toko Gatot Subroto",
+     "printer_struk": "Epson TM-T82",
+     "laci_uang": "Terhubung",
+     "pemindai": "Honeywell 1450g",
+     "ringkas": "Toko Gatot Subroto",
+     "angka": [
+      [
+       "Rp8.420.000",
+       "64 transaksi"
+      ],
+      [
+       "Rp3.120.000",
+       "termasuk modal"
+      ],
+      [
+       "Rp4.500",
+       "3 kali"
+      ],
+      [
+       "4.2.1",
+       "terbaru"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "27 Desember 2026",
+        "TKS 00102"
+       ],
+       [
+        "Putri Harahap"
+       ],
+       [
+        "Rp21.480.000"
+       ],
+       [
+        "Rp0"
+       ]
+      ],
+      [
+       [
+        "26 Desember 2026",
+        "TKS 00099"
+       ],
+       [
+        "Lestari Ginting"
+       ],
+       [
+        "Rp19.875.000"
+       ],
+       [
+        "-Rp2.500"
+       ]
+      ],
+      [
+       [
+        "24 Desember 2026",
+        "TKS 00096"
+       ],
+       [
+        "Putri Harahap"
+       ],
+       [
+        "Rp27.640.000"
+       ],
+       [
+        "Rp0"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Kasir 2",
+    "stage": "Buka",
+    "data": {
+     "ket": "Toko Gatot Subroto",
+     "kasir_sekarang": "Lestari Ginting",
+     "buka_sejak": "2026-12-28T08:10",
+     "penjualan_hari_ini": 6980000
+    }
+   },
+   {
+    "name": "Kasir Belawan",
+    "stage": "Buka",
+    "data": {
+     "ket": "Gerai Belawan",
+     "kasir_sekarang": "Bona Sitorus",
+     "buka_sejak": "2026-12-28T09:00",
+     "penjualan_hari_ini": 3240000
+    }
+   },
+   {
+    "name": "Kasir pameran",
+    "stage": "Tutup",
+    "data": {
+     "ket": "Dipindah-pindah",
+     "kasir_sekarang": "Sari Nasution",
+     "penjualan_hari_ini": 0
+    }
+   }
+  ]
+ },
+ "documents": {
+  "buka-kasir": {
+   "counts": {
+    "Semua": 104,
+    "Buka": 3,
+    "Tutup": 101
+   },
+   "rows": [
+    {
+     "number": "BK/MDN/2026/12/00104",
+     "status": "approved",
+     "data": {
+      "kasir_ket": "Kasir 1",
+      "kasir": "Putri Harahap",
+      "dibuka": "2026-12-28T08:00",
+      "modal_awal": 500000,
+      "mesin": "Kasir 1",
+      "diserahkan_oleh": "Yusuf Lubis",
+      "giliran": "Pagi, 08.00 sampai 15.00"
+     },
+     "lines": [
+      {
+       "pecahan": 50000,
+       "lembar": 4,
+       "jumlah": 200000
+      },
+      {
+       "pecahan": 20000,
+       "lembar": 8,
+       "jumlah": 160000
+      },
+      {
+       "pecahan": 10000,
+       "lembar": 10,
+       "jumlah": 100000
+      },
+      {
+       "pecahan": 5000,
+       "lembar": 8,
+       "jumlah": 40000
+      }
+     ]
+    },
+    {
+     "number": "BK/MDN/2026/12/00103",
+     "status": "approved",
+     "data": {
+      "kasir_ket": "Kasir 2",
+      "kasir": "Lestari Ginting",
+      "dibuka": "2026-12-28T08:10",
+      "modal_awal": 500000
+     }
+    },
+    {
+     "number": "BK/MDN/2026/12/00102",
+     "status": "approved",
+     "data": {
+      "kasir_ket": "Kasir Belawan",
+      "kasir": "Bona Sitorus",
+      "dibuka": "2026-12-28T09:00",
+      "modal_awal": 300000
+     }
+    },
+    {
+     "number": "BK/MDN/2026/12/00101",
+     "status": "posted",
+     "data": {
+      "kasir_ket": "Kasir 1",
+      "kasir": "Putri Harahap",
+      "dibuka": "2026-12-27T08:02",
+      "modal_awal": 500000
+     }
+    },
+    {
+     "number": "BK/MDN/2026/12/00100",
+     "status": "posted",
+     "data": {
+      "kasir_ket": "Kasir 2",
+      "kasir": "Lestari Ginting",
+      "dibuka": "2026-12-27T08:05",
+      "modal_awal": 500000
+     }
+    },
+    {
+     "number": "BK/MDN/2026/12/00099",
+     "status": "posted",
+     "data": {
+      "kasir_ket": "Kasir Belawan",
+      "kasir": "Bona Sitorus",
+      "dibuka": "2026-12-27T09:10",
+      "modal_awal": 300000
+     }
+    },
+    {
+     "number": "BK/MDN/2026/12/00098",
+     "status": "posted",
+     "data": {
+      "kasir_ket": "Kasir 1",
+      "kasir": "Lestari Ginting",
+      "dibuka": "2026-12-26T08:00",
+      "modal_awal": 500000
+     }
+    },
+    {
+     "number": "BK/MDN/2026/12/00097",
+     "status": "posted",
+     "data": {
+      "kasir_ket": "Kasir 2",
+      "kasir": "Putri Harahap",
+      "dibuka": "2026-12-26T08:12",
+      "modal_awal": 500000
+     }
+    }
+   ]
+  },
+  "transaksi": {
+   "counts": {
+    "Semua": 3412,
+    "Hari ini": 142,
+    "Ditahan": 1
+   },
+   "rows": [
+    {
+     "number": "TRX/MDN/2026/12/00143",
+     "status": "posted",
+     "amount": 141500,
+     "data": {
+      "pelanggan_ket": "3 jenis barang",
+      "pelanggan": "Toko Amanah",
+      "kasir": "Putri Harahap",
+      "bayar": "Tunai",
+      "waktu": "2026-12-28T14:22",
+      "mesin": "Kasir 1"
+     },
+     "lines": [
+      {
+       "barang": "Kopi Sidikalang 250 g",
+       "jumlah": 2,
+       "harga": 32000,
+       "total": 64000,
+       "sku": "KOP-250"
+      },
+      {
+       "barang": "Gula aren 500 g",
+       "jumlah": 1,
+       "harga": 24000,
+       "total": 24000,
+       "sku": "GUL-500"
+      },
+      {
+       "barang": "Minyak goreng 1 L",
+       "jumlah": 3,
+       "harga": 19500,
+       "total": 58500,
+       "sku": "MNY-001"
+      }
+     ]
+    },
+    {
+     "number": "TRX/MDN/2026/12/00142",
+     "status": "posted",
+     "amount": 32000,
+     "data": {
+      "pelanggan_ket": "1 jenis barang",
+      "pelanggan": "Pelanggan umum",
+      "kasir": "Lestari Ginting",
+      "bayar": "QRIS"
+     }
+    },
+    {
+     "number": "TRX/MDN/2026/12/00141",
+     "status": "posted",
+     "stage": "Piutang",
+     "amount": 684000,
+     "data": {
+      "pelanggan_ket": "7 jenis barang",
+      "pelanggan": "Warung Bu Tini",
+      "kasir": "Putri Harahap",
+      "bayar": "Piutang"
+     }
+    },
+    {
+     "number": "TRX/MDN/2026/12/00140",
+     "status": "posted",
+     "amount": 102000,
+     "data": {
+      "pelanggan_ket": "2 jenis barang",
+      "pelanggan": "Pelanggan umum",
+      "kasir": "Bona Sitorus",
+      "bayar": "QRIS"
+     }
+    },
+    {
+     "number": "TRX/MDN/2026/12/00139",
+     "status": "posted",
+     "amount": 88500,
+     "data": {
+      "pelanggan_ket": "4 jenis barang",
+      "pelanggan": "Pelanggan umum",
+      "kasir": "Lestari Ginting",
+      "bayar": "Tunai"
+     }
+    },
+    {
+     "number": "TRX/MDN/2026/12/00138",
+     "status": "posted",
+     "amount": 472000,
+     "data": {
+      "pelanggan_ket": "2 jenis barang",
+      "pelanggan": "Kedai Kopi Lintong",
+      "kasir": "Putri Harahap",
+      "bayar": "Kartu"
+     }
+    },
+    {
+     "number": "TRX/MDN/2026/12/00137",
+     "status": "posted",
+     "amount": 19500,
+     "data": {
+      "pelanggan_ket": "1 jenis barang",
+      "pelanggan": "Pelanggan umum",
+      "kasir": "Bona Sitorus",
+      "bayar": "QRIS"
+     }
+    },
+    {
+     "number": "TRX/MDN/2026/12/00136",
+     "status": "posted",
+     "amount": 216000,
+     "data": {
+      "pelanggan_ket": "5 jenis barang",
+      "pelanggan": "Pelanggan umum",
+      "kasir": "Lestari Ginting",
+      "bayar": "Tunai"
+     }
+    }
+   ]
+  },
+  "retur-kasir": {
+   "counts": {
+    "Semua": 38,
+    "Menunggu": 1,
+    "Selesai": 37
+   },
+   "rows": [
+    {
+     "number": "RK/MDN/2026/12/00011",
+     "status": "posted",
+     "amount": 32000,
+     "data": {
+      "pelanggan_ket": "TRX 00118",
+      "pelanggan": "Pelanggan umum",
+      "alasan": "Kemasan bocor",
+      "ganti": "Uang",
+      "transaksi_asal": "TRX/MDN/2026/12/00118"
+     },
+     "lines": [
+      {
+       "barang": "Kopi Sidikalang 250 g",
+       "jumlah": 1,
+       "masuk_ke": "Rak karantina",
+       "nilai": 32000,
+       "sku": "LOT-261215-B"
+      }
+     ]
+    },
+    {
+     "number": "RK/MDN/2026/12/00010",
+     "status": "submitted",
+     "amount": 24000,
+     "data": {
+      "pelanggan_ket": "TRX 00097",
+      "pelanggan": "Warung Bu Tini",
+      "alasan": "Salah barang",
+      "ganti": "Barang sama"
+     }
+    },
+    {
+     "number": "RK/MDN/2026/12/00009",
+     "status": "posted",
+     "amount": 19500,
+     "data": {
+      "pelanggan_ket": "TRX 00081",
+      "pelanggan": "Pelanggan umum",
+      "alasan": "Berubah pikiran",
+      "ganti": "Uang"
+     }
+    },
+    {
+     "number": "RK/MDN/2026/12/00008",
+     "status": "posted",
+     "amount": 78000,
+     "data": {
+      "pelanggan_ket": "TRX 00064",
+      "pelanggan": "Toko Amanah",
+      "alasan": "Kemasan penyok",
+      "ganti": "Barang sama"
+     }
+    },
+    {
+     "number": "RK/MDN/2026/12/00007",
+     "status": "posted",
+     "amount": 14500,
+     "data": {
+      "pelanggan_ket": "TRX 00052",
+      "pelanggan": "Pelanggan umum",
+      "alasan": "Salah barang",
+      "ganti": "Uang"
+     }
+    },
+    {
+     "number": "RK/MDN/2026/12/00006",
+     "status": "posted",
+     "amount": 27500,
+     "data": {
+      "pelanggan_ket": "TRX 00040",
+      "pelanggan": "Pelanggan umum",
+      "alasan": "Kedaluwarsa dekat",
+      "ganti": "Uang"
+     }
+    },
+    {
+     "number": "RK/MDN/2026/12/00005",
+     "status": "posted",
+     "amount": 118000,
+     "data": {
+      "pelanggan_ket": "TRX 00031",
+      "pelanggan": "Kedai Kopi Lintong",
+      "alasan": "Salah barang",
+      "ganti": "Barang lain"
+     }
+    },
+    {
+     "number": "RK/MDN/2026/12/00004",
+     "status": "posted",
+     "amount": 32000,
+     "data": {
+      "pelanggan_ket": "TRX 00022",
+      "pelanggan": "Pelanggan umum",
+      "alasan": "Kemasan bocor",
+      "ganti": "Barang sama"
+     }
+    }
+   ]
+  },
+  "tutup-kasir": {
+   "counts": {
+    "Semua": 101,
+    "Ada selisih": 6,
+    "Cocok": 95
+   },
+   "rows": [
+    {
+     "number": "TKS/MDN/2026/12/00102",
+     "status": "posted",
+     "amount": 21480000,
+     "data": {
+      "kasir_ket": "Kasir 1, 27 Des",
+      "kasir": "Putri Harahap",
+      "tunai": 7840000,
+      "selisih": 0,
+      "mesin": "Kasir 1",
+      "giliran": "27 Des, 08.02 sampai 20.05",
+      "transaksi": 158,
+      "selesai_pukul": "20.05"
+     },
+     "lines": [
+      {
+       "cara": "Tunai",
+       "sistem": 7840000,
+       "dihitung": 7840000,
+       "selisih": 0
+      },
+      {
+       "cara": "QRIS",
+       "sistem": 9115000,
+       "dihitung": 9115000,
+       "selisih": 0
+      },
+      {
+       "cara": "Kartu debit",
+       "sistem": 3525000,
+       "dihitung": 3525000,
+       "selisih": 0
+      },
+      {
+       "cara": "Piutang toko",
+       "sistem": 1000000,
+       "dihitung": 1000000,
+       "selisih": 0
+      }
+     ]
+    },
+    {
+     "number": "TKS/MDN/2026/12/00101",
+     "status": "posted",
+     "amount": 15320000,
+     "data": {
+      "kasir_ket": "Kasir 2, 27 Des",
+      "kasir": "Lestari Ginting",
+      "tunai": 5610000,
+      "selisih": 0
+     }
+    },
+    {
+     "number": "TKS/MDN/2026/12/00100",
+     "status": "posted",
+     "stage": "Selisih",
+     "amount": 7110000,
+     "data": {
+      "kasir_ket": "Kasir Belawan, 27 Des",
+      "kasir": "Bona Sitorus",
+      "tunai": 3420000,
+      "selisih": -12000
+     }
+    },
+    {
+     "number": "TKS/MDN/2026/12/00099",
+     "status": "posted",
+     "stage": "Selisih",
+     "amount": 19875000,
+     "data": {
+      "kasir_ket": "Kasir 1, 26 Des",
+      "kasir": "Lestari Ginting",
+      "tunai": 7155000,
+      "selisih": -2500
+     }
+    },
+    {
+     "number": "TKS/MDN/2026/12/00098",
+     "status": "posted",
+     "amount": 14260000,
+     "data": {
+      "kasir_ket": "Kasir 2, 26 Des",
+      "kasir": "Putri Harahap",
+      "tunai": 5204000,
+      "selisih": 0
+     }
+    },
+    {
+     "number": "TKS/MDN/2026/12/00097",
+     "status": "posted",
+     "amount": 6840000,
+     "data": {
+      "kasir_ket": "Kasir Belawan, 26 Des",
+      "kasir": "Bona Sitorus",
+      "tunai": 3180000,
+      "selisih": 0
+     }
+    },
+    {
+     "number": "TKS/MDN/2026/12/00096",
+     "status": "posted",
+     "amount": 27640000,
+     "data": {
+      "kasir_ket": "Kasir 1, 24 Des",
+      "kasir": "Putri Harahap",
+      "tunai": 9940000,
+      "selisih": 0
+     }
+    },
+    {
+     "number": "TKS/MDN/2026/12/00095",
+     "status": "posted",
+     "amount": 18930000,
+     "data": {
+      "kasir_ket": "Kasir 2, 24 Des",
+      "kasir": "Lestari Ginting",
+      "tunai": 6850000,
+      "selisih": 0
+     }
+    }
+   ]
+  }
+ }
+}

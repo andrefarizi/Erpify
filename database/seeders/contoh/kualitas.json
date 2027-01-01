@@ -1,0 +1,684 @@
+{
+ "masters": {
+  "standar-mutu": [
+   {
+    "name": "Kopi bubuk kemasan",
+    "code": "STD-001",
+    "data": {
+     "dipakai": "Barang jadi",
+     "titik_periksa": 6,
+     "contoh": 5,
+     "kategori": "Kopi",
+     "pemeriksa": "Putri Harahap",
+     "acuan": "SNI 8964:2021",
+     "ringkas": "STD-001, dipakai 4 produk",
+     "angka": [
+      [
+       "6",
+       "2 wajib difoto"
+      ],
+      [
+       "97%",
+       "31 dari 32 lot"
+      ],
+      [
+       "5 pcs",
+       "setiap lot"
+      ],
+      [
+       "1 Jul 2026",
+       "Berikutnya Jan 2027"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "Berat bersih",
+        "Timbang 5 contoh"
+       ],
+       [
+        "247 sampai 255 g"
+       ],
+       [
+        "Timbangan digital"
+       ],
+       [
+        "Tidak"
+       ]
+      ],
+      [
+       [
+        "Segel kemasan",
+        "Tekan dan rendam"
+       ],
+       [
+        "Tidak bocor"
+       ],
+       [
+        "Bak air"
+       ],
+       [
+        "Ya"
+       ]
+      ],
+      [
+       [
+        "Kadar air",
+        "Ambil 10 g"
+       ],
+       [
+        "Paling tinggi 5%"
+       ],
+       [
+        "Alat ukur kadar air"
+       ],
+       [
+        "Tidak"
+       ]
+      ],
+      [
+       [
+        "Label dan tanggal",
+        "Lihat"
+       ],
+       [
+        "Terbaca dan benar"
+       ],
+       [
+        "Mata"
+       ],
+       [
+        "Ya"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Biji kopi mentah",
+    "code": "STD-002",
+    "data": {
+     "dipakai": "Barang masuk",
+     "titik_periksa": 5,
+     "contoh": 2
+    }
+   },
+   {
+    "name": "Gula aren",
+    "code": "STD-003",
+    "data": {
+     "dipakai": "Barang masuk",
+     "titik_periksa": 4,
+     "contoh": 1
+    }
+   },
+   {
+    "name": "Beras",
+    "code": "STD-004",
+    "data": {
+     "dipakai": "Barang masuk",
+     "titik_periksa": 5,
+     "contoh": 1
+    }
+   },
+   {
+    "name": "Minyak goreng",
+    "code": "STD-005",
+    "stage": "Nonaktif",
+    "data": {
+     "dipakai": "Barang masuk",
+     "titik_periksa": 3,
+     "contoh": 3
+    }
+   },
+   {
+    "name": "Teh kering",
+    "code": "STD-006",
+    "data": {
+     "dipakai": "Barang jadi",
+     "titik_periksa": 5,
+     "contoh": 5
+    }
+   },
+   {
+    "name": "Kemasan plastik",
+    "code": "STD-007",
+    "data": {
+     "dipakai": "Barang masuk",
+     "titik_periksa": 4,
+     "contoh": 10
+    }
+   },
+   {
+    "name": "Cokelat bubuk",
+    "code": "STD-008",
+    "data": {
+     "dipakai": "Barang jadi",
+     "titik_periksa": 6,
+     "contoh": 5
+    }
+   }
+  ]
+ },
+ "documents": {
+  "pemeriksaan": {
+   "counts": {
+    "Semua": 412,
+    "Menunggu": 3,
+    "Lolos": 389,
+    "Tidak lolos": 20
+   },
+   "rows": [
+    {
+     "number": "QC/MDN/2026/12/00063",
+     "status": "posted",
+     "data": {
+      "sku": "LOT-261227-A",
+      "barang": "Kopi Sidikalang 250 g",
+      "asal": "Produksi",
+      "pemeriksa": "Sari Nasution",
+      "nilai": 98,
+      "lot": "LOT-261227-A, 788 pcs",
+      "standar": "Kopi bubuk kemasan",
+      "jumlah_contoh": 5,
+      "asal_barang": "FG/MDN/2026/12/00028",
+      "tanggal": "2026-12-28"
+     },
+     "lines": [
+      {
+       "titik": "Berat bersih",
+       "batas": "247 - 255 g",
+       "hasil": "251 g",
+       "nilai": "Belum",
+       "titik_ket": "Rata-rata 5 contoh"
+      },
+      {
+       "titik": "Segel kemasan",
+       "batas": "Tidak bocor",
+       "hasil": "0 bocor",
+       "nilai": "Belum",
+       "titik_ket": "Direndam 30 detik"
+      },
+      {
+       "titik": "Kadar air",
+       "batas": "Paling tinggi 5%",
+       "hasil": "4,2%",
+       "nilai": "Belum",
+       "titik_ket": "Contoh 10 g"
+      },
+      {
+       "titik": "Label dan tanggal",
+       "batas": "Terbaca",
+       "hasil": "5 dari 5",
+       "nilai": "Belum",
+       "titik_ket": "Semua contoh"
+      }
+     ]
+    },
+    {
+     "number": "QC/MDN/2026/12/00062",
+     "status": "rejected",
+     "data": {
+      "sku": "GRN 00087",
+      "barang": "Gula aren 500 g",
+      "asal": "Pemasok",
+      "pemeriksa": "Yusuf Lubis",
+      "nilai": 84
+     }
+    },
+    {
+     "number": "QC/MDN/2026/12/00061",
+     "status": "posted",
+     "data": {
+      "sku": "GRN 00086",
+      "barang": "Beras Tanjung 5 kg",
+      "asal": "Pemasok",
+      "pemeriksa": "Maria Simbolon",
+      "nilai": 96
+     }
+    },
+    {
+     "number": "QC/MDN/2026/12/00060",
+     "status": "posted",
+     "data": {
+      "sku": "LOT-261226-B",
+      "barang": "Bumbu andaliman 50 g",
+      "asal": "Produksi",
+      "pemeriksa": "Dimas Prakoso",
+      "nilai": 100
+     }
+    },
+    {
+     "number": "QC/MDN/2026/12/00059",
+     "status": "submitted",
+     "data": {
+      "sku": "GRN 00085",
+      "barang": "Minyak goreng 1 L",
+      "asal": "Pemasok",
+      "pemeriksa": "Andi Wijaya",
+      "nilai": 97
+     }
+    },
+    {
+     "number": "QC/MDN/2026/12/00058",
+     "status": "posted",
+     "data": {
+      "sku": "LOT-261224-A",
+      "barang": "Teh Simalungun 100 g",
+      "asal": "Produksi",
+      "pemeriksa": "Putri Harahap",
+      "nilai": 95
+     }
+    },
+    {
+     "number": "QC/MDN/2026/12/00057",
+     "status": "posted",
+     "data": {
+      "sku": "GRN 00084",
+      "barang": "Kemasan 250 g",
+      "asal": "Pemasok",
+      "pemeriksa": "Joko Santoso",
+      "nilai": 92
+     }
+    },
+    {
+     "number": "QC/MDN/2026/12/00056",
+     "status": "posted",
+     "data": {
+      "sku": "LOT-261223-A",
+      "barang": "Kopi Sidikalang 1 kg",
+      "asal": "Produksi",
+      "pemeriksa": "Lestari Ginting",
+      "nilai": 99
+     }
+    }
+   ]
+  },
+  "ketidaksesuaian": {
+   "counts": {
+    "Semua": 74,
+    "Terbuka": 2,
+    "Selesai": 72
+   },
+   "rows": [
+    {
+     "number": "NC/MDN/2026/12/00011",
+     "status": "approved",
+     "data": {
+      "barang_ket": "12 pcs kemasan bocor",
+      "barang": "Kopi Sidikalang 250 g",
+      "tingkat": "Berat",
+      "keputusan": "Dimusnahkan",
+      "batas": "2026-12-28",
+      "ditemukan_di": "Pemeriksaan QC 00063",
+      "jumlah": 12,
+      "lot": "LOT-261227-A",
+      "penanggung_jawab": "Andi Wijaya"
+     },
+     "lines": [
+      {
+       "barang": "Kopi Sidikalang 250 g",
+       "jumlah": 12,
+       "keputusan": "Dimusnahkan",
+       "nilai": 279840,
+       "sku": "LOT-261227-A, kemasan bocor"
+      }
+     ]
+    },
+    {
+     "number": "NC/MDN/2026/12/00010",
+     "status": "approved",
+     "data": {
+      "barang_ket": "Kadar air 6,1%",
+      "barang": "Gula aren 500 g",
+      "tingkat": "Sedang",
+      "keputusan": "Retur ke pemasok",
+      "batas": "2026-12-30"
+     }
+    },
+    {
+     "number": "NC/MDN/2026/12/00009",
+     "status": "posted",
+     "data": {
+      "barang_ket": "Label miring",
+      "barang": "Teh Simalungun 100 g",
+      "tingkat": "Ringan",
+      "keputusan": "Kemas ulang",
+      "batas": "2026-12-24"
+     }
+    },
+    {
+     "number": "NC/MDN/2026/12/00008",
+     "status": "posted",
+     "data": {
+      "barang_ket": "2 sak berkutu",
+      "barang": "Beras Tanjung 5 kg",
+      "tingkat": "Berat",
+      "keputusan": "Retur ke pemasok",
+      "batas": "2026-12-21"
+     }
+    },
+    {
+     "number": "NC/MDN/2026/12/00007",
+     "status": "posted",
+     "data": {
+      "barang_ket": "Warna pudar",
+      "barang": "Kemasan 250 g",
+      "tingkat": "Ringan",
+      "keputusan": "Dipakai terbatas",
+      "batas": "2026-12-19"
+     }
+    },
+    {
+     "number": "NC/MDN/2026/12/00006",
+     "status": "posted",
+     "data": {
+      "barang_ket": "Botol penyok",
+      "barang": "Minyak goreng 1 L",
+      "tingkat": "Ringan",
+      "keputusan": "Dijual diskon",
+      "batas": "2026-12-15"
+     }
+    },
+    {
+     "number": "NC/MDN/2026/12/00005",
+     "status": "posted",
+     "data": {
+      "barang_ket": "Berat kurang 8 g",
+      "barang": "Kopi Sidikalang 1 kg",
+      "tingkat": "Sedang",
+      "keputusan": "Kemas ulang",
+      "batas": "2026-12-12"
+     }
+    },
+    {
+     "number": "NC/MDN/2026/12/00004",
+     "status": "posted",
+     "data": {
+      "barang_ket": "Segel terbuka",
+      "barang": "Cokelat bubuk Karo 200 g",
+      "tingkat": "Sedang",
+      "keputusan": "Kemas ulang",
+      "batas": "2026-12-09"
+     }
+    }
+   ]
+  },
+  "tindakan-perbaikan": {
+   "counts": {
+    "Semua": 41,
+    "Berjalan": 4,
+    "Lewat batas": 1,
+    "Selesai": 36
+   },
+   "rows": [
+    {
+     "number": "CA/MDN/2026/12/00006",
+     "status": "approved",
+     "data": {
+      "masalah_ket": "Mesin segel kurang panas",
+      "masalah": "Kemasan kopi bocor",
+      "penanggung_jawab": "Sari Nasution",
+      "kemajuan": "60%",
+      "batas": "2027-01-03",
+      "penyebab": "Mesin segel kurang panas",
+      "temuan": "NC/MDN/2026/12/00011"
+     },
+     "lines": [
+      {
+       "langkah": "Atur suhu mesin segel",
+       "petugas": "Dimas Prakoso",
+       "batas": "2026-12-28",
+       "status": "Belum",
+       "langkah_ket": "Naikkan ke 180 derajat"
+      },
+      {
+       "langkah": "Periksa 20 contoh",
+       "petugas": "Putri Harahap",
+       "batas": "2026-12-29",
+       "status": "Belum",
+       "langkah_ket": "Direndam 30 detik"
+      },
+      {
+       "langkah": "Tulis suhu di lembar kerja",
+       "petugas": "Lestari Ginting",
+       "batas": "2026-12-30",
+       "status": "Belum",
+       "langkah_ket": "Setiap mulai kemas"
+      },
+      {
+       "langkah": "Nilai hasil",
+       "petugas": "Andi Wijaya",
+       "batas": "2026-01-03",
+       "status": "Belum",
+       "langkah_ket": "Bandingkan 3 lot berikutnya"
+      }
+     ]
+    },
+    {
+     "number": "CA/MDN/2026/12/00005",
+     "status": "approved",
+     "data": {
+      "masalah_ket": "Karung terbuka saat dikirim",
+      "masalah": "Kadar air gula tinggi",
+      "penanggung_jawab": "Yusuf Lubis",
+      "kemajuan": "30%",
+      "batas": "2027-01-05"
+     }
+    },
+    {
+     "number": "CA/MDN/2026/12/00004",
+     "status": "approved",
+     "stage": "Lewat batas",
+     "data": {
+      "masalah_ket": "Timbangan belum dikalibrasi",
+      "masalah": "Berat kopi kurang",
+      "penanggung_jawab": "Maria Simbolon",
+      "kemajuan": "80%",
+      "batas": "2026-12-27"
+     }
+    },
+    {
+     "number": "CA/MDN/2026/12/00003",
+     "status": "approved",
+     "data": {
+      "masalah_ket": "Dua produk dikemas bersamaan",
+      "masalah": "Label tertukar",
+      "penanggung_jawab": "Dimas Prakoso",
+      "kemajuan": "40%",
+      "batas": "2027-01-08"
+     }
+    },
+    {
+     "number": "CA/MDN/2026/12/00002",
+     "status": "posted",
+     "data": {
+      "masalah_ket": "Palet lama tidak dibersihkan",
+      "masalah": "Beras berkutu",
+      "penanggung_jawab": "Andi Wijaya",
+      "kemajuan": "100%",
+      "batas": "2026-12-20"
+     }
+    },
+    {
+     "number": "CA/MDN/2026/12/00001",
+     "status": "posted",
+     "data": {
+      "masalah_ket": "Tumpukan terlalu tinggi",
+      "masalah": "Botol penyok",
+      "penanggung_jawab": "Putri Harahap",
+      "kemajuan": "100%",
+      "batas": "2026-12-18"
+     }
+    },
+    {
+     "number": "CA/MDN/2026/12/00000",
+     "status": "posted",
+     "data": {
+      "masalah_ket": "Suhu tidak dicatat",
+      "masalah": "Warna sangrai beda",
+      "penanggung_jawab": "Joko Santoso",
+      "kemajuan": "100%",
+      "batas": "2026-12-11"
+     }
+    },
+    {
+     "number": "CA/MDN/2026/12/000-1",
+     "status": "posted",
+     "data": {
+      "masalah_ket": "Lem habis",
+      "masalah": "Segel terbuka",
+      "penanggung_jawab": "Lestari Ginting",
+      "kemajuan": "100%",
+      "batas": "2026-12-04"
+     }
+    }
+   ]
+  },
+  "penarikan": {
+   "counts": {
+    "Semua": 5,
+    "Berjalan": 1,
+    "Selesai": 4
+   },
+   "rows": [
+    {
+     "number": "RC/MDN/2026/12/00002",
+     "status": "approved",
+     "data": {
+      "sku": "LOT-261215-B, kemasan bocor",
+      "produk": "Kopi Sidikalang 250 g",
+      "pelanggan": "14",
+      "terkirim": 320,
+      "kembali": "64%",
+      "dimulai": "2026-12-26",
+      "lot": "LOT-261215-B",
+      "alasan": "Kemasan bocor",
+      "pesan_ke_pelanggan": "Mohon jangan dijual, kami jemput"
+     },
+     "lines": [
+      {
+       "pelanggan": "Toko Berkah Jaya",
+       "dikirim": 60,
+       "kembali": 60,
+       "status": "Belum",
+       "pelanggan_ket": "SJ 00112"
+      },
+      {
+       "pelanggan": "Minimarket Simpang Pos",
+       "dikirim": 96,
+       "kembali": 72,
+       "status": "Belum",
+       "pelanggan_ket": "SJ 00109"
+      },
+      {
+       "pelanggan": "Koperasi Harapan",
+       "dikirim": 48,
+       "kembali": 48,
+       "status": "Belum",
+       "pelanggan_ket": "SJ 00108"
+      },
+      {
+       "pelanggan": "Toko Amanah",
+       "dikirim": 36,
+       "kembali": 25,
+       "status": "Belum",
+       "pelanggan_ket": "SJ 00104"
+      },
+      {
+       "pelanggan": "10 pelanggan lain",
+       "dikirim": 80,
+       "kembali": 0,
+       "status": "Belum",
+       "pelanggan_ket": "Lihat semua"
+      }
+     ]
+    },
+    {
+     "number": "RC/MDN/2026/12/00001",
+     "status": "posted",
+     "data": {
+      "sku": "LOT-260911-A, tutup longgar",
+      "produk": "Minyak goreng 1 L",
+      "pelanggan": "6",
+      "terkirim": 96,
+      "kembali": "100%",
+      "dimulai": "2026-09-14"
+     }
+    },
+    {
+     "number": "RC/MDN/2026/12/00000",
+     "status": "approved",
+     "data": {
+      "sku": "LOT-261215-B, kemasan bocor",
+      "produk": "Kopi Sidikalang 250 g",
+      "pelanggan": "14",
+      "terkirim": 320,
+      "kembali": "64%",
+      "dimulai": "2026-12-26"
+     }
+    },
+    {
+     "number": "RC/MDN/2026/12/000-1",
+     "status": "posted",
+     "data": {
+      "sku": "LOT-260911-A, tutup longgar",
+      "produk": "Minyak goreng 1 L",
+      "pelanggan": "6",
+      "terkirim": 96,
+      "kembali": "100%",
+      "dimulai": "2026-09-14"
+     }
+    },
+    {
+     "number": "RC/MDN/2026/12/000-2",
+     "status": "approved",
+     "data": {
+      "sku": "LOT-261215-B, kemasan bocor",
+      "produk": "Kopi Sidikalang 250 g",
+      "pelanggan": "14",
+      "terkirim": 320,
+      "kembali": "64%",
+      "dimulai": "2026-12-26"
+     }
+    },
+    {
+     "number": "RC/MDN/2026/12/000-3",
+     "status": "posted",
+     "data": {
+      "sku": "LOT-260911-A, tutup longgar",
+      "produk": "Minyak goreng 1 L",
+      "pelanggan": "6",
+      "terkirim": 96,
+      "kembali": "100%",
+      "dimulai": "2026-09-14"
+     }
+    },
+    {
+     "number": "RC/MDN/2026/12/000-4",
+     "status": "approved",
+     "data": {
+      "sku": "LOT-261215-B, kemasan bocor",
+      "produk": "Kopi Sidikalang 250 g",
+      "pelanggan": "14",
+      "terkirim": 320,
+      "kembali": "64%",
+      "dimulai": "2026-12-26"
+     }
+    },
+    {
+     "number": "RC/MDN/2026/12/000-5",
+     "status": "posted",
+     "data": {
+      "sku": "LOT-260911-A, tutup longgar",
+      "produk": "Minyak goreng 1 L",
+      "pelanggan": "6",
+      "terkirim": 96,
+      "kembali": "100%",
+      "dimulai": "2026-09-14"
+     }
+    }
+   ]
+  }
+ }
+}

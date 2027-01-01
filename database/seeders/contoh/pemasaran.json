@@ -1,0 +1,621 @@
+{
+ "masters": {
+  "segmen": [
+   {
+    "name": "Pelanggan setia",
+    "data": {
+     "ket": "Belanja tiap bulan selama 6 bulan",
+     "pelanggan": "64",
+     "belanja_sebulan": 1120000000,
+     "cara_isi": "Otomatis",
+     "syarat_1": "Belanja paling sedikit 1 kali sebulan",
+     "syarat_2": "Selama 6 bulan terakhir",
+     "dipakai_di": 2,
+     "ringkas": "64 pelanggan, diperbarui setiap malam",
+     "angka": [
+      [
+       "64",
+       "naik 3"
+      ],
+      [
+       "Rp1,12 M",
+       "46% dari total"
+      ],
+      [
+       "Rp7,7 jt",
+       "2,3 kali sebulan"
+      ],
+      [
+       "38%",
+       "bulan ini"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "Toko Berkah Jaya",
+        "CUS-001"
+       ],
+       [
+        "42"
+       ],
+       [
+        "27 Des 2026"
+       ],
+       [
+        "Rp318.000.000"
+       ]
+      ],
+      [
+       [
+        "Minimarket Simpang Pos",
+        "CUS-002"
+       ],
+       [
+        "28"
+       ],
+       [
+        "26 Des 2026"
+       ],
+       [
+        "Rp264.000.000"
+       ]
+      ],
+      [
+       [
+        "Koperasi Harapan",
+        "CUS-006"
+       ],
+       [
+        "19"
+       ],
+       [
+        "24 Des 2026"
+       ],
+       [
+        "Rp197.000.000"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Hampir pergi",
+    "data": {
+     "ket": "Tidak belanja 60 hari",
+     "pelanggan": "12",
+     "belanja_sebulan": 0,
+     "cara_isi": "Otomatis"
+    }
+   },
+   {
+    "name": "Grosir besar",
+    "data": {
+     "ket": "Belanja di atas Rp50 juta",
+     "pelanggan": "18",
+     "belanja_sebulan": 864000000,
+     "cara_isi": "Otomatis"
+    }
+   },
+   {
+    "name": "Kedai kopi",
+    "data": {
+     "ket": "Jenis usaha kedai",
+     "pelanggan": "22",
+     "belanja_sebulan": 198000000,
+     "cara_isi": "Otomatis"
+    }
+   },
+   {
+    "name": "Pelanggan baru",
+    "stage": "Nonaktif",
+    "data": {
+     "ket": "Daftar 30 hari terakhir",
+     "pelanggan": "17",
+     "belanja_sebulan": 86000000,
+     "cara_isi": "Otomatis"
+    }
+   },
+   {
+    "name": "Undangan pameran",
+    "data": {
+     "ket": "Dipilih sendiri",
+     "pelanggan": "40",
+     "belanja_sebulan": 54000000,
+     "cara_isi": "Manual"
+    }
+   },
+   {
+    "name": "Mitra koperasi",
+    "data": {
+     "ket": "Dipilih sendiri",
+     "pelanggan": "6",
+     "belanja_sebulan": 246000000,
+     "cara_isi": "Manual"
+    }
+   }
+  ]
+ },
+ "documents": {
+  "kampanye": {
+   "counts": {
+    "Semua": 14,
+    "Berjalan": 2,
+    "Draf": 1,
+    "Selesai": 11
+   },
+   "rows": [
+    {
+     "number": "KP/MDN/2026/12/00014",
+     "status": "approved",
+     "amount": 214000000,
+     "data": {
+      "kampanye_ket": "WhatsApp, pelanggan setia",
+      "kampanye": "Paket akhir tahun",
+      "terkirim": 1240,
+      "dibaca": "71%",
+      "kegiatan": "Paket akhir tahun",
+      "segmen": "Pelanggan setia",
+      "lewat": "WhatsApp",
+      "berlaku": "15 sampai 31 Desember",
+      "kirim": "2026-12-15T09:00",
+      "selesai": "2026-12-31",
+      "anggaran": "AM/MDN/2026/12/00006"
+     },
+     "lines": [
+      {
+       "tahap": "Pesan terkirim",
+       "orang": 1240,
+       "dari_terkirim": 100,
+       "tahap_ket": "15 Des, 09.00"
+      },
+      {
+       "tahap": "Dibaca",
+       "orang": 880,
+       "dari_terkirim": 71,
+       "tahap_ket": "Paling banyak jam 10"
+      },
+      {
+       "tahap": "Membuka tautan",
+       "orang": 342,
+       "dari_terkirim": 28,
+       "tahap_ket": "Halaman paket"
+      },
+      {
+       "tahap": "Memesan",
+       "orang": 118,
+       "dari_terkirim": 10,
+       "tahap_ket": "Rp214 juta"
+      }
+     ]
+    },
+    {
+     "number": "KP/MDN/2026/12/00013",
+     "status": "approved",
+     "amount": 72000000,
+     "data": {
+      "kampanye_ket": "Email, 80 perusahaan",
+      "kampanye": "Kopi untuk kantor",
+      "terkirim": 80,
+      "dibaca": "48%"
+     }
+    },
+    {
+     "number": "KP/MDN/2026/12/00012",
+     "status": "draft",
+     "amount": 0,
+     "data": {
+      "kampanye_ket": "WhatsApp, hampir pergi",
+      "kampanye": "Ajak kembali",
+      "terkirim": 0,
+      "dibaca": "0%"
+     }
+    },
+    {
+     "number": "KP/MDN/2026/12/00011",
+     "status": "posted",
+     "amount": 96400000,
+     "data": {
+      "kampanye_ket": "Toko dan WhatsApp",
+      "kampanye": "Hari kopi sedunia",
+      "terkirim": 980,
+      "dibaca": "69%"
+     }
+    },
+    {
+     "number": "KP/MDN/2026/12/00010",
+     "status": "posted",
+     "amount": 188000000,
+     "data": {
+      "kampanye_ket": "WhatsApp, semua",
+      "kampanye": "Paket kemerdekaan",
+      "terkirim": 1105,
+      "dibaca": "66%"
+     }
+    },
+    {
+     "number": "KP/MDN/2026/12/00009",
+     "status": "posted",
+     "amount": 22600000,
+     "data": {
+      "kampanye_ket": "Toko",
+      "kampanye": "Coba teh rempah",
+      "terkirim": 0,
+      "dibaca": "0%"
+     }
+    },
+    {
+     "number": "KP/MDN/2026/12/00008",
+     "status": "posted",
+     "amount": 142000000,
+     "data": {
+      "kampanye_ket": "Email, grosir besar",
+      "kampanye": "Grosir pertengahan tahun",
+      "terkirim": 18,
+      "dibaca": "83%"
+     }
+    },
+    {
+     "number": "KP/MDN/2026/12/00007",
+     "status": "posted",
+     "amount": 305000000,
+     "data": {
+      "kampanye_ket": "WhatsApp, semua",
+      "kampanye": "Paket lebaran",
+      "terkirim": 1020,
+      "dibaca": "74%"
+     }
+    }
+   ]
+  },
+  "kunjungan-sales": {
+   "counts": {
+    "Semua": 1106,
+    "Hari ini": 8,
+    "Terlewat": 1
+   },
+   "rows": [
+    {
+     "number": "KS/MDN/2026/12/00204",
+     "status": "posted",
+     "data": {
+      "pelanggan_ket": "Tawarkan paket",
+      "pelanggan": "Toko Sinar Pagi",
+      "sales": "Andi Wijaya",
+      "waktu": "2026-12-28T10:00",
+      "hasil": "Pesan Rp7,4 jt",
+      "tujuan": "Tawarkan paket",
+      "lokasi": "Cocok, 12 meter dari toko"
+     },
+     "lines": [
+      {
+       "catatan": "Stok kopi di rak",
+       "hasil": "6 pcs, hampir habis",
+       "catatan_ket": "Foto rak"
+      },
+      {
+       "catatan": "Pajangan promo",
+       "hasil": "Terpasang",
+       "catatan_ket": "Foto depan toko"
+      },
+      {
+       "catatan": "Harga pesaing",
+       "hasil": "Rp33.500",
+       "catatan_ket": "Kopi 250 g"
+      },
+      {
+       "catatan": "Pesanan",
+       "hasil": "Rp7.425.000",
+       "catatan_ket": "Paket akhir tahun"
+      }
+     ]
+    },
+    {
+     "number": "KS/MDN/2026/12/00203",
+     "status": "posted",
+     "data": {
+      "pelanggan_ket": "Tagih faktur",
+      "pelanggan": "Toko Amanah",
+      "sales": "Andi Wijaya",
+      "waktu": "2026-12-28T11:30",
+      "hasil": "Janji bayar"
+     }
+    },
+    {
+     "number": "KS/MDN/2026/12/00202",
+     "status": "approved",
+     "data": {
+      "pelanggan_ket": "Kunjungan rutin",
+      "pelanggan": "Koperasi Harapan",
+      "sales": "Dimas Prakoso",
+      "waktu": "2026-12-28T14:00"
+     }
+    },
+    {
+     "number": "KS/MDN/2026/12/00201",
+     "status": "approved",
+     "data": {
+      "pelanggan_ket": "Kenalkan mesin giling",
+      "pelanggan": "Kedai Kopi Lintong",
+      "sales": "Dimas Prakoso",
+      "waktu": "2026-12-28T15:30"
+     }
+    },
+    {
+     "number": "KS/MDN/2026/12/00200",
+     "status": "approved",
+     "stage": "Terlewat",
+     "data": {
+      "pelanggan_ket": "Kunjungan rutin",
+      "pelanggan": "Warung Bu Tini",
+      "sales": "Andi Wijaya",
+      "waktu": "2026-12-27T09:00"
+     }
+    },
+    {
+     "number": "KS/MDN/2026/12/00199",
+     "status": "posted",
+     "data": {
+      "pelanggan_ket": "Tawarkan minyak goreng",
+      "pelanggan": "RM Pagaruyung",
+      "sales": "Dimas Prakoso",
+      "waktu": "2026-12-27T13:00",
+      "hasil": "Pesan Rp3,1 jt"
+     }
+    },
+    {
+     "number": "KS/MDN/2026/12/00198",
+     "status": "posted",
+     "data": {
+      "pelanggan_ket": "Atur pajangan",
+      "pelanggan": "Toko Berkah Jaya",
+      "sales": "Andi Wijaya",
+      "waktu": "2026-12-26T10:00",
+      "hasil": "Selesai"
+     }
+    },
+    {
+     "number": "KS/MDN/2026/12/00197",
+     "status": "posted",
+     "data": {
+      "pelanggan_ket": "Negosiasi harga",
+      "pelanggan": "Minimarket Simpang Pos",
+      "sales": "Dimas Prakoso",
+      "waktu": "2026-12-26T14:00",
+      "hasil": "Dilanjutkan"
+     }
+    }
+   ]
+  },
+  "penukaran-poin": {
+   "counts": {
+    "Semua": 264,
+    "Disiapkan": 3,
+    "Selesai": 261
+   },
+   "rows": [
+    {
+     "number": "PN/MDN/2026/12/00038",
+     "status": "approved",
+     "date": "2026-12-28",
+     "data": {
+      "pelanggan_ket": "Sisa 1.240 poin",
+      "pelanggan": "Toko Berkah Jaya",
+      "hadiah": "Kipas angin berdiri",
+      "poin": 1800,
+      "poin_sebelum": 3040,
+      "poin_sesudah": 1240,
+      "diantar_dengan": "Kiriman SJ 00126",
+      "dikirim_dengan": "SJ/MDN/2026/12/00126"
+     },
+     "lines": [
+      {
+       "hadiah": "Kipas angin berdiri",
+       "jumlah": 1,
+       "poin_satuan": 1800,
+       "poin": 1800,
+       "hadiah_ket": "Garansi 1 tahun"
+      }
+     ]
+    },
+    {
+     "number": "PN/MDN/2026/12/00037",
+     "status": "approved",
+     "date": "2026-12-27",
+     "data": {
+      "pelanggan_ket": "Sisa 85 poin",
+      "pelanggan": "Warung Bu Tini",
+      "hadiah": "Potongan Rp50.000",
+      "poin": 200
+     }
+    },
+    {
+     "number": "PN/MDN/2026/12/00036",
+     "status": "approved",
+     "date": "2026-12-27",
+     "data": {
+      "pelanggan_ket": "Sisa 410 poin",
+      "pelanggan": "Toko Amanah",
+      "hadiah": "Teko listrik",
+      "poin": 950
+     }
+    },
+    {
+     "number": "PN/MDN/2026/12/00035",
+     "status": "posted",
+     "date": "2026-12-24",
+     "data": {
+      "pelanggan_ket": "Sisa 2.060 poin",
+      "pelanggan": "Koperasi Harapan",
+      "hadiah": "Potongan Rp250.000",
+      "poin": 1000
+     }
+    },
+    {
+     "number": "PN/MDN/2026/12/00034",
+     "status": "posted",
+     "date": "2026-12-23",
+     "data": {
+      "pelanggan_ket": "Sisa 320 poin",
+      "pelanggan": "RM Pagaruyung",
+      "hadiah": "Potongan Rp100.000",
+      "poin": 400
+     }
+    },
+    {
+     "number": "PN/MDN/2026/12/00033",
+     "status": "posted",
+     "date": "2026-12-22",
+     "data": {
+      "pelanggan_ket": "Sisa 145 poin",
+      "pelanggan": "Toko Sinar Pagi",
+      "hadiah": "Payung toko",
+      "poin": 350
+     }
+    },
+    {
+     "number": "PN/MDN/2026/12/00032",
+     "status": "posted",
+     "date": "2026-12-21",
+     "data": {
+      "pelanggan_ket": "Sisa 540 poin",
+      "pelanggan": "Kedai Kopi Lintong",
+      "hadiah": "Potongan Rp100.000",
+      "poin": 400
+     }
+    },
+    {
+     "number": "PN/MDN/2026/12/00031",
+     "status": "posted",
+     "date": "2026-12-19",
+     "data": {
+      "pelanggan_ket": "Sisa 3.115 poin",
+      "pelanggan": "Minimarket Simpang Pos",
+      "hadiah": "Rak pajangan",
+      "poin": 2400
+     }
+    }
+   ]
+  },
+  "anggaran-promosi": {
+   "counts": {
+    "Semua": 22,
+    "Menunggu": 1,
+    "Disetujui": 21
+   },
+   "rows": [
+    {
+     "number": "AM/MDN/2026/12/00006",
+     "status": "approved",
+     "amount": 9500000,
+     "data": {
+      "kegiatan_ket": "Desember 2026",
+      "kegiatan": "Paket akhir tahun",
+      "terpakai": "84%",
+      "kampanye": "KP/MDN/2026/12/00014",
+      "masa": "15 sampai 31 Desember",
+      "target": 180000000,
+      "mulai": "2026-12-15",
+      "selesai": "2026-12-31"
+     },
+     "lines": [
+      {
+       "uraian": "Pesan WhatsApp",
+       "anggaran": 1000000,
+       "terpakai": 868000,
+       "uraian_ket": "1.240 pesan"
+      },
+      {
+       "uraian": "Kemasan paket",
+       "anggaran": 5000000,
+       "terpakai": 4200000,
+       "uraian_ket": "200 kotak"
+      },
+      {
+       "uraian": "Hadiah langsung",
+       "anggaran": 2500000,
+       "terpakai": 2112000,
+       "uraian_ket": "50 payung"
+      },
+      {
+       "uraian": "Cetak poster",
+       "anggaran": 1000000,
+       "terpakai": 800000,
+       "uraian_ket": "40 lembar"
+      }
+     ]
+    },
+    {
+     "number": "AM/MDN/2026/12/00005",
+     "status": "approved",
+     "amount": 4000000,
+     "data": {
+      "kegiatan_ket": "Desember 2026",
+      "kegiatan": "Kopi untuk kantor",
+      "terpakai": "80%"
+     }
+    },
+    {
+     "number": "AM/MDN/2026/12/00004",
+     "status": "submitted",
+     "amount": 18000000,
+     "data": {
+      "kegiatan_ket": "Januari 2027",
+      "kegiatan": "Pameran UMKM Medan",
+      "terpakai": "0%"
+     }
+    },
+    {
+     "number": "AM/MDN/2026/12/00003",
+     "status": "posted",
+     "amount": 6200000,
+     "data": {
+      "kegiatan_ket": "Oktober 2026",
+      "kegiatan": "Hari kopi sedunia",
+      "terpakai": "97%"
+     }
+    },
+    {
+     "number": "AM/MDN/2026/12/00002",
+     "status": "posted",
+     "amount": 8000000,
+     "data": {
+      "kegiatan_ket": "Agustus 2026",
+      "kegiatan": "Paket kemerdekaan",
+      "terpakai": "100%"
+     }
+    },
+    {
+     "number": "AM/MDN/2026/12/00001",
+     "status": "posted",
+     "amount": 3500000,
+     "data": {
+      "kegiatan_ket": "Juli 2026",
+      "kegiatan": "Coba teh rempah",
+      "terpakai": "92%"
+     }
+    },
+    {
+     "number": "AM/MDN/2026/12/00000",
+     "status": "posted",
+     "amount": 5000000,
+     "data": {
+      "kegiatan_ket": "Juni 2026",
+      "kegiatan": "Grosir pertengahan tahun",
+      "terpakai": "88%"
+     }
+    },
+    {
+     "number": "AM/MDN/2026/12/000-1",
+     "status": "posted",
+     "amount": 12000000,
+     "data": {
+      "kegiatan_ket": "Maret 2026",
+      "kegiatan": "Paket lebaran",
+      "terpakai": "99%"
+     }
+    }
+   ]
+  }
+ }
+}

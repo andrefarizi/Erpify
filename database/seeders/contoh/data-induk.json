@@ -1,0 +1,744 @@
+{
+ "masters": {
+  "produk": [
+   {
+    "name": "Kopi Sidikalang 250 g",
+    "code": "KOP-250",
+    "data": {
+     "kategori": "Kopi dan teh",
+     "satuan_dasar": "Pcs",
+     "harga_pokok": 22500,
+     "price": 29500,
+     "stok": "159 pcs",
+     "barcode": "8991 2200 1025 0",
+     "isi_per_dus": 48,
+     "min_stock": 60,
+     "pajak": "PPN 11%",
+     "rak_utama": "A-03",
+     "ringkas": "KOP-250, Kopi dan teh",
+     "angka": [
+      [
+       "159 pcs",
+       "Di 2 gudang"
+      ],
+      [
+       "Rp22.500",
+       "Naik 4%"
+      ],
+      [
+       "Rp27.500",
+       "Mulai 1 dus"
+      ],
+      [
+       "27.360 pcs",
+       "Produk terlaris"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "SJ/MDN/2026/12/00112"
+       ],
+       [
+        "Toko Berkah Jaya"
+       ],
+       [
+        "28 Des 2026"
+       ],
+       [
+        "-48 pcs"
+       ]
+      ],
+      [
+       [
+        "TRF/MDN/2026/12/00024"
+       ],
+       [
+        "Gudang Belawan"
+       ],
+       [
+        "27 Des 2026"
+       ],
+       [
+        "-48 pcs"
+       ]
+      ],
+      [
+       [
+        "GRN/MDN/2026/12/00048"
+       ],
+       [
+        "CV Kopi Sidikalang"
+       ],
+       [
+        "24 Des 2026"
+       ],
+       [
+        "+240 pcs"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Gula aren 500 g",
+    "code": "GUL-500",
+    "data": {
+     "kategori": "Pemanis",
+     "satuan_dasar": "Pcs",
+     "harga_pokok": 40000,
+     "price": 49200,
+     "stok": "14 pcs"
+    }
+   },
+   {
+    "name": "Beras Tanjung 5 kg",
+    "code": "BRS-005",
+    "data": {
+     "kategori": "Beras",
+     "satuan_dasar": "Sak",
+     "harga_pokok": 68000,
+     "price": 74000,
+     "stok": "160 sak"
+    }
+   },
+   {
+    "name": "Kopi Sidikalang 1 kg",
+    "code": "KOP-1000",
+    "data": {
+     "kategori": "Kopi dan teh",
+     "satuan_dasar": "Pcs",
+     "harga_pokok": 95800,
+     "price": 128000,
+     "stok": "43 pcs"
+    }
+   },
+   {
+    "name": "Minyak goreng 1 L",
+    "code": "MNY-001",
+    "stage": "Nonaktif",
+    "data": {
+     "kategori": "Minyak",
+     "satuan_dasar": "Botol",
+     "harga_pokok": 17000,
+     "price": 18700,
+     "stok": "40 btl"
+    }
+   },
+   {
+    "name": "Teh Simalungun 100 g",
+    "code": "TEH-100",
+    "data": {
+     "kategori": "Kopi dan teh",
+     "satuan_dasar": "Pcs",
+     "harga_pokok": 12000,
+     "price": 15500,
+     "stok": "86 pcs"
+    }
+   },
+   {
+    "name": "Garam halus 500 g",
+    "code": "GRM-500",
+    "data": {
+     "kategori": "Bumbu",
+     "satuan_dasar": "Pcs",
+     "harga_pokok": 4000,
+     "price": 4900,
+     "stok": "300 pcs"
+    }
+   },
+   {
+    "name": "Cokelat bubuk Karo 200 g",
+    "code": "CKL-200",
+    "data": {
+     "kategori": "Kopi dan teh",
+     "satuan_dasar": "Pcs",
+     "harga_pokok": 31000,
+     "price": 39000,
+     "stok": "88 pcs"
+    }
+   }
+  ],
+  "pemasok": [
+   {
+    "name": "CV Kopi Sidikalang",
+    "data": {
+     "ket": "Kopi, Dairi",
+     "kontak": "Pak Robert Sinaga",
+     "tempo": 30,
+     "tepat_waktu": "96%",
+     "hutang": 318400000,
+     "telepon": "0811 6500 7781",
+     "npwp": "01.234.567.8-122.000",
+     "rekening": "BRI 0336 xxxx 9912",
+     "ringkas": "V-0004, Kopi, Dairi",
+     "angka": [
+      [
+       "Rp318.400.000",
+       "6 tagihan, belum jatuh tempo"
+      ],
+      [
+       "Rp4.120.000.000",
+       "62 pesanan"
+      ],
+      [
+       "96%",
+       "Rata-rata tiba 5 hari"
+      ],
+      [
+       "0,8%",
+       "Dari semua kiriman"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "PO/MDN/2026/12/00045"
+       ],
+       [
+        "28 Desember 2026"
+       ],
+       [
+        "Rp23.909.400"
+       ],
+       [
+        "Disetujui"
+       ]
+      ],
+      [
+       [
+        "PO/MDN/2026/11/00031"
+       ],
+       [
+        "19 November 2026"
+       ],
+       [
+        "Rp18.350.000"
+       ],
+       [
+        "Diterima"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "PT Gula Deli Makmur",
+    "data": {
+     "ket": "Gula, Deli Serdang",
+     "kontak": "Ibu Mei Ling",
+     "tempo": 14,
+     "tepat_waktu": "91%",
+     "hutang": 263400000
+    }
+   },
+   {
+    "name": "UD Beras Tanjung",
+    "data": {
+     "ket": "Beras, Tanjung Morawa",
+     "kontak": "Pak Tanjung",
+     "tempo": 30,
+     "tepat_waktu": "88%",
+     "hutang": 182200000
+    }
+   },
+   {
+    "name": "CV Kemasan Prima",
+    "data": {
+     "ket": "Kemasan, Medan",
+     "kontak": "Ibu Sri",
+     "tempo": 30,
+     "tepat_waktu": "100%",
+     "hutang": 64300000
+    }
+   },
+   {
+    "name": "PT Minyak Sawit Asri",
+    "stage": "Nonaktif",
+    "data": {
+     "ket": "Minyak, Belawan",
+     "kontak": "Pak Darmawan",
+     "tempo": 21,
+     "tepat_waktu": "74%",
+     "hutang": 496800000
+    }
+   },
+   {
+    "name": "CV Teh Simalungun",
+    "data": {
+     "ket": "Teh, Pematangsiantar",
+     "kontak": "Ibu Purba",
+     "tempo": 30,
+     "tepat_waktu": "93%",
+     "hutang": 21400000
+    }
+   },
+   {
+    "name": "UD Garam Belawan",
+    "data": {
+     "ket": "Garam, Belawan",
+     "kontak": "Pak Hasan",
+     "tempo": 7,
+     "tepat_waktu": "97%",
+     "hutang": 9800000
+    }
+   },
+   {
+    "name": "PT Plastik Andalas",
+    "data": {
+     "ket": "Plastik, Binjai",
+     "kontak": "Ibu Lina",
+     "tempo": 30,
+     "tepat_waktu": "90%",
+     "hutang": 18200000
+    }
+   }
+  ],
+  "pelanggan": [
+   {
+    "name": "Toko Berkah Jaya",
+    "data": {
+     "ket": "Toko, Medan",
+     "sales": "Lestari Ginting",
+     "batas_kredit": 25000000,
+     "terpakai": "43%",
+     "piutang": 10861350,
+     "pemilik": "Ibu Ros",
+     "telepon": "0812 6321 0044",
+     "daftar_harga": "Grosir",
+     "tempo": 30,
+     "ringkas": "C-0021, Toko, Medan",
+     "angka": [
+      [
+       "Rp10.861.350",
+       "Belum jatuh tempo"
+      ],
+      [
+       "Rp14.138.650",
+       "Dari Rp25.000.000"
+      ],
+      [
+       "Rp148.200.000",
+       "39 pesanan"
+      ],
+      [
+       "26 hari",
+       "Tempo 30 hari"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "SO/MDN/2026/12/00091"
+       ],
+       [
+        "28 Desember 2026"
+       ],
+       [
+        "Rp10.861.350"
+       ],
+       [
+        "Disetujui"
+       ]
+      ],
+      [
+       [
+        "SO/MDN/2026/12/00072"
+       ],
+       [
+        "14 Desember 2026"
+       ],
+       [
+        "Rp12.600.000"
+       ],
+       [
+        "Terkirim"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Minimarket Simpang Pos",
+    "data": {
+     "ket": "Toko, Medan",
+     "sales": "Lestari Ginting",
+     "batas_kredit": 200000000,
+     "terpakai": "95%",
+     "piutang": 190900000
+    }
+   },
+   {
+    "name": "Warung Bu Tini",
+    "data": {
+     "ket": "Warung, Medan",
+     "sales": "Andi Wijaya",
+     "batas_kredit": 5000000,
+     "terpakai": "0%",
+     "piutang": 0
+    }
+   },
+   {
+    "name": "RM Pagaruyung",
+    "data": {
+     "ket": "Rumah makan, Medan",
+     "sales": "Andi Wijaya",
+     "batas_kredit": 30000000,
+     "terpakai": "24%",
+     "piutang": 7200000
+    }
+   },
+   {
+    "name": "Koperasi Harapan",
+    "data": {
+     "ket": "Grosir, Deli Serdang",
+     "sales": "Putri Harahap",
+     "batas_kredit": 250000000,
+     "terpakai": "111%",
+     "piutang": 277680000
+    }
+   },
+   {
+    "name": "Kedai Kopi Lintong",
+    "data": {
+     "ket": "Kedai, Medan",
+     "sales": "Andi Wijaya",
+     "batas_kredit": 120000000,
+     "terpakai": "80%",
+     "piutang": 96400000
+    }
+   },
+   {
+    "name": "Toko Amanah",
+    "data": {
+     "ket": "Toko, Medan",
+     "sales": "Andi Wijaya",
+     "batas_kredit": 80000000,
+     "terpakai": "94%",
+     "piutang": 75300000
+    }
+   },
+   {
+    "name": "Grosir Padang Bulan",
+    "data": {
+     "ket": "Grosir, Medan",
+     "sales": "Lestari Ginting",
+     "batas_kredit": 250000000,
+     "terpakai": "97%",
+     "piutang": 241820000
+    }
+   }
+  ],
+  "akun": [
+   {
+    "name": "1100 Kas dan bank",
+    "data": {
+     "ket": "Aset",
+     "dipakai_otomatis_untuk": "Pembayaran",
+     "saldo_normal": "Debit",
+     "saldo": 1284500000
+    }
+   },
+   {
+    "name": "1200 Piutang usaha",
+    "data": {
+     "ket": "Aset",
+     "dipakai_otomatis_untuk": "Faktur penjualan",
+     "saldo_normal": "Debit",
+     "saldo": 1046800000
+    }
+   },
+   {
+    "name": "1300 Persediaan",
+    "code": "1300",
+    "data": {
+     "ket": "Aset",
+     "dipakai_otomatis_untuk": "Penerimaan dan surat jalan",
+     "saldo_normal": "Debit",
+     "saldo": 3906200000,
+     "type": "Aset lancar",
+     "jurnal_manual": "Tidak diizinkan",
+     "ringkas": "Aset lancar, saldo normal debit",
+     "angka": [
+      [
+       "Rp3.906.200.000",
+       "Per 28 Des 2026"
+      ],
+      [
+       "Rp1.938.400.000",
+       "212 jurnal"
+      ],
+      [
+       "Rp1.861.700.000",
+       "305 jurnal"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "JV/MDN/2026/12/00401"
+       ],
+       [
+        "Pengiriman, 6 surat jalan"
+       ],
+       [
+        "-"
+       ],
+       [
+        "25.564.000"
+       ]
+      ],
+      [
+       [
+        "JV/MDN/2026/12/00392"
+       ],
+       [
+        "Penerimaan GRN/MDN/2026/12/00052"
+       ],
+       [
+        "18.720.000"
+       ],
+       [
+        "-"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "2100 Hutang usaha",
+    "data": {
+     "ket": "Kewajiban",
+     "dipakai_otomatis_untuk": "Tagihan pemasok",
+     "saldo_normal": "Kredit",
+     "saldo": 1418300000
+    }
+   },
+   {
+    "name": "2110 Barang diterima, belum ditagih",
+    "data": {
+     "ket": "Kewajiban",
+     "dipakai_otomatis_untuk": "Penerimaan barang",
+     "saldo_normal": "Kredit",
+     "saldo": 96700000
+    }
+   },
+   {
+    "name": "3100 Modal disetor",
+    "data": {
+     "ket": "Ekuitas",
+     "saldo_normal": "Kredit",
+     "saldo": 3000000000
+    }
+   },
+   {
+    "name": "4100 Penjualan",
+    "data": {
+     "ket": "Pendapatan",
+     "dipakai_otomatis_untuk": "Faktur penjualan",
+     "saldo_normal": "Kredit",
+     "saldo": 2418600000
+    }
+   },
+   {
+    "name": "5100 Harga pokok penjualan",
+    "data": {
+     "ket": "Beban",
+     "dipakai_otomatis_untuk": "Surat jalan",
+     "saldo_normal": "Debit",
+     "saldo": 1824900000
+    }
+   }
+  ],
+  "gudang": [
+   {
+    "name": "Gudang utama",
+    "data": {
+     "ket": "Jl. Letda Sujono 88, Medan",
+     "kepala_gudang": "Maria Simbolon",
+     "rak": 42,
+     "terisi": "78%",
+     "nilai_stok": 3118400000,
+     "telepon": "061 4551 201",
+     "jam_buka": "07.00 sampai 23.00",
+     "titik_absen": "Radius 75 meter",
+     "ringkas": "G1, Jl. Letda Sujono 88, Medan",
+     "angka": [
+      [
+       "33 dari 42",
+       "78%"
+      ],
+      [
+       "398",
+       "Di gudang ini"
+      ],
+      [
+       "Rp3.118.400.000",
+       "Per 28 Des 2026"
+      ],
+      [
+       "27 Des 2026",
+       "Rak A, selisih 4 sak"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "A-01"
+       ],
+       [
+        "Beras Tanjung 5 kg"
+       ],
+       [
+        "92%"
+       ],
+       [
+        "120 sak"
+       ]
+      ],
+      [
+       [
+        "A-03"
+       ],
+       [
+        "Kopi Sidikalang 250 g"
+       ],
+       [
+        "64%"
+       ],
+       [
+        "128 pcs"
+       ]
+      ],
+      [
+       [
+        "B-01"
+       ],
+       [
+        "Gula aren 500 g"
+       ],
+       [
+        "12%"
+       ],
+       [
+        "14 pcs"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Gudang Belawan",
+    "data": {
+     "ket": "Kawasan Industri Belawan",
+     "kepala_gudang": "Bagus Hartanto",
+     "rak": 18,
+     "terisi": "54%",
+     "nilai_stok": 781300000
+    }
+   },
+   {
+    "name": "Karantina",
+    "data": {
+     "ket": "Di dalam Gudang utama",
+     "kepala_gudang": "Maria Simbolon",
+     "rak": 4,
+     "terisi": "25%",
+     "nilai_stok": 6500000
+    }
+   }
+  ],
+  "kategori": [
+   {
+    "name": "Kopi dan teh",
+    "data": {
+     "produk": 84,
+     "akun_penjualan": "4100 Penjualan",
+     "margin_bawaan": 24,
+     "akun_persediaan": "1300 Persediaan",
+     "lacak_kedaluwarsa": "Ya",
+     "ringkas": "84 produk",
+     "angka": [],
+     "terkait": [
+      [
+       [
+        "Kopi Sidikalang 250 g",
+        "KOP-250"
+       ],
+       [
+        "29.500"
+       ],
+       [
+        "159 pcs"
+       ]
+      ],
+      [
+       [
+        "Kopi Sidikalang 1 kg",
+        "KOP-1000"
+       ],
+       [
+        "128.000"
+       ],
+       [
+        "43 pcs"
+       ]
+      ],
+      [
+       [
+        "Teh Simalungun 100 g",
+        "TEH-100"
+       ],
+       [
+        "15.500"
+       ],
+       [
+        "86 pcs"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Beras",
+    "data": {
+     "produk": 22,
+     "akun_penjualan": "4100 Penjualan",
+     "margin_bawaan": 8
+    }
+   },
+   {
+    "name": "Minyak",
+    "data": {
+     "produk": 31,
+     "akun_penjualan": "4100 Penjualan",
+     "margin_bawaan": 9
+    }
+   },
+   {
+    "name": "Pemanis",
+    "data": {
+     "produk": 18,
+     "akun_penjualan": "4100 Penjualan",
+     "margin_bawaan": 19
+    }
+   },
+   {
+    "name": "Bumbu",
+    "data": {
+     "produk": 64,
+     "akun_penjualan": "4100 Penjualan",
+     "margin_bawaan": 17
+    }
+   },
+   {
+    "name": "Kemasan",
+    "data": {
+     "produk": 12,
+     "akun_penjualan": "4100 Penjualan",
+     "margin_bawaan": 0
+    }
+   }
+  ]
+ }
+}

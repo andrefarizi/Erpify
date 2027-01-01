@@ -1,0 +1,644 @@
+{
+ "masters": {
+  "izin": [
+   {
+    "name": "Nomor Induk Berusaha",
+    "code": "IZN-001",
+    "data": {
+     "penerbit": "Kementerian Investasi",
+     "terbit": "2021-02-04"
+    }
+   },
+   {
+    "name": "Izin edar kopi bubuk",
+    "code": "IZN-004",
+    "stage": "Hampir habis",
+    "data": {
+     "penerbit": "Dinas Kesehatan",
+     "terbit": "2022-02-12",
+     "berlaku_sampai": "2027-02-12",
+     "nomor_izin": "P-IRT 2101275010188-27",
+     "penanggung_jawab": "Maria Simbolon",
+     "ingatkan": "60 hari sebelumnya",
+     "ringkas": "IZN-004, Dinas Kesehatan",
+     "angka": [
+      [
+       "46 hari",
+       "sampai 12 Feb 2027"
+      ],
+      [
+       "30 hari",
+       "perkiraan"
+      ],
+      [
+       "Rp750.000",
+       "tahun 2022"
+      ],
+      [
+       "2",
+       "KOP-250, KOP-1000"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "Hasil uji laboratorium",
+        "Paling lama 6 bulan"
+       ],
+       [
+        "Putri Harahap"
+       ],
+       [
+        "8 Jan"
+       ],
+       [
+        "Diurus"
+       ]
+      ],
+      [
+       [
+        "Foto rumah produksi",
+        "5 foto"
+       ],
+       [
+        "Andi Wijaya"
+       ],
+       [
+        "8 Jan"
+       ],
+       [
+        "Siap"
+       ]
+      ],
+      [
+       [
+        "Surat permohonan",
+        "Bermeterai"
+       ],
+       [
+        "Maria Simbolon"
+       ],
+       [
+        "10 Jan"
+       ],
+       [
+        "Belum"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Sertifikat halal",
+    "code": "IZN-005",
+    "data": {
+     "penerbit": "BPJPH",
+     "terbit": "2025-07-08"
+    }
+   },
+   {
+    "name": "Tanda daftar gudang utama",
+    "code": "IZN-007",
+    "data": {
+     "penerbit": "Dinas Perdagangan",
+     "terbit": "2023-03-03",
+     "berlaku_sampai": "2028-03-03"
+    }
+   },
+   {
+    "name": "Tanda daftar gudang Belawan",
+    "code": "IZN-008",
+    "data": {
+     "penerbit": "Dinas Perdagangan",
+     "terbit": "2024-09-01",
+     "berlaku_sampai": "2029-09-01"
+    }
+   },
+   {
+    "name": "Uji KIR BK 8123 XL",
+    "code": "IZN-011",
+    "stage": "Hampir habis",
+    "data": {
+     "penerbit": "Dinas Perhubungan",
+     "terbit": "2026-08-20",
+     "berlaku_sampai": "2027-02-20"
+    }
+   },
+   {
+    "name": "Sertifikat kalibrasi timbangan",
+    "code": "IZN-012",
+    "data": {
+     "penerbit": "Badan Metrologi",
+     "terbit": "2026-01-05",
+     "berlaku_sampai": "2028-01-05"
+    }
+   },
+   {
+    "name": "Merek dagang Toba Rasa",
+    "code": "IZN-003",
+    "data": {
+     "penerbit": "Kementerian Hukum",
+     "terbit": "2020-11-17",
+     "berlaku_sampai": "2030-11-17"
+    }
+   }
+  ]
+ },
+ "documents": {
+  "kontrak": {
+   "counts": {
+    "Semua": 38,
+    "Menunggu": 2,
+    "Aktif": 17,
+    "Berakhir": 19
+   },
+   "rows": [
+    {
+     "number": "KR/MDN/2026/12/00021",
+     "status": "submitted",
+     "amount": 1860000000,
+     "data": {
+      "pihak_ket": "Pasokan biji kopi 2027",
+      "pihak": "CV Kopi Sidikalang",
+      "berakhir": "2027-12-31",
+      "tentang": "Pasokan biji kopi 2027",
+      "berlaku": "1 Jan sampai 31 Des 2027",
+      "perpanjangan": "Harus disepakati lagi",
+      "nilai": 1860000000,
+      "mulai": "2027-01-01",
+      "ingatkan": "60 hari sebelum berakhir"
+     },
+     "lines": [
+      {
+       "isi_penting": "Harga tetap Rp68.000 per kg",
+       "kewajiban": "CV Kopi Sidikalang",
+       "mulai": "2027-01-01",
+       "isi_penting_ket": "Naik paling banyak 5% per tahun"
+      },
+      {
+       "isi_penting": "Paling sedikit 2 ton per bulan",
+       "kewajiban": "PT Toba Rasa Grosir",
+       "mulai": "2027-01-01",
+       "isi_penting_ket": "Dihitung per triwulan"
+      },
+      {
+       "isi_penting": "Bayar 30 hari setelah terima",
+       "kewajiban": "PT Toba Rasa Grosir",
+       "mulai": "2027-01-01",
+       "isi_penting_ket": "Denda 0,1% per hari"
+      },
+      {
+       "isi_penting": "Ganti barang cacat dalam 7 hari",
+       "kewajiban": "CV Kopi Sidikalang",
+       "mulai": "2027-01-01",
+       "isi_penting_ket": "Ongkos ditanggung pemasok"
+      }
+     ]
+    },
+    {
+     "number": "KR/MDN/2026/12/00020",
+     "status": "approved",
+     "amount": 215000000,
+     "data": {
+      "pihak_ket": "Pekerjaan interior",
+      "pihak": "Kedai Kopi Lintong",
+      "berakhir": "2027-01-21"
+     }
+    },
+    {
+     "number": "KR/MDN/2026/12/00019",
+     "status": "approved",
+     "amount": 36000000,
+     "data": {
+      "pihak_ket": "Pelatihan tahunan",
+      "pihak": "PT Aman Kerja Medan",
+      "berakhir": "2027-11-30"
+     }
+    },
+    {
+     "number": "KR/MDN/2026/12/00018",
+     "status": "posted",
+     "stage": "Hampir habis",
+     "amount": 240000000,
+     "data": {
+      "pihak_ket": "Sewa Gudang Belawan",
+      "pihak": "PT Pelabuhan Jaya",
+      "berakhir": "2027-01-31"
+     }
+    },
+    {
+     "number": "KR/MDN/2026/12/00017",
+     "status": "approved",
+     "amount": 0,
+     "data": {
+      "pihak_ket": "Harga khusus",
+      "pihak": "Koperasi Harapan",
+      "berakhir": "2027-06-30"
+     }
+    },
+    {
+     "number": "KR/MDN/2026/12/00016",
+     "status": "approved",
+     "amount": 920000000,
+     "data": {
+      "pihak_ket": "Pasokan gula",
+      "pihak": "PT Gula Deli Makmur",
+      "berakhir": "2027-08-31"
+     }
+    },
+    {
+     "number": "KR/MDN/2026/12/00015",
+     "status": "approved",
+     "amount": 310000000,
+     "data": {
+      "pihak_ket": "Cetak kemasan",
+      "pihak": "CV Kemasan Prima",
+      "berakhir": "2027-09-30"
+     }
+    },
+    {
+     "number": "KR/MDN/2026/12/00014",
+     "status": "approved",
+     "amount": 48600000,
+     "data": {
+      "pihak_ket": "Asuransi kendaraan",
+      "pihak": "Askrida",
+      "berakhir": "2027-03-01"
+     }
+    }
+   ]
+  },
+  "surat-masuk": {
+   "counts": {
+    "Semua": 486,
+    "Perlu dibalas": 4,
+    "Selesai": 482
+   },
+   "rows": [
+    {
+     "number": "SM/MDN/2026/12/00074",
+     "status": "approved",
+     "data": {
+      "pengirim_ket": "Undangan pameran UMKM",
+      "pengirim": "Dinas Koperasi",
+      "diurus_oleh": "Maria Simbolon",
+      "diterima": "2026-12-26",
+      "balas": "2026-12-29",
+      "perihal": "Undangan pameran UMKM",
+      "nomor_surat": "518/1204/DK/2026"
+     },
+     "lines": [
+      {
+       "tugas": "Baca dan tentukan ikut atau tidak",
+       "petugas": "Hendra Lim",
+       "batas": "2026-12-28",
+       "status": "Belum",
+       "tugas_ket": "Pameran 16 sampai 18 Januari"
+      },
+      {
+       "tugas": "Tulis surat balasan",
+       "petugas": "Maria Simbolon",
+       "batas": "2026-12-29",
+       "status": "Belum",
+       "tugas_ket": "Pakai contoh balasan undangan"
+      },
+      {
+       "tugas": "Ajukan anggaran pameran",
+       "petugas": "Maria Simbolon",
+       "batas": "2026-12-30",
+       "status": "Belum",
+       "tugas_ket": "Rp18 juta"
+      }
+     ]
+    },
+    {
+     "number": "SM/MDN/2026/12/00073",
+     "status": "approved",
+     "stage": "Telat",
+     "data": {
+      "pengirim_ket": "Permintaan data usaha",
+      "pengirim": "BPS Kota Medan",
+      "diurus_oleh": "Rina Siregar",
+      "diterima": "2026-12-18",
+      "balas": "2026-12-27"
+     }
+    },
+    {
+     "number": "SM/MDN/2026/12/00072",
+     "status": "approved",
+     "data": {
+      "pengirim_ket": "Penawaran kredit",
+      "pengirim": "Bank Mandiri",
+      "diurus_oleh": "Rina Siregar",
+      "diterima": "2026-12-23",
+      "balas": "2027-01-05"
+     }
+    },
+    {
+     "number": "SM/MDN/2026/12/00071",
+     "status": "approved",
+     "data": {
+      "pengirim_ket": "Perpanjangan sewa",
+      "pengirim": "PT Pelabuhan Jaya",
+      "diurus_oleh": "Hendra Lim",
+      "diterima": "2026-12-21",
+      "balas": "2027-01-10"
+     }
+    },
+    {
+     "number": "SM/MDN/2026/12/00070",
+     "status": "posted",
+     "data": {
+      "pengirim_ket": "Pemberitahuan pelaporan",
+      "pengirim": "Kantor Pajak Medan",
+      "diurus_oleh": "Rina Siregar",
+      "diterima": "2026-12-19"
+     }
+    },
+    {
+     "number": "SM/MDN/2026/12/00069",
+     "status": "posted",
+     "data": {
+      "pengirim_ket": "Hasil klaim",
+      "pengirim": "Askrida",
+      "diurus_oleh": "Yusuf Lubis",
+      "diterima": "2026-12-17"
+     }
+    },
+    {
+     "number": "SM/MDN/2026/12/00068",
+     "status": "posted",
+     "data": {
+      "pengirim_ket": "Permohonan magang",
+      "pengirim": "SMK Negeri 6",
+      "diurus_oleh": "Maria Simbolon",
+      "diterima": "2026-12-15"
+     }
+    },
+    {
+     "number": "SM/MDN/2026/12/00067",
+     "status": "posted",
+     "data": {
+      "pengirim_ket": "Pemadaman terencana",
+      "pengirim": "PLN",
+      "diurus_oleh": "Andi Wijaya",
+      "diterima": "2026-12-12"
+     }
+    }
+   ]
+  },
+  "surat-keluar": {
+   "counts": {
+    "Semua": 364,
+    "Draf": 1,
+    "Siap dikirim": 1,
+    "Terkirim": 362
+   },
+   "rows": [
+    {
+     "number": "SL/MDN/2026/12/00051",
+     "status": "approved",
+     "date": "2026-12-28",
+     "data": {
+      "tujuan_ket": "Permohonan rekening koran",
+      "tujuan": "Bank Mandiri",
+      "penanda_tangan": "Hendra Lim",
+      "lewat": "Email",
+      "perihal": "Permohonan rekening koran",
+      "dikirim_lewat": "Email",
+      "contoh_surat": "Permohonan umum"
+     },
+     "lines": [
+      {
+       "isi_surat": "Surat permohonan",
+       "halaman": 1,
+       "isi_surat_ket": "Rekening koran Juli sampai Desember"
+      },
+      {
+       "isi_surat": "Surat kuasa",
+       "halaman": 1,
+       "isi_surat_ket": "Untuk Sari Nasution"
+      },
+      {
+       "isi_surat": "Salinan KTP",
+       "halaman": 1,
+       "isi_surat_ket": "Penerima kuasa"
+      }
+     ]
+    },
+    {
+     "number": "SL/MDN/2026/12/00050",
+     "status": "posted",
+     "date": "2026-12-27",
+     "data": {
+      "tujuan_ket": "Jawaban permohonan magang",
+      "tujuan": "SMK Negeri 6",
+      "penanda_tangan": "Maria Simbolon",
+      "lewat": "Email"
+     }
+    },
+    {
+     "number": "SL/MDN/2026/12/00049",
+     "status": "posted",
+     "date": "2026-12-27",
+     "data": {
+      "tujuan_ket": "Konfirmasi harga 2027",
+      "tujuan": "CV Kopi Sidikalang",
+      "penanda_tangan": "Hendra Lim",
+      "lewat": "Kurir"
+     }
+    },
+    {
+     "number": "SL/MDN/2026/12/00048",
+     "status": "posted",
+     "date": "2026-12-24",
+     "data": {
+      "tujuan_ket": "Kuasa pelaporan",
+      "tujuan": "Kantor Pajak Medan",
+      "penanda_tangan": "Rina Siregar",
+      "lewat": "Email"
+     }
+    },
+    {
+     "number": "SL/MDN/2026/12/00047",
+     "status": "posted",
+     "date": "2026-12-23",
+     "data": {
+      "tujuan_ket": "Permohonan izin edar",
+      "tujuan": "Dinas Kesehatan",
+      "penanda_tangan": "Hendra Lim",
+      "lewat": "Diantar"
+     }
+    },
+    {
+     "number": "SL/MDN/2026/12/00046",
+     "status": "posted",
+     "date": "2026-12-22",
+     "data": {
+      "tujuan_ket": "Peringatan pertama",
+      "tujuan": "Toko Amanah",
+      "penanda_tangan": "Rina Siregar",
+      "lewat": "Kurir"
+     }
+    },
+    {
+     "number": "SL/MDN/2026/12/00045",
+     "status": "posted",
+     "date": "2026-12-21",
+     "data": {
+      "tujuan_ket": "Permohonan tambah daya",
+      "tujuan": "PLN",
+      "penanda_tangan": "Hendra Lim",
+      "lewat": "Email"
+     }
+    },
+    {
+     "number": "SL/MDN/2026/12/00044",
+     "status": "posted",
+     "date": "2026-12-19",
+     "data": {
+      "tujuan_ket": "Keluhan mutu",
+      "tujuan": "PT Gula Deli Makmur",
+      "penanda_tangan": "Rina Siregar",
+      "lewat": "Email"
+     }
+    }
+   ]
+  },
+  "notulen": {
+   "counts": {
+    "Semua": 128,
+    "Draf": 1,
+    "Dibagikan": 127
+   },
+   "rows": [
+    {
+     "number": "NT/MDN/2026/12/00016",
+     "status": "posted",
+     "date": "2026-12-28",
+     "data": {
+      "rapat_ket": "Ruang rapat, 5 orang",
+      "rapat": "Rencana produksi pekan 1",
+      "pemimpin": "Andi Wijaya",
+      "tugas": "1 dari 4",
+      "waktu": "2026-12-28T08:00",
+      "hadir": "5 dari 6 orang",
+      "peserta": 5
+     },
+     "lines": [
+      {
+       "keputusan_dan_tugas": "Tambah 1 giliran sangrai",
+       "petugas": "Dimas Prakoso",
+       "batas": "2026-12-29",
+       "status": "Belum",
+       "keputusan_dan_tugas_ket": "Selama 2 minggu"
+      },
+      {
+       "keputusan_dan_tugas": "Pesan 500 kg biji kopi",
+       "petugas": "Sari Nasution",
+       "batas": "2026-12-30",
+       "status": "Belum",
+       "keputusan_dan_tugas_ket": "Sebelum harga naik"
+      },
+      {
+       "keputusan_dan_tugas": "Perbaiki mesin segel",
+       "petugas": "Rudi Tarigan",
+       "batas": "2026-12-28",
+       "status": "Belum",
+       "keputusan_dan_tugas_ket": "Pakai elemen baru"
+      },
+      {
+       "keputusan_dan_tugas": "Hitung ulang batas minimum",
+       "petugas": "Yusuf Lubis",
+       "batas": "2026-01-04",
+       "status": "Belum",
+       "keputusan_dan_tugas_ket": "Kopi dan gula"
+      }
+     ]
+    },
+    {
+     "number": "NT/MDN/2026/12/00015",
+     "status": "posted",
+     "date": "2026-12-27",
+     "data": {
+      "rapat_ket": "Gudang utama, 4 orang",
+      "rapat": "Evaluasi pengiriman",
+      "pemimpin": "Yusuf Lubis",
+      "tugas": "1 dari 2"
+     }
+    },
+    {
+     "number": "NT/MDN/2026/12/00014",
+     "status": "posted",
+     "date": "2026-12-27",
+     "data": {
+      "rapat_ket": "Ruang rapat, 3 orang",
+      "rapat": "Tutup buku Desember",
+      "pemimpin": "Rina Siregar",
+      "tugas": "2 dari 3"
+     }
+    },
+    {
+     "number": "NT/MDN/2026/12/00013",
+     "status": "posted",
+     "stage": "Selesai",
+     "date": "2026-12-24",
+     "data": {
+      "rapat_ket": "Gudang utama, 6 orang",
+      "rapat": "Persiapan stok opname",
+      "pemimpin": "Yusuf Lubis",
+      "tugas": "5 dari 5"
+     }
+    },
+    {
+     "number": "NT/MDN/2026/12/00012",
+     "status": "posted",
+     "stage": "Selesai",
+     "date": "2026-12-23",
+     "data": {
+      "rapat_ket": "Ruang rapat, 9 orang",
+      "rapat": "Rapat bulanan",
+      "pemimpin": "Hendra Lim",
+      "tugas": "4 dari 4"
+     }
+    },
+    {
+     "number": "NT/MDN/2026/12/00011",
+     "status": "posted",
+     "stage": "Selesai",
+     "date": "2026-12-22",
+     "data": {
+      "rapat_ket": "Video, 4 orang",
+      "rapat": "Pilih pemasok kemasan",
+      "pemimpin": "Sari Nasution",
+      "tugas": "2 dari 2"
+     }
+    },
+    {
+     "number": "NT/MDN/2026/12/00010",
+     "status": "posted",
+     "stage": "Selesai",
+     "date": "2026-12-21",
+     "data": {
+      "rapat_ket": "Ruang rapat, 5 orang",
+      "rapat": "Promo akhir tahun",
+      "pemimpin": "Maria Simbolon",
+      "tugas": "3 dari 3"
+     }
+    },
+    {
+     "number": "NT/MDN/2026/12/00009",
+     "status": "posted",
+     "stage": "Selesai",
+     "date": "2026-12-19",
+     "data": {
+      "rapat_ket": "Rumah produksi, 8 orang",
+      "rapat": "Keselamatan kerja",
+      "pemimpin": "Andi Wijaya",
+      "tugas": "2 dari 2"
+     }
+    }
+   ]
+  }
+ }
+}

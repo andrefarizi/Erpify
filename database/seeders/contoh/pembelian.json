@@ -1,0 +1,610 @@
+{
+ "documents": {
+  "permintaan": {
+   "counts": {
+    "Semua": 96,
+    "Draf": 2,
+    "Menunggu": 6,
+    "Disetujui": 3,
+    "Sudah dipesan": 81,
+    "Ditolak": 4
+   },
+   "rows": [
+    {
+     "number": "PR/MDN/2026/12/00038",
+     "status": "submitted",
+     "amount": 21540000,
+     "data": {
+      "diminta_oleh": "Yusuf Lubis",
+      "untuk_gudang": "Gudang utama",
+      "barang": "3",
+      "dibutuhkan": "2027-01-04",
+      "note": "Stok di bawah minimum"
+     },
+     "lines": [
+      {
+       "barang": "Kopi Sidikalang 250 g",
+       "jumlah": 10,
+       "satuan": "Dus",
+       "sisa_stok": 14,
+       "perkiraan_harga": 10800000,
+       "sku": "KOP-250"
+      },
+      {
+       "barang": "Kopi Sidikalang 1 kg",
+       "jumlah": 6,
+       "satuan": "Dus",
+       "sisa_stok": 31,
+       "perkiraan_harga": 6900000,
+       "sku": "KOP-1000"
+      },
+      {
+       "barang": "Gula aren 500 g",
+       "jumlah": 8,
+       "satuan": "Dus",
+       "sisa_stok": 14,
+       "perkiraan_harga": 3840000,
+       "sku": "GUL-500"
+      }
+     ]
+    },
+    {
+     "number": "PR/MDN/2026/12/00037",
+     "status": "submitted",
+     "amount": 18720000,
+     "data": {
+      "diminta_oleh": "Yusuf Lubis",
+      "untuk_gudang": "Gudang Belawan",
+      "barang": "5",
+      "dibutuhkan": "2027-01-03"
+     }
+    },
+    {
+     "number": "PR/MDN/2026/12/00036",
+     "status": "approved",
+     "amount": 41250000,
+     "data": {
+      "diminta_oleh": "Maria Simbolon",
+      "untuk_gudang": "Gudang utama",
+      "barang": "2",
+      "dibutuhkan": "2027-01-02"
+     }
+    },
+    {
+     "number": "PR/MDN/2026/12/00035",
+     "status": "posted",
+     "amount": 9860000,
+     "data": {
+      "diminta_oleh": "Dimas Prakoso",
+      "untuk_gudang": "Gudang utama",
+      "barang": "6",
+      "dibutuhkan": "2026-12-30"
+     }
+    },
+    {
+     "number": "PR/MDN/2026/12/00034",
+     "status": "posted",
+     "amount": 12600000,
+     "data": {
+      "diminta_oleh": "Andi Wijaya",
+      "untuk_gudang": "Gudang Belawan",
+      "barang": "4",
+      "dibutuhkan": "2026-12-30"
+     }
+    },
+    {
+     "number": "PR/MDN/2026/12/00033",
+     "status": "rejected",
+     "amount": 7425000,
+     "data": {
+      "diminta_oleh": "Putri Harahap",
+      "untuk_gudang": "Gudang utama",
+      "barang": "1",
+      "dibutuhkan": "2026-12-29"
+     }
+    },
+    {
+     "number": "PR/MDN/2026/12/00032",
+     "status": "posted",
+     "amount": 31080000,
+     "data": {
+      "diminta_oleh": "Joko Santoso",
+      "untuk_gudang": "Gudang utama",
+      "barang": "8",
+      "dibutuhkan": "2026-12-28"
+     }
+    },
+    {
+     "number": "PR/MDN/2026/12/00031",
+     "status": "draft",
+     "amount": 5940000,
+     "data": {
+      "diminta_oleh": "Lestari Ginting",
+      "untuk_gudang": "Gudang Belawan",
+      "barang": "3",
+      "dibutuhkan": "2026-12-26"
+     }
+    }
+   ]
+  },
+  "permintaan-penawaran": {
+   "counts": {
+    "Semua": 34,
+    "Menunggu jawaban": 5,
+    "Siap dibandingkan": 2,
+    "Terpilih": 25
+   },
+   "rows": [
+    {
+     "number": "RFQ/MDN/2026/12/00017",
+     "status": "approved",
+     "data": {
+      "dari_permintaan": "PR/MDN/2026/12/00038",
+      "pemasok_diundang": 3,
+      "batas_jawab": "2027-01-04",
+      "jawaban": "2 dari 3",
+      "dikirim_ke": "Gudang utama",
+      "pembayaran": "Tempo 30 hari",
+      "diundang": 3
+     },
+     "lines": [
+      {
+       "pemasok": "CV Kopi Sidikalang",
+       "dikirim": "2026-12-28",
+       "lama_kirim": 5,
+       "total_penawaran": 21540000,
+       "pemasok_ket": "Menjawab 27 Des"
+      },
+      {
+       "pemasok": "PT Gula Deli Makmur",
+       "dikirim": "2026-12-28",
+       "lama_kirim": 3,
+       "total_penawaran": 22110000,
+       "pemasok_ket": "Menjawab 28 Des"
+      },
+      {
+       "pemasok": "CV Teh Simalungun",
+       "dikirim": "2026-12-28",
+       "pemasok_ket": "Belum menjawab"
+      }
+     ]
+    },
+    {
+     "number": "RFQ/MDN/2026/12/00016",
+     "status": "posted",
+     "data": {
+      "dari_permintaan": "PR/MDN/2026/12/00036",
+      "pemasok_diundang": 4,
+      "batas_jawab": "2027-01-03",
+      "jawaban": "4 dari 4"
+     }
+    },
+    {
+     "number": "RFQ/MDN/2026/12/00015",
+     "status": "posted",
+     "data": {
+      "dari_permintaan": "PR/MDN/2026/12/00035",
+      "pemasok_diundang": 2,
+      "batas_jawab": "2027-01-02",
+      "jawaban": "2 dari 2"
+     }
+    },
+    {
+     "number": "RFQ/MDN/2026/12/00014",
+     "status": "approved",
+     "data": {
+      "dari_permintaan": "PR/MDN/2026/12/00033",
+      "pemasok_diundang": 3,
+      "batas_jawab": "2026-12-30",
+      "jawaban": "1 dari 3"
+     }
+    },
+    {
+     "number": "RFQ/MDN/2026/12/00013",
+     "status": "posted",
+     "data": {
+      "dari_permintaan": "PR/MDN/2026/12/00032",
+      "pemasok_diundang": 3,
+      "batas_jawab": "2026-12-30",
+      "jawaban": "2 dari 3"
+     }
+    },
+    {
+     "number": "RFQ/MDN/2026/12/00012",
+     "status": "draft",
+     "data": {
+      "dari_permintaan": "PR/MDN/2026/12/00030",
+      "pemasok_diundang": 4,
+      "batas_jawab": "2026-12-29",
+      "jawaban": "4 dari 4"
+     }
+    },
+    {
+     "number": "RFQ/MDN/2026/12/00011",
+     "status": "void",
+     "data": {
+      "dari_permintaan": "PR/MDN/2026/12/00029",
+      "pemasok_diundang": 2,
+      "batas_jawab": "2026-12-28",
+      "jawaban": "2 dari 2"
+     }
+    },
+    {
+     "number": "RFQ/MDN/2026/12/00010",
+     "status": "posted",
+     "data": {
+      "dari_permintaan": "PR/MDN/2026/12/00027",
+      "pemasok_diundang": 3,
+      "batas_jawab": "2026-12-26",
+      "jawaban": "1 dari 3"
+     }
+    }
+   ]
+  },
+  "pesanan": {
+   "counts": {
+    "Semua": 248,
+    "Draf": 4,
+    "Menunggu": 12,
+    "Disetujui": 14,
+    "Diterima": 206,
+    "Batal": 12
+   },
+   "rows": [
+    {
+     "number": "PO/MDN/2026/12/00045",
+     "status": "approved",
+     "amount": 23909400,
+     "data": {
+      "vendor_id": "CV Kopi Sidikalang",
+      "tanggal_pesanan": "2026-12-28",
+      "perkiraan_tiba": "2027-01-04",
+      "diterima": "0 dari 24",
+      "dikirim_ke": "Gudang utama, Medan",
+      "pembayaran": "Tempo 30 hari",
+      "dari_permintaan": "PR/MDN/2026/12/00036"
+     },
+     "lines": [
+      {
+       "barang": "Kopi Sidikalang 250 g",
+       "jumlah": 10,
+       "satuan": "Dus",
+       "harga": 1080000,
+       "total": 10800000,
+       "sku": "KOP-250"
+      },
+      {
+       "barang": "Kopi Sidikalang 1 kg",
+       "jumlah": 6,
+       "satuan": "Dus",
+       "harga": 1150000,
+       "total": 6900000,
+       "sku": "KOP-1000"
+      },
+      {
+       "barang": "Gula aren 500 g",
+       "jumlah": 8,
+       "satuan": "Dus",
+       "harga": 480000,
+       "total": 3840000,
+       "sku": "GUL-500"
+      }
+     ]
+    },
+    {
+     "number": "PO/MDN/2026/12/00044",
+     "status": "submitted",
+     "amount": 18720000,
+     "data": {
+      "vendor_id": "PT Gula Deli Makmur",
+      "tanggal_pesanan": "2026-12-27",
+      "perkiraan_tiba": "2027-01-03",
+      "diterima": "0 dari 18"
+     }
+    },
+    {
+     "number": "PO/MDN/2026/12/00043",
+     "status": "posted",
+     "amount": 41250000,
+     "data": {
+      "vendor_id": "UD Beras Tanjung",
+      "tanggal_pesanan": "2026-12-27",
+      "perkiraan_tiba": "2027-01-02",
+      "diterima": "Lengkap"
+     }
+    },
+    {
+     "number": "PO/MDN/2026/12/00042",
+     "status": "approved",
+     "amount": 9860000,
+     "data": {
+      "vendor_id": "CV Kemasan Prima",
+      "tanggal_pesanan": "2026-12-24",
+      "perkiraan_tiba": "2026-12-30",
+      "diterima": "18 dari 30"
+     }
+    },
+    {
+     "number": "PO/MDN/2026/12/00041",
+     "status": "posted",
+     "amount": 12600000,
+     "data": {
+      "vendor_id": "PT Minyak Sawit Asri",
+      "tanggal_pesanan": "2026-12-23",
+      "perkiraan_tiba": "2026-12-30",
+      "diterima": "Lengkap"
+     }
+    },
+    {
+     "number": "PO/MDN/2026/12/00040",
+     "status": "draft",
+     "amount": 7425000,
+     "data": {
+      "vendor_id": "CV Teh Simalungun",
+      "tanggal_pesanan": "2026-12-22",
+      "perkiraan_tiba": "2026-12-29",
+      "diterima": "0 dari 12"
+     }
+    },
+    {
+     "number": "PO/MDN/2026/12/00039",
+     "status": "posted",
+     "amount": 31080000,
+     "data": {
+      "vendor_id": "UD Garam Belawan",
+      "tanggal_pesanan": "2026-12-21",
+      "perkiraan_tiba": "2026-12-28",
+      "diterima": "Lengkap"
+     }
+    },
+    {
+     "number": "PO/MDN/2026/12/00038",
+     "status": "void",
+     "amount": 5940000,
+     "data": {
+      "vendor_id": "PT Plastik Andalas",
+      "tanggal_pesanan": "2026-12-19",
+      "perkiraan_tiba": "2026-12-26",
+      "diterima": "0 dari 6"
+     }
+    }
+   ]
+  },
+  "penerimaan": {
+   "counts": {
+    "Semua": 212,
+    "Draf": 3,
+    "Diposting": 206,
+    "Batal": 3
+   },
+   "rows": [
+    {
+     "number": "GRN/MDN/2026/12/00053",
+     "status": "posted",
+     "amount": 23909400,
+     "data": {
+      "pesanan": "PO/MDN/2026/12/00045",
+      "pemasok": "CV Kopi Sidikalang",
+      "tanggal_terima": "2026-12-28",
+      "warehouse_id": "Gudang utama",
+      "note": "SJ-KS-2291",
+      "diterima_oleh": "Yusuf Lubis"
+     },
+     "lines": [
+      {
+       "barang": "Kopi Sidikalang 250 g",
+       "dipesan": 10,
+       "diterima": 10,
+       "rusak": "0",
+       "rak": "A-03",
+       "sku": "KOP-250"
+      },
+      {
+       "barang": "Kopi Sidikalang 1 kg",
+       "dipesan": 6,
+       "diterima": 4,
+       "rusak": "!1 dus",
+       "rak": "A-04",
+       "sku": "KOP-1000"
+      },
+      {
+       "barang": "Gula aren 500 g",
+       "dipesan": 8,
+       "diterima": 8,
+       "rusak": "0",
+       "rak": "B-01",
+       "sku": "GUL-500"
+      }
+     ]
+    },
+    {
+     "number": "GRN/MDN/2026/12/00052",
+     "status": "posted",
+     "amount": 18720000,
+     "data": {
+      "pesanan": "PO/MDN/2026/12/00043",
+      "pemasok": "PT Gula Deli Makmur",
+      "tanggal_terima": "2026-12-27",
+      "warehouse_id": "Gudang Belawan"
+     }
+    },
+    {
+     "number": "GRN/MDN/2026/12/00051",
+     "status": "draft",
+     "amount": 41250000,
+     "data": {
+      "pesanan": "PO/MDN/2026/12/00042",
+      "pemasok": "UD Beras Tanjung",
+      "tanggal_terima": "2026-12-27",
+      "warehouse_id": "Gudang utama"
+     }
+    },
+    {
+     "number": "GRN/MDN/2026/12/00050",
+     "status": "posted",
+     "amount": 9860000,
+     "data": {
+      "pesanan": "PO/MDN/2026/12/00041",
+      "pemasok": "CV Kemasan Prima",
+      "tanggal_terima": "2026-12-24",
+      "warehouse_id": "Gudang utama"
+     }
+    },
+    {
+     "number": "GRN/MDN/2026/12/00049",
+     "status": "posted",
+     "amount": 12600000,
+     "data": {
+      "pesanan": "PO/MDN/2026/12/00039",
+      "pemasok": "PT Minyak Sawit Asri",
+      "tanggal_terima": "2026-12-23",
+      "warehouse_id": "Gudang Belawan"
+     }
+    },
+    {
+     "number": "GRN/MDN/2026/12/00048",
+     "status": "void",
+     "amount": 7425000,
+     "data": {
+      "pesanan": "PO/MDN/2026/12/00037",
+      "pemasok": "CV Teh Simalungun",
+      "tanggal_terima": "2026-12-22",
+      "warehouse_id": "Gudang utama"
+     }
+    },
+    {
+     "number": "GRN/MDN/2026/12/00047",
+     "status": "posted",
+     "amount": 31080000,
+     "data": {
+      "pesanan": "PO/MDN/2026/12/00036",
+      "pemasok": "UD Garam Belawan",
+      "tanggal_terima": "2026-12-21",
+      "warehouse_id": "Gudang utama"
+     }
+    },
+    {
+     "number": "GRN/MDN/2026/12/00046",
+     "status": "posted",
+     "amount": 5940000,
+     "data": {
+      "pesanan": "PO/MDN/2026/12/00034",
+      "pemasok": "PT Plastik Andalas",
+      "tanggal_terima": "2026-12-19",
+      "warehouse_id": "Gudang Belawan"
+     }
+    }
+   ]
+  },
+  "retur-pembelian": {
+   "counts": {
+    "Semua": 21,
+    "Menunggu diambil": 2,
+    "Selesai": 17,
+    "Batal": 2
+   },
+   "rows": [
+    {
+     "number": "PRT/MDN/2026/12/00006",
+     "status": "approved",
+     "date": "2026-12-28",
+     "amount": 1276500,
+     "data": {
+      "penerimaan": "GRN/MDN/2026/12/00053",
+      "pemasok": "CV Kopi Sidikalang",
+      "alasan": "Rusak",
+      "dari_gudang": "Gudang utama",
+      "penggantian": "Potong hutang"
+     },
+     "lines": [
+      {
+       "barang": "Kopi Sidikalang 1 kg",
+       "jumlah": 1,
+       "satuan": "Dus",
+       "harga": 1150000,
+       "total": 1150000,
+       "sku": "KOP-1000"
+      }
+     ]
+    },
+    {
+     "number": "PRT/MDN/2026/12/00005",
+     "status": "posted",
+     "date": "2026-12-27",
+     "amount": 18720000,
+     "data": {
+      "penerimaan": "GRN/MDN/2026/12/00048",
+      "pemasok": "PT Gula Deli Makmur",
+      "alasan": "Salah barang"
+     }
+    },
+    {
+     "number": "PRT/MDN/2026/12/00004",
+     "status": "posted",
+     "date": "2026-12-27",
+     "amount": 41250000,
+     "data": {
+      "penerimaan": "GRN/MDN/2026/12/00041",
+      "pemasok": "UD Beras Tanjung",
+      "alasan": "Kedaluwarsa dekat"
+     }
+    },
+    {
+     "number": "PRT/MDN/2026/12/00003",
+     "status": "posted",
+     "date": "2026-12-24",
+     "amount": 9860000,
+     "data": {
+      "penerimaan": "GRN/MDN/2026/12/00039",
+      "pemasok": "CV Kemasan Prima",
+      "alasan": "Rusak"
+     }
+    },
+    {
+     "number": "PRT/MDN/2026/12/00002",
+     "status": "void",
+     "date": "2026-12-23",
+     "amount": 12600000,
+     "data": {
+      "penerimaan": "GRN/MDN/2026/12/00038",
+      "pemasok": "PT Minyak Sawit Asri",
+      "alasan": "Salah barang"
+     }
+    },
+    {
+     "number": "PRT/MDN/2026/12/00001",
+     "status": "posted",
+     "date": "2026-12-22",
+     "amount": 7425000,
+     "data": {
+      "penerimaan": "GRN/MDN/2026/12/00036",
+      "pemasok": "CV Teh Simalungun",
+      "alasan": "Kedaluwarsa dekat"
+     }
+    },
+    {
+     "number": "PRT/MDN/2026/11/00014",
+     "status": "approved",
+     "date": "2026-12-21",
+     "amount": 31080000,
+     "data": {
+      "penerimaan": "GRN/MDN/2026/12/00035",
+      "pemasok": "UD Garam Belawan",
+      "alasan": "Rusak"
+     }
+    },
+    {
+     "number": "PRT/MDN/2026/11/00013",
+     "status": "posted",
+     "date": "2026-12-19",
+     "amount": 5940000,
+     "data": {
+      "penerimaan": "GRN/MDN/2026/12/00033",
+      "pemasok": "PT Plastik Andalas",
+      "alasan": "Salah barang"
+     }
+    }
+   ]
+  }
+ }
+}

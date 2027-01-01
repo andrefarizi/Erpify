@@ -1,0 +1,638 @@
+{
+ "masters": {
+  "kandidat": [
+   {
+    "name": "Sinta Manurung",
+    "stage": "Wawancara",
+    "data": {
+     "ket": "sinta.m@contoh.id",
+     "melamar": "Kasir",
+     "pengalaman": "2 tahun",
+     "kecocokan": "92%",
+     "telepon": "0812 6000 1188",
+     "kota": "Medan",
+     "pendidikan": "SMK Akuntansi",
+     "sumber": "Situs lowongan",
+     "bahasa": "Indonesia, Inggris dasar",
+     "kendaraan": "Sepeda motor, SIM C",
+     "ringkas": "Melamar kasir, 22 Desember 2026",
+     "angka": [
+      [
+       "92%",
+       "6 dari 6 syarat"
+      ],
+      [
+       "2 tahun",
+       "kasir minimarket"
+      ],
+      [
+       "Rp3.900.000",
+       "rentang Rp3,6 sampai 4,2 jt"
+      ],
+      [
+       "4 Jan 2027",
+       "1 minggu"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "Kasir, Toko Gatot Subroto",
+        "LM 00342"
+       ],
+       [
+        "22 Des 2026"
+       ],
+       [
+        "Wawancara"
+       ],
+       [
+        "92"
+       ]
+      ],
+      [
+       [
+        "Admin toko",
+        "LM 00288"
+       ],
+       [
+        "4 Sep 2026"
+       ],
+       [
+        "Tidak lanjut"
+       ],
+       [
+        "74"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Bayu Hutagalung",
+    "stage": "Wawancara",
+    "data": {
+     "ket": "bayu.h@contoh.id",
+     "melamar": "Staf gudang",
+     "pengalaman": "4 tahun",
+     "kecocokan": "88%"
+    }
+   },
+   {
+    "name": "Ayu Lestari",
+    "stage": "Wawancara",
+    "data": {
+     "ket": "ayu.l@contoh.id",
+     "melamar": "Staf keuangan",
+     "pengalaman": "3 tahun",
+     "kecocokan": "85%"
+    }
+   },
+   {
+    "name": "Reza Nasution",
+    "stage": "Dinilai",
+    "data": {
+     "ket": "reza.n@contoh.id",
+     "melamar": "Staf gudang",
+     "pengalaman": "1 tahun",
+     "kecocokan": "70%"
+    }
+   },
+   {
+    "name": "Tio Sihombing",
+    "stage": "Disimpan",
+    "data": {
+     "ket": "tio.s@contoh.id",
+     "melamar": "Pengemudi",
+     "pengalaman": "6 tahun",
+     "kecocokan": "64%"
+    }
+   },
+   {
+    "name": "Nadia Pane",
+    "stage": "Disimpan",
+    "data": {
+     "ket": "nadia.p@contoh.id",
+     "melamar": "Kasir",
+     "pengalaman": "Baru lulus",
+     "kecocokan": "61%"
+    }
+   },
+   {
+    "name": "Fajar Damanik",
+    "stage": "Disimpan",
+    "data": {
+     "ket": "fajar.d@contoh.id",
+     "melamar": "Teknisi",
+     "pengalaman": "5 tahun",
+     "kecocokan": "58%"
+    }
+   },
+   {
+    "name": "Citra Batubara",
+    "stage": "Tidak lanjut",
+    "data": {
+     "ket": "citra.b@contoh.id",
+     "melamar": "Staf keuangan",
+     "pengalaman": "2 tahun",
+     "kecocokan": "45%"
+    }
+   }
+  ]
+ },
+ "documents": {
+  "permintaan-karyawan": {
+   "counts": {
+    "Semua": 31,
+    "Menunggu": 1,
+    "Dibuka": 3,
+    "Terisi": 27
+   },
+   "rows": [
+    {
+     "number": "RQ/MDN/2026/12/00008",
+     "status": "approved",
+     "data": {
+      "posisi_ket": "Gudang, tambahan",
+      "posisi": "Staf gudang",
+      "butuh": 2,
+      "diminta_oleh": "Yusuf Lubis",
+      "mulai": "2027-01-11",
+      "bagian": "Gudang",
+      "jumlah": 2,
+      "rentang_gaji": "Rp3,8 sampai 4,5 juta",
+      "alasan": "Tambahan karena gudang Belawan"
+     },
+     "lines": [
+      {
+       "syarat": "Pengalaman gudang 1 tahun",
+       "wajib": "Ya",
+       "bobot": 30,
+       "syarat_ket": "Lebih disukai grosir"
+      },
+      {
+       "syarat": "Bisa memakai pemindai",
+       "wajib": "Tidak",
+       "bobot": 15,
+       "syarat_ket": "Dilatih bila belum"
+      },
+      {
+       "syarat": "Sanggup angkat 25 kg",
+       "wajib": "Ya",
+       "bobot": 30,
+       "syarat_ket": "Diuji"
+      },
+      {
+       "syarat": "Bersedia giliran sore",
+       "wajib": "Ya",
+       "bobot": 25,
+       "syarat_ket": "14.00 sampai 21.00"
+      }
+     ]
+    },
+    {
+     "number": "RQ/MDN/2026/12/00007",
+     "status": "approved",
+     "data": {
+      "posisi_ket": "Toko, pengganti",
+      "posisi": "Kasir",
+      "butuh": 2,
+      "diminta_oleh": "Putri Harahap",
+      "mulai": "2027-01-04"
+     }
+    },
+    {
+     "number": "RQ/MDN/2026/12/00006",
+     "status": "approved",
+     "data": {
+      "posisi_ket": "Keuangan, pengganti",
+      "posisi": "Staf keuangan",
+      "butuh": 1,
+      "diminta_oleh": "Rina Siregar",
+      "mulai": "2027-01-18"
+     }
+    },
+    {
+     "number": "RQ/MDN/2026/12/00005",
+     "status": "submitted",
+     "data": {
+      "posisi_ket": "Produksi, tambahan",
+      "posisi": "Operator sangrai",
+      "butuh": 1,
+      "diminta_oleh": "Andi Wijaya",
+      "mulai": "2027-02-01"
+     }
+    },
+    {
+     "number": "RQ/MDN/2026/12/00004",
+     "status": "posted",
+     "data": {
+      "posisi_ket": "Armada, pengganti",
+      "posisi": "Pengemudi",
+      "butuh": 1,
+      "diminta_oleh": "Yusuf Lubis",
+      "mulai": "2026-11-01"
+     }
+    },
+    {
+     "number": "RQ/MDN/2026/12/00003",
+     "status": "posted",
+     "data": {
+      "posisi_ket": "Pemeliharaan, baru",
+      "posisi": "Teknisi",
+      "butuh": 1,
+      "diminta_oleh": "Andi Wijaya",
+      "mulai": "2026-10-01"
+     }
+    },
+    {
+     "number": "RQ/MDN/2026/12/00002",
+     "status": "posted",
+     "data": {
+      "posisi_ket": "Pembelian, tambahan",
+      "posisi": "Staf pembelian",
+      "butuh": 1,
+      "diminta_oleh": "Sari Nasution",
+      "mulai": "2026-09-01"
+     }
+    },
+    {
+     "number": "RQ/MDN/2026/12/00001",
+     "status": "posted",
+     "data": {
+      "posisi_ket": "Gerai Belawan, baru",
+      "posisi": "Kasir",
+      "butuh": 1,
+      "diminta_oleh": "Bona Sitorus",
+      "mulai": "2026-08-15"
+     }
+    }
+   ]
+  },
+  "lamaran": {
+   "counts": {
+    "Semua": 342,
+    "Baru": 18,
+    "Wawancara": 12,
+    "Selesai": 312
+   },
+   "rows": [
+    {
+     "number": "LM/MDN/2026/12/00342",
+     "status": "approved",
+     "data": {
+      "kandidat_ket": "Kasir",
+      "kandidat": "Sinta Manurung",
+      "kecocokan": "92%",
+      "masuk": "2026-12-22",
+      "berikutnya": "29 Des, 09.00",
+      "lowongan": "Kasir, Toko Gatot Subroto",
+      "wawancara": "2026-12-29T09:00",
+      "pewawancara": "Yusuf Lubis",
+      "sumber": "Situs lowongan"
+     },
+     "lines": [
+      {
+       "dinilai": "Pengalaman kasir",
+       "bobot": 40,
+       "nilai": 95,
+       "hasil": 38,
+       "dinilai_ket": "2 tahun di minimarket"
+      },
+      {
+       "dinilai": "Hitung cepat",
+       "bobot": 30,
+       "nilai": 90,
+       "hasil": 27,
+       "dinilai_ket": "Uji 10 soal"
+      },
+      {
+       "dinilai": "Cara melayani",
+       "bobot": 30,
+       "nilai": 90,
+       "hasil": 27,
+       "dinilai_ket": "Wawancara"
+      }
+     ]
+    },
+    {
+     "number": "LM/MDN/2026/12/00341",
+     "status": "approved",
+     "data": {
+      "kandidat_ket": "Staf gudang",
+      "kandidat": "Bayu Hutagalung",
+      "kecocokan": "88%",
+      "masuk": "2026-12-21",
+      "berikutnya": "29 Des, 10.30"
+     }
+    },
+    {
+     "number": "LM/MDN/2026/12/00340",
+     "status": "approved",
+     "data": {
+      "kandidat_ket": "Staf keuangan",
+      "kandidat": "Ayu Lestari",
+      "kecocokan": "85%",
+      "masuk": "2026-12-21",
+      "berikutnya": "30 Des, 13.00"
+     }
+    },
+    {
+     "number": "LM/MDN/2026/12/00339",
+     "status": "approved",
+     "data": {
+      "kandidat_ket": "Staf gudang",
+      "kandidat": "Reza Nasution",
+      "kecocokan": "70%",
+      "masuk": "2026-12-20",
+      "berikutnya": "30 Des, 15.00"
+     }
+    },
+    {
+     "number": "LM/MDN/2026/12/00338",
+     "status": "submitted",
+     "data": {
+      "kandidat_ket": "Kasir",
+      "kandidat": "Nadia Pane",
+      "kecocokan": "61%",
+      "masuk": "2026-12-20",
+      "berikutnya": "Nilai berkas"
+     }
+    },
+    {
+     "number": "LM/MDN/2026/12/00337",
+     "status": "submitted",
+     "data": {
+      "kandidat_ket": "Staf gudang",
+      "kandidat": "Gilang Purba",
+      "kecocokan": "55%",
+      "masuk": "2026-12-19",
+      "berikutnya": "Nilai berkas"
+     }
+    },
+    {
+     "number": "LM/MDN/2026/12/00336",
+     "status": "submitted",
+     "data": {
+      "kandidat_ket": "Kasir",
+      "kandidat": "Mira Sitepu",
+      "kecocokan": "49%",
+      "masuk": "2026-12-19",
+      "berikutnya": "Nilai berkas"
+     }
+    },
+    {
+     "number": "LM/MDN/2026/12/00335",
+     "status": "rejected",
+     "data": {
+      "kandidat_ket": "Staf gudang",
+      "kandidat": "Hotman Saragih",
+      "kecocokan": "32%",
+      "masuk": "2026-12-18"
+     }
+    }
+   ]
+  },
+  "penawaran-kerja": {
+   "counts": {
+    "Semua": 42,
+    "Menunggu jawaban": 2,
+    "Diterima": 34,
+    "Ditolak": 6
+   },
+   "rows": [
+    {
+     "number": "OL/MDN/2026/12/00009",
+     "status": "approved",
+     "data": {
+      "kandidat_ket": "Kasir",
+      "kandidat": "Dewi Marpaung",
+      "gaji_pokok": 3850000,
+      "mulai": "2027-01-04",
+      "posisi": "Kasir, Toko Gatot Subroto",
+      "batas_jawab": "2026-12-30",
+      "masa_percobaan": 3,
+      "penanda_tangan": "Hendra Lim"
+     },
+     "lines": [
+      {
+       "komponen": "Gaji pokok",
+       "cara_bayar": "Setiap bulan",
+       "jumlah": 3850000,
+       "komponen_ket": "Tetap"
+      },
+      {
+       "komponen": "Uang makan",
+       "cara_bayar": "Setiap bulan",
+       "jumlah": 520000,
+       "komponen_ket": "26 hari"
+      },
+      {
+       "komponen": "Uang transport",
+       "cara_bayar": "Setiap bulan",
+       "jumlah": 300000,
+       "komponen_ket": "Tetap"
+      }
+     ]
+    },
+    {
+     "number": "OL/MDN/2026/12/00008",
+     "status": "approved",
+     "data": {
+      "kandidat_ket": "Staf gudang",
+      "kandidat": "Arif Situmorang",
+      "gaji_pokok": 4100000,
+      "mulai": "2027-01-11"
+     }
+    },
+    {
+     "number": "OL/MDN/2026/12/00007",
+     "status": "posted",
+     "data": {
+      "kandidat_ket": "Pengemudi",
+      "kandidat": "Bona Sitorus",
+      "gaji_pokok": 4600000,
+      "mulai": "2026-11-01"
+     }
+    },
+    {
+     "number": "OL/MDN/2026/12/00006",
+     "status": "posted",
+     "data": {
+      "kandidat_ket": "Teknisi",
+      "kandidat": "Rudi Tarigan",
+      "gaji_pokok": 5200000,
+      "mulai": "2026-10-01"
+     }
+    },
+    {
+     "number": "OL/MDN/2026/12/00005",
+     "status": "posted",
+     "data": {
+      "kandidat_ket": "Staf layanan",
+      "kandidat": "Lestari Ginting",
+      "gaji_pokok": 4300000,
+      "mulai": "2026-09-01"
+     }
+    },
+    {
+     "number": "OL/MDN/2026/12/00004",
+     "status": "rejected",
+     "data": {
+      "kandidat_ket": "Staf gudang",
+      "kandidat": "Farhan Lubis",
+      "gaji_pokok": 4000000
+     }
+    },
+    {
+     "number": "OL/MDN/2026/12/00003",
+     "status": "posted",
+     "data": {
+      "kandidat_ket": "Kasir",
+      "kandidat": "Putri Harahap",
+      "gaji_pokok": 3900000,
+      "mulai": "2026-05-01"
+     }
+    },
+    {
+     "number": "OL/MDN/2026/12/00002",
+     "status": "rejected",
+     "data": {
+      "kandidat_ket": "Admin toko",
+      "kandidat": "Tasya Barus",
+      "gaji_pokok": 3800000
+     }
+    }
+   ]
+  },
+  "pelatihan": {
+   "counts": {
+    "Semua": 28,
+    "Dijadwalkan": 2,
+    "Selesai": 26
+   },
+   "rows": [
+    {
+     "number": "PL/MDN/2026/12/00005",
+     "status": "posted",
+     "data": {
+      "pelatihan_ket": "Praktik, 1 hari",
+      "pelatihan": "Keselamatan forklift",
+      "peserta": 8,
+      "lulus": 7,
+      "tanggal": "2026-12-20T08:00",
+      "pengajar": "PT Aman Kerja Medan",
+      "tempat": "Gudang utama",
+      "paling_banyak": 10,
+      "wajib_untuk": "Operator forklift"
+     },
+     "lines": [
+      {
+       "karyawan": "Yusuf Lubis",
+       "hadir": "Ya",
+       "nilai": 92,
+       "hasil": "Belum",
+       "karyawan_ket": "Yusuf Lubis"
+      },
+      {
+       "karyawan": "Joko Santoso",
+       "hadir": "Ya",
+       "nilai": 88,
+       "hasil": "Belum",
+       "karyawan_ket": "Joko Santoso"
+      },
+      {
+       "karyawan": "Bona Sitorus",
+       "hadir": "Ya",
+       "nilai": 85,
+       "hasil": "Belum",
+       "karyawan_ket": "Bona Sitorus"
+      },
+      {
+       "karyawan": "Andi Siahaan",
+       "hadir": "Ya",
+       "nilai": 62,
+       "hasil": "Belum",
+       "karyawan_ket": "Andi Siahaan"
+      }
+     ]
+    },
+    {
+     "number": "PL/MDN/2026/12/00004",
+     "status": "approved",
+     "data": {
+      "pelatihan_ket": "Kelas, 4 jam",
+      "pelatihan": "Melayani pelanggan",
+      "peserta": 12,
+      "tanggal": "2027-01-08T08:00"
+     }
+    },
+    {
+     "number": "PL/MDN/2026/12/00003",
+     "status": "approved",
+     "data": {
+      "pelatihan_ket": "Kelas, 3 jam",
+      "pelatihan": "Memakai aplikasi ERP",
+      "peserta": 6,
+      "tanggal": "2027-01-15T08:00"
+     }
+    },
+    {
+     "number": "PL/MDN/2026/12/00002",
+     "status": "posted",
+     "data": {
+      "pelatihan_ket": "Praktik, 2 jam",
+      "pelatihan": "Pemadam api ringan",
+      "peserta": 14,
+      "lulus": 14,
+      "tanggal": "2026-12-12T08:00"
+     }
+    },
+    {
+     "number": "PL/MDN/2026/12/00001",
+     "status": "posted",
+     "data": {
+      "pelatihan_ket": "Praktik, 2 hari",
+      "pelatihan": "Sangrai dasar",
+      "peserta": 4,
+      "lulus": 4,
+      "tanggal": "2026-11-28T08:00"
+     }
+    },
+    {
+     "number": "PL/MDN/2026/12/00000",
+     "status": "posted",
+     "data": {
+      "pelatihan_ket": "Kelas, 1 hari",
+      "pelatihan": "Pertolongan pertama",
+      "peserta": 10,
+      "lulus": 9,
+      "tanggal": "2026-11-14T08:00"
+     }
+    },
+    {
+     "number": "PL/MDN/2026/12/000-1",
+     "status": "posted",
+     "data": {
+      "pelatihan_ket": "Praktik, 3 jam",
+      "pelatihan": "Hitung stok yang benar",
+      "peserta": 9,
+      "lulus": 9,
+      "tanggal": "2026-10-03T08:00"
+     }
+    },
+    {
+     "number": "PL/MDN/2026/12/000-2",
+     "status": "posted",
+     "data": {
+      "pelatihan_ket": "Kelas, 4 jam",
+      "pelatihan": "Pajak PPN",
+      "peserta": 5,
+      "lulus": 5,
+      "tanggal": "2026-09-19T08:00"
+     }
+    }
+   ]
+  }
+ }
+}

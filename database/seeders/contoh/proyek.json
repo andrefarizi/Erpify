@@ -1,0 +1,623 @@
+{
+ "masters": {
+  "proyek": [
+   {
+    "name": "Gudang Belawan tahap 2",
+    "code": "PRJ-006",
+    "stage": "Berjalan",
+    "data": {
+     "untuk": "Internal",
+     "manajer": "Dimas Prakoso",
+     "kemajuan": "68%",
+     "nilai": 840000000
+    }
+   },
+   {
+    "name": "Kedai Kopi Lintong",
+    "code": "PRJ-007",
+    "stage": "Berjalan",
+    "data": {
+     "untuk": "Kedai Kopi Lintong",
+     "manajer": "Dimas Prakoso",
+     "kemajuan": "72%",
+     "nilai": 215000000,
+     "mulai": "2026-11-01",
+     "selesai": "2027-01-21",
+     "lokasi": "Jl. Sisingamangaraja 44",
+     "anggota": 6,
+     "ringkas": "PRJ-007, pelanggan",
+     "angka": [
+      [
+       "Rp215.000.000",
+       "3 termin"
+      ],
+      [
+       "Rp148.200.000",
+       "69% dari anggaran"
+      ],
+      [
+       "72%",
+       "Jadwal 70%"
+      ],
+      [
+       "24 hari",
+       "Selesai 21 Jan"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "Pasang meja bar",
+        "Interior"
+       ],
+       [
+        "Joko Santoso"
+       ],
+       [
+        "30 Des"
+       ],
+       [
+        "-"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Pasang rak Minimarket",
+    "code": "PRJ-008",
+    "stage": "Berjalan",
+    "data": {
+     "untuk": "Minimarket S. Pos",
+     "manajer": "Andi Wijaya",
+     "kemajuan": "90%",
+     "nilai": 96000000
+    }
+   },
+   {
+    "name": "Kantor baru lantai 2",
+    "code": "PRJ-005",
+    "stage": "Selesai",
+    "data": {
+     "untuk": "Internal",
+     "manajer": "Dimas Prakoso",
+     "kemajuan": "100%",
+     "nilai": 180000000
+    }
+   },
+   {
+    "name": "Gudang Belawan tahap 1",
+    "code": "PRJ-004",
+    "stage": "Selesai",
+    "data": {
+     "untuk": "Internal",
+     "manajer": "Dimas Prakoso",
+     "kemajuan": "100%",
+     "nilai": 720000000
+    }
+   },
+   {
+    "name": "Gerai Sun Plaza",
+    "code": "PRJ-003",
+    "stage": "Selesai",
+    "data": {
+     "untuk": "Internal",
+     "manajer": "Andi Wijaya",
+     "kemajuan": "100%",
+     "nilai": 265000000
+    }
+   },
+   {
+    "name": "Dapur RM Pagaruyung",
+    "code": "PRJ-002",
+    "stage": "Selesai",
+    "data": {
+     "untuk": "RM Pagaruyung",
+     "manajer": "Andi Wijaya",
+     "kemajuan": "100%",
+     "nilai": 148000000
+    }
+   },
+   {
+    "name": "Rak Toko Berkah Jaya",
+    "code": "PRJ-001",
+    "stage": "Selesai",
+    "data": {
+     "untuk": "Toko Berkah Jaya",
+     "manajer": "Dimas Prakoso",
+     "kemajuan": "100%",
+     "nilai": 54000000
+    }
+   }
+  ]
+ },
+ "documents": {
+  "anggaran-proyek": {
+   "counts": {
+    "Semua": 14,
+    "Menunggu": 1,
+    "Disetujui": 13
+   },
+   "rows": [
+    {
+     "number": "AP/MDN/2026/12/00009",
+     "status": "approved",
+     "amount": 172000000,
+     "data": {
+      "proyek_ket": "Versi 2",
+      "proyek": "Kedai Kopi Lintong",
+      "terpakai": "86%",
+      "versi": "2, naik Rp8 juta",
+      "disusun_oleh": "Dimas Prakoso",
+      "alasan": "Tambah instalasi air",
+      "berlaku_mulai": "2026-12-28",
+      "penyetuju": "Hendra Lim"
+     },
+     "lines": [
+      {
+       "uraian": "Bahan bangunan",
+       "nilai": 72000000,
+       "terpakai": 64800000,
+       "sisa": 7200000,
+       "uraian_ket": "Kayu, cat, keramik"
+      },
+      {
+       "uraian": "Tenaga kerja",
+       "nilai": 58000000,
+       "terpakai": 51400000,
+       "sisa": 6600000,
+       "uraian_ket": "6 orang, 80 hari"
+      },
+      {
+       "uraian": "Peralatan",
+       "nilai": 30000000,
+       "terpakai": 21500000,
+       "sisa": 8500000,
+       "uraian_ket": "Mesin dan mebel"
+      },
+      {
+       "uraian": "Lain-lain",
+       "nilai": 12000000,
+       "terpakai": 10500000,
+       "sisa": 1500000,
+       "uraian_ket": "Izin dan angkut"
+      }
+     ]
+    },
+    {
+     "number": "AP/MDN/2026/12/00008",
+     "status": "approved",
+     "amount": 78000000,
+     "data": {
+      "proyek_ket": "Versi 1",
+      "proyek": "Pasang rak Minimarket",
+      "terpakai": "95%"
+     }
+    },
+    {
+     "number": "AP/MDN/2026/12/00007",
+     "status": "submitted",
+     "amount": 840000000,
+     "data": {
+      "proyek_ket": "Versi 3",
+      "proyek": "Gudang Belawan tahap 2",
+      "terpakai": "73%"
+     }
+    },
+    {
+     "number": "AP/MDN/2026/12/00006",
+     "status": "posted",
+     "stage": "Diganti",
+     "amount": 810000000,
+     "data": {
+      "proyek_ket": "Versi 2",
+      "proyek": "Gudang Belawan tahap 2",
+      "terpakai": "100%"
+     }
+    },
+    {
+     "number": "AP/MDN/2026/12/00005",
+     "status": "posted",
+     "stage": "Diganti",
+     "amount": 164000000,
+     "data": {
+      "proyek_ket": "Versi 1",
+      "proyek": "Kedai Kopi Lintong",
+      "terpakai": "100%"
+     }
+    },
+    {
+     "number": "AP/MDN/2026/12/00004",
+     "status": "posted",
+     "stage": "Diganti",
+     "amount": 790000000,
+     "data": {
+      "proyek_ket": "Versi 1",
+      "proyek": "Gudang Belawan tahap 2",
+      "terpakai": "100%"
+     }
+    },
+    {
+     "number": "AP/MDN/2026/12/00003",
+     "status": "posted",
+     "amount": 180000000,
+     "data": {
+      "proyek_ket": "Versi 1",
+      "proyek": "Kantor baru lantai 2",
+      "terpakai": "98%"
+     }
+    },
+    {
+     "number": "AP/MDN/2026/12/00002",
+     "status": "posted",
+     "amount": 236000000,
+     "data": {
+      "proyek_ket": "Versi 1",
+      "proyek": "Gerai Sun Plaza",
+      "terpakai": "101%"
+     }
+    }
+   ]
+  },
+  "lembar-waktu": {
+   "counts": {
+    "Semua": 620,
+    "Menunggu": 6,
+    "Disetujui": 614
+   },
+   "rows": [
+    {
+     "number": "LW/MDN/2026/12/00142",
+     "status": "submitted",
+     "data": {
+      "karyawan_ket": "Proyek Kedai Kopi Lintong",
+      "karyawan": "Joko Santoso",
+      "pekan": "22 sampai 27 Des",
+      "jam": 42,
+      "lembur": 2,
+      "jumlah_jam": 42,
+      "proyek_utama": "Kedai Kopi Lintong"
+     },
+     "lines": [
+      {
+       "pekerjaan": "Pasang meja bar",
+       "sen": 8,
+       "sel": 8,
+       "rab": 6,
+       "kam": 0,
+       "jum": 8,
+       "sab": 4,
+       "jam": 34,
+       "pekerjaan_ket": "Kedai Kopi Lintong"
+      },
+      {
+       "pekerjaan": "Angkut bahan",
+       "sen": 0,
+       "sel": 0,
+       "rab": 2,
+       "kam": 0,
+       "jum": 0,
+       "sab": 2,
+       "jam": 4,
+       "pekerjaan_ket": "Gudang Belawan tahap 2"
+      },
+      {
+       "pekerjaan": "Rapat lokasi",
+       "sen": 0,
+       "sel": 2,
+       "rab": 2,
+       "kam": 0,
+       "jum": 0,
+       "sab": 0,
+       "jam": 4
+      }
+     ]
+    },
+    {
+     "number": "LW/MDN/2026/12/00141",
+     "status": "submitted",
+     "data": {
+      "karyawan_ket": "Proyek Kedai Kopi Lintong",
+      "karyawan": "Rudi Tarigan",
+      "pekan": "22 sampai 27 Des",
+      "jam": 40,
+      "lembur": 0
+     }
+    },
+    {
+     "number": "LW/MDN/2026/12/00140",
+     "status": "submitted",
+     "data": {
+      "karyawan_ket": "Proyek rak Minimarket",
+      "karyawan": "Andi Wijaya",
+      "pekan": "22 sampai 27 Des",
+      "jam": 38,
+      "lembur": 0
+     }
+    },
+    {
+     "number": "LW/MDN/2026/12/00139",
+     "status": "submitted",
+     "data": {
+      "karyawan_ket": "Gudang Belawan tahap 2",
+      "karyawan": "Lestari Ginting",
+      "pekan": "22 sampai 27 Des",
+      "jam": 40,
+      "lembur": 0
+     }
+    },
+    {
+     "number": "LW/MDN/2026/12/00138",
+     "status": "submitted",
+     "data": {
+      "karyawan_ket": "Gudang Belawan tahap 2",
+      "karyawan": "Bona Sitorus",
+      "pekan": "22 sampai 27 Des",
+      "jam": 44,
+      "lembur": 4
+     }
+    },
+    {
+     "number": "LW/MDN/2026/12/00137",
+     "status": "submitted",
+     "data": {
+      "karyawan_ket": "3 proyek",
+      "karyawan": "Dimas Prakoso",
+      "pekan": "22 sampai 27 Des",
+      "jam": 41,
+      "lembur": 1
+     }
+    },
+    {
+     "number": "LW/MDN/2026/12/00136",
+     "status": "approved",
+     "data": {
+      "karyawan_ket": "Gudang Belawan tahap 2",
+      "karyawan": "Joko Santoso",
+      "pekan": "15 sampai 20 Des",
+      "jam": 40,
+      "lembur": 0
+     }
+    },
+    {
+     "number": "LW/MDN/2026/12/00135",
+     "status": "approved",
+     "data": {
+      "karyawan_ket": "Proyek rak Minimarket",
+      "karyawan": "Rudi Tarigan",
+      "pekan": "15 sampai 20 Des",
+      "jam": 39,
+      "lembur": 0
+     }
+    }
+   ]
+  },
+  "perubahan-pekerjaan": {
+   "counts": {
+    "Semua": 11,
+    "Menunggu": 1,
+    "Disetujui": 9,
+    "Ditolak": 1
+   },
+   "rows": [
+    {
+     "number": "PP/MDN/2026/12/00004",
+     "status": "submitted",
+     "amount": 6400000,
+     "data": {
+      "perubahan_ket": "Kedai Kopi Lintong",
+      "perubahan": "Tambah wastafel di bar",
+      "waktu": 3,
+      "proyek": "Kedai Kopi Lintong",
+      "diminta": "Ibu Ratna, pemilik",
+      "jadwal_baru": "2027-01-24",
+      "tambahan_waktu": 3
+     },
+     "lines": [
+      {
+       "pekerjaan": "Wastafel stainless 2 lubang",
+       "jumlah": 1,
+       "harga": 3200000,
+       "total": 3200000,
+       "pekerjaan_ket": "Termasuk keran"
+      },
+      {
+       "pekerjaan": "Pipa air dan pembuangan",
+       "jumlah": 12,
+       "harga": 150000,
+       "total": 1800000,
+       "pekerjaan_ket": "12 meter"
+      },
+      {
+       "pekerjaan": "Upah pasang",
+       "jumlah": 4,
+       "harga": 350000,
+       "total": 1400000,
+       "pekerjaan_ket": "2 orang, 2 hari"
+      }
+     ]
+    },
+    {
+     "number": "PP/MDN/2026/12/00003",
+     "status": "approved",
+     "amount": 2150000,
+     "data": {
+      "perubahan_ket": "Kedai Kopi Lintong",
+      "perubahan": "Ganti keramik dapur",
+      "waktu": 1
+     }
+    },
+    {
+     "number": "PP/MDN/2026/12/00002",
+     "status": "approved",
+     "amount": 4800000,
+     "data": {
+      "perubahan_ket": "Pasang rak Minimarket",
+      "perubahan": "Tambah 2 rak sudut",
+      "waktu": 2
+     }
+    },
+    {
+     "number": "PP/MDN/2026/12/00001",
+     "status": "approved",
+     "amount": 0,
+     "data": {
+      "perubahan_ket": "Gudang Belawan tahap 2",
+      "perubahan": "Pintu geser ganti rol",
+      "waktu": 0
+     }
+    },
+    {
+     "number": "PP/MDN/2026/12/00000",
+     "status": "approved",
+     "amount": -3200000,
+     "data": {
+      "perubahan_ket": "Gudang Belawan tahap 2",
+      "perubahan": "Kurangi sekat kantor",
+      "waktu": -2
+     }
+    },
+    {
+     "number": "PP/MDN/2026/12/000-1",
+     "status": "rejected",
+     "amount": 1750000,
+     "data": {
+      "perubahan_ket": "Gudang Belawan tahap 1",
+      "perubahan": "Tambah lampu luar",
+      "waktu": 1
+     }
+    },
+    {
+     "number": "PP/MDN/2026/12/000-2",
+     "status": "submitted",
+     "amount": 6400000,
+     "data": {
+      "perubahan_ket": "Kedai Kopi Lintong",
+      "perubahan": "Tambah wastafel di bar",
+      "waktu": 3
+     }
+    },
+    {
+     "number": "PP/MDN/2026/12/000-3",
+     "status": "approved",
+     "amount": 2150000,
+     "data": {
+      "perubahan_ket": "Kedai Kopi Lintong",
+      "perubahan": "Ganti keramik dapur",
+      "waktu": 1
+     }
+    }
+   ]
+  },
+  "tagihan-termin": {
+   "counts": {
+    "Semua": 19,
+    "Siap ditagih": 2,
+    "Belum dibayar": 1,
+    "Lunas": 16
+   },
+   "rows": [
+    {
+     "number": "TT/MDN/2026/12/00007",
+     "status": "approved",
+     "amount": 86000000,
+     "data": {
+      "pelanggan_ket": "Termin 2 dari 3",
+      "pelanggan": "Kedai Kopi Lintong",
+      "kemajuan": 70,
+      "jatuh_tempo": "2027-01-11",
+      "proyek": "PRJ-007",
+      "termin": "2 dari 3, kemajuan 70%",
+      "berita_acara": "2026-12-27"
+     },
+     "lines": [
+      {
+       "uraian": "Termin 2, kemajuan 70%",
+       "kontrak": 215000000,
+       "bagian": 40,
+       "nilai": 86000000,
+       "uraian_ket": "Berita acara 27 Des"
+      }
+     ]
+    },
+    {
+     "number": "TT/MDN/2026/12/00006",
+     "status": "posted",
+     "amount": 48000000,
+     "data": {
+      "pelanggan_ket": "Termin 1 dari 2",
+      "pelanggan": "Minimarket Simpang Pos",
+      "kemajuan": 50,
+      "jatuh_tempo": "2026-12-30"
+     }
+    },
+    {
+     "number": "TT/MDN/2026/12/00005",
+     "status": "posted",
+     "amount": 64500000,
+     "data": {
+      "pelanggan_ket": "Uang muka",
+      "pelanggan": "Kedai Kopi Lintong",
+      "kemajuan": 0,
+      "jatuh_tempo": "2026-11-15"
+     }
+    },
+    {
+     "number": "TT/MDN/2026/12/00004",
+     "status": "posted",
+     "amount": 44400000,
+     "data": {
+      "pelanggan_ket": "Termin 3 dari 3",
+      "pelanggan": "RM Pagaruyung",
+      "kemajuan": 100,
+      "jatuh_tempo": "2026-09-02"
+     }
+    },
+    {
+     "number": "TT/MDN/2026/12/00003",
+     "status": "posted",
+     "amount": 59200000,
+     "data": {
+      "pelanggan_ket": "Termin 2 dari 3",
+      "pelanggan": "RM Pagaruyung",
+      "kemajuan": 60,
+      "jatuh_tempo": "2026-08-05"
+     }
+    },
+    {
+     "number": "TT/MDN/2026/12/00002",
+     "status": "posted",
+     "amount": 37800000,
+     "data": {
+      "pelanggan_ket": "Pelunasan",
+      "pelanggan": "Toko Berkah Jaya",
+      "kemajuan": 100,
+      "jatuh_tempo": "2026-06-20"
+     }
+    },
+    {
+     "number": "TT/MDN/2026/12/00001",
+     "status": "posted",
+     "amount": 44400000,
+     "data": {
+      "pelanggan_ket": "Uang muka",
+      "pelanggan": "RM Pagaruyung",
+      "kemajuan": 0,
+      "jatuh_tempo": "2026-07-01"
+     }
+    },
+    {
+     "number": "TT/MDN/2026/12/00000",
+     "status": "posted",
+     "amount": 16200000,
+     "data": {
+      "pelanggan_ket": "Uang muka",
+      "pelanggan": "Toko Berkah Jaya",
+      "kemajuan": 0,
+      "jatuh_tempo": "2026-05-28"
+     }
+    }
+   ]
+  }
+ }
+}

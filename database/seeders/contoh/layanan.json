@@ -1,0 +1,614 @@
+{
+ "masters": {
+  "paket-layanan": [
+   {
+    "name": "Utama",
+    "code": "PLN-01",
+    "data": {
+     "jawab": 30,
+     "selesai": 4,
+     "pelanggan": "18",
+     "biaya": 450000,
+     "jam_layanan": "Senin sampai Sabtu, 08.00 sampai 20.00",
+     "kunjungan_gratis": "2 kali per tahun",
+     "ringkas": "PLN-01, 18 pelanggan",
+     "angka": [
+      [
+       "96%",
+       "target 95%"
+      ],
+      [
+       "18",
+       "2 baru bulan ini"
+      ],
+      [
+       "30 menit",
+       "jam kerja"
+      ],
+      [
+       "Rp8.100.000",
+       "per bulan"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "Toko Berkah Jaya",
+        "CUS-001"
+       ],
+       [
+        "2 Jan 2025"
+       ],
+       [
+        "14"
+       ],
+       [
+        "100%"
+       ]
+      ],
+      [
+       [
+        "Minimarket Simpang Pos",
+        "CUS-002"
+       ],
+       [
+        "14 Mar 2025"
+       ],
+       [
+        "22"
+       ],
+       [
+        "95%"
+       ]
+      ],
+      [
+       [
+        "Koperasi Harapan",
+        "CUS-006"
+       ],
+       [
+        "1 Agu 2025"
+       ],
+       [
+        "9"
+       ],
+       [
+        "89%"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Standar",
+    "code": "PLN-02",
+    "data": {
+     "jawab": 2,
+     "selesai": 1,
+     "pelanggan": "64",
+     "biaya": 150000
+    }
+   },
+   {
+    "name": "Dasar",
+    "code": "PLN-03",
+    "data": {
+     "jawab": 1,
+     "selesai": 3,
+     "pelanggan": "105"
+    }
+   },
+   {
+    "name": "Khusus mesin kopi",
+    "code": "PLN-04",
+    "data": {
+     "jawab": 1,
+     "selesai": 8,
+     "pelanggan": "12",
+     "biaya": 350000
+    }
+   },
+   {
+    "name": "Musiman",
+    "code": "PLN-05",
+    "stage": "Nonaktif",
+    "data": {
+     "jawab": 2,
+     "selesai": 2,
+     "pelanggan": "0",
+     "biaya": 100000
+    }
+   }
+  ]
+ },
+ "documents": {
+  "tiket": {
+   "counts": {
+    "Semua": 1284,
+    "Terbuka": 7,
+    "Telat": 2,
+    "Selesai": 1277
+   },
+   "rows": [
+    {
+     "number": "TK/MDN/2026/12/00417",
+     "status": "approved",
+     "stage": "Telat",
+     "data": {
+      "masalah_ket": "Kedai Kopi Lintong",
+      "masalah": "Mesin giling macet",
+      "petugas": "Lestari Ginting",
+      "saluran": "Telepon",
+      "batas_jawab": "Telat 1 jam",
+      "pelanggan": "Kedai Kopi Lintong",
+      "paket": "Khusus mesin kopi",
+      "jenis": "Kerusakan mesin",
+      "seberapa_mendesak": "Tidak bisa berjualan"
+     },
+     "lines": [
+      {
+       "percakapan": "Mesin giling berhenti sejak pagi",
+       "oleh": "Ibu Ratna",
+       "waktu": "2026-12-28T09:02",
+       "percakapan_ket": "Sudah dicoba mati dan hidupkan"
+      },
+      {
+       "percakapan": "Mohon kirim foto lampu indikator",
+       "oleh": "Sistem",
+       "waktu": "2026-12-28T09:02",
+       "percakapan_ket": "Balasan otomatis"
+      },
+      {
+       "percakapan": "Lampu merah berkedip dua kali",
+       "oleh": "Ibu Ratna",
+       "waktu": "2026-12-28T09:20",
+       "percakapan_ket": "1 foto"
+      },
+      {
+       "percakapan": "Teknisi dijadwalkan besok pukul 09.00",
+       "oleh": "Lestari Ginting",
+       "waktu": "2026-12-28T11:05",
+       "percakapan_ket": "Menunggu konfirmasi"
+      }
+     ]
+    },
+    {
+     "number": "TK/MDN/2026/12/00416",
+     "status": "approved",
+     "stage": "Telat",
+     "data": {
+      "masalah_ket": "Toko Berkah Jaya",
+      "masalah": "Kiriman kurang 2 dus",
+      "petugas": "Putri Harahap",
+      "saluran": "WhatsApp",
+      "batas_jawab": "Telat 20 menit"
+     }
+    },
+    {
+     "number": "TK/MDN/2026/12/00415",
+     "status": "approved",
+     "data": {
+      "masalah_ket": "Koperasi Harapan",
+      "masalah": "Minta faktur ulang",
+      "petugas": "Lestari Ginting",
+      "saluran": "Email",
+      "batas_jawab": "Sisa 2 jam"
+     }
+    },
+    {
+     "number": "TK/MDN/2026/12/00414",
+     "status": "approved",
+     "data": {
+      "masalah_ket": "Warung Bu Tini",
+      "masalah": "Tanya harga grosir",
+      "petugas": "Putri Harahap",
+      "saluran": "WhatsApp",
+      "batas_jawab": "Sisa 5 jam"
+     }
+    },
+    {
+     "number": "TK/MDN/2026/12/00413",
+     "status": "approved",
+     "data": {
+      "masalah_ket": "RM Pagaruyung",
+      "masalah": "Gula menggumpal",
+      "petugas": "Lestari Ginting",
+      "saluran": "WhatsApp",
+      "batas_jawab": "28 Des, 17.00"
+     }
+    },
+    {
+     "number": "TK/MDN/2026/12/00412",
+     "status": "posted",
+     "data": {
+      "masalah_ket": "Toko Sinar Pagi",
+      "masalah": "Ubah alamat kirim",
+      "petugas": "Putri Harahap",
+      "saluran": "Portal",
+      "batas_jawab": "27 Des"
+     }
+    },
+    {
+     "number": "TK/MDN/2026/12/00411",
+     "status": "posted",
+     "data": {
+      "masalah_ket": "Toko Amanah",
+      "masalah": "Kemasan penyok",
+      "petugas": "Lestari Ginting",
+      "saluran": "WhatsApp",
+      "batas_jawab": "27 Des"
+     }
+    },
+    {
+     "number": "TK/MDN/2026/12/00410",
+     "status": "posted",
+     "data": {
+      "masalah_ket": "Minimarket Simpang Pos",
+      "masalah": "Minta katalog baru",
+      "petugas": "Putri Harahap",
+      "saluran": "Email",
+      "batas_jawab": "26 Des"
+     }
+    }
+   ]
+  },
+  "klaim-garansi": {
+   "counts": {
+    "Semua": 96,
+    "Menunggu": 2,
+    "Disetujui": 88,
+    "Ditolak": 6
+   },
+   "rows": [
+    {
+     "number": "KG/MDN/2026/12/00012",
+     "status": "approved",
+     "data": {
+      "barang_ket": "Kedai Kopi Lintong",
+      "barang": "Mesin giling kopi 60 mm",
+      "dibeli": "2026-03-04",
+      "garansi_sampai": "2027-03-04",
+      "keputusan": "Perbaiki",
+      "pelanggan": "Kedai Kopi Lintong",
+      "nomor_seri": "GK60-24-01188",
+      "kerusakan": "Dinamo terbakar"
+     },
+     "lines": [
+      {
+       "kerusakan": "Dinamo terbakar",
+       "tanggungan": "Garansi pabrik",
+       "biaya": 1150000,
+       "kerusakan_ket": "Hasil periksa teknisi"
+      },
+      {
+       "kerusakan": "Jasa pasang",
+       "tanggungan": "Perusahaan",
+       "biaya": 200000,
+       "kerusakan_ket": "2 jam"
+      }
+     ]
+    },
+    {
+     "number": "KG/MDN/2026/12/00011",
+     "status": "submitted",
+     "data": {
+      "barang_ket": "RM Pagaruyung",
+      "barang": "Dispenser gula",
+      "dibeli": "2026-07-18",
+      "garansi_sampai": "2027-07-18",
+      "keputusan": "Ganti baru"
+     }
+    },
+    {
+     "number": "KG/MDN/2026/12/00010",
+     "status": "submitted",
+     "data": {
+      "barang_ket": "Toko Berkah Jaya",
+      "barang": "Mesin segel",
+      "dibeli": "2026-02-02",
+      "garansi_sampai": "2027-02-02",
+      "keputusan": "Perbaiki"
+     }
+    },
+    {
+     "number": "KG/MDN/2026/12/00009",
+     "status": "approved",
+     "data": {
+      "barang_ket": "Koperasi Harapan",
+      "barang": "Timbangan digital",
+      "dibeli": "2026-10-09",
+      "garansi_sampai": "2027-10-09",
+      "keputusan": "Ganti baru"
+     }
+    },
+    {
+     "number": "KG/MDN/2026/12/00008",
+     "status": "rejected",
+     "data": {
+      "barang_ket": "Toko Sinar Pagi",
+      "barang": "Mesin giling kopi 60 mm",
+      "dibeli": "2025-01-11",
+      "garansi_sampai": "2026-01-11",
+      "keputusan": "Tidak berlaku"
+     }
+    },
+    {
+     "number": "KG/MDN/2026/12/00007",
+     "status": "posted",
+     "data": {
+      "barang_ket": "Minimarket Simpang Pos",
+      "barang": "Dispenser gula",
+      "dibeli": "2026-05-05",
+      "garansi_sampai": "2027-05-05",
+      "keputusan": "Perbaiki"
+     }
+    },
+    {
+     "number": "KG/MDN/2026/12/00006",
+     "status": "posted",
+     "data": {
+      "barang_ket": "Toko Amanah",
+      "barang": "Timbangan digital",
+      "dibeli": "2026-08-30",
+      "garansi_sampai": "2027-08-30",
+      "keputusan": "Perbaiki"
+     }
+    },
+    {
+     "number": "KG/MDN/2026/12/00005",
+     "status": "posted",
+     "data": {
+      "barang_ket": "Warung Bu Tini",
+      "barang": "Mesin segel",
+      "dibeli": "2026-06-21",
+      "garansi_sampai": "2027-06-21",
+      "keputusan": "Perbaiki"
+     }
+    }
+   ]
+  },
+  "kunjungan-teknisi": {
+   "counts": {
+    "Semua": 214,
+    "Hari ini": 3,
+    "Dijadwalkan": 5,
+    "Selesai": 206
+   },
+   "rows": [
+    {
+     "number": "KT/MDN/2026/12/00031",
+     "status": "approved",
+     "data": {
+      "pelanggan_ket": "Jl. Sisingamangaraja 44",
+      "pelanggan": "Kedai Kopi Lintong",
+      "petugas": "Rudi Tarigan",
+      "pekerjaan": "Ganti dinamo",
+      "jadwal": "2026-12-29T09:00",
+      "alamat": "Jl. Sisingamangaraja 44",
+      "tiket": "TK/MDN/2026/12/00417",
+      "tanggal": "2026-12-29",
+      "jam": "09.00 sampai 11.00"
+     },
+     "lines": [
+      {
+       "pekerjaan": "Buka mesin dan bersihkan",
+       "suku_cadang": "-",
+       "lama": 20,
+       "status": "Belum",
+       "pekerjaan_ket": "Foto sebelum"
+      },
+      {
+       "pekerjaan": "Ganti dinamo",
+       "suku_cadang": "Dinamo 350 W",
+       "lama": 60,
+       "status": "Belum",
+       "pekerjaan_ket": "Foto sesudah"
+      },
+      {
+       "pekerjaan": "Coba giling 1 kg",
+       "suku_cadang": "-",
+       "lama": 15,
+       "status": "Belum",
+       "pekerjaan_ket": "Bersama pelanggan"
+      },
+      {
+       "pekerjaan": "Tanda tangan pelanggan",
+       "suku_cadang": "-",
+       "lama": 5,
+       "status": "Belum",
+       "pekerjaan_ket": "Di ponsel"
+      }
+     ]
+    },
+    {
+     "number": "KT/MDN/2026/12/00030",
+     "status": "approved",
+     "data": {
+      "pelanggan_ket": "Jl. Setia Budi 12",
+      "pelanggan": "RM Pagaruyung",
+      "petugas": "Rudi Tarigan",
+      "pekerjaan": "Pasang dispenser",
+      "jadwal": "2026-12-29T13:00"
+     }
+    },
+    {
+     "number": "KT/MDN/2026/12/00029",
+     "status": "approved",
+     "data": {
+      "pelanggan_ket": "Jl. Asia 210",
+      "pelanggan": "Toko Berkah Jaya",
+      "petugas": "Dimas Prakoso",
+      "pekerjaan": "Setel mesin",
+      "jadwal": "2026-12-30T10:00"
+     }
+    },
+    {
+     "number": "KT/MDN/2026/12/00028",
+     "status": "approved",
+     "stage": "Di lokasi",
+     "data": {
+      "pelanggan_ket": "Jl. Letda Sujono 88",
+      "pelanggan": "Koperasi Harapan",
+      "petugas": "Rudi Tarigan",
+      "pekerjaan": "Kalibrasi",
+      "jadwal": "2026-12-28T14:00"
+     }
+    },
+    {
+     "number": "KT/MDN/2026/12/00027",
+     "status": "posted",
+     "data": {
+      "pelanggan_ket": "Jl. Halat 31",
+      "pelanggan": "Toko Sinar Pagi",
+      "petugas": "Dimas Prakoso",
+      "pekerjaan": "Perawatan",
+      "jadwal": "2026-12-28T10:00"
+     }
+    },
+    {
+     "number": "KT/MDN/2026/12/00026",
+     "status": "posted",
+     "data": {
+      "pelanggan_ket": "Jl. Marelan 7",
+      "pelanggan": "Toko Amanah",
+      "petugas": "Rudi Tarigan",
+      "pekerjaan": "Perbaikan",
+      "jadwal": "2026-12-27T08:00"
+     }
+    },
+    {
+     "number": "KT/MDN/2026/12/00025",
+     "status": "posted",
+     "data": {
+      "pelanggan_ket": "Jl. Bromo 5",
+      "pelanggan": "Warung Bu Tini",
+      "petugas": "Dimas Prakoso",
+      "pekerjaan": "Perawatan",
+      "jadwal": "2026-12-24T08:00"
+     }
+    },
+    {
+     "number": "KT/MDN/2026/12/00024",
+     "status": "posted",
+     "data": {
+      "pelanggan_ket": "Jl. Jamin Ginting 301",
+      "pelanggan": "Minimarket Simpang Pos",
+      "petugas": "Rudi Tarigan",
+      "pekerjaan": "Pasang baru",
+      "jadwal": "2026-12-23T08:00"
+     }
+    }
+   ]
+  },
+  "pengembalian-dana": {
+   "counts": {
+    "Semua": 52,
+    "Menunggu": 1,
+    "Dibayar": 51
+   },
+   "rows": [
+    {
+     "number": "RD/MDN/2026/12/00008",
+     "status": "approved",
+     "date": "2026-12-28",
+     "amount": 960000,
+     "data": {
+      "pelanggan_ket": "Kiriman kurang 2 dus",
+      "pelanggan": "Toko Berkah Jaya",
+      "cara": "Potong faktur",
+      "alasan": "Kiriman kurang 2 dus",
+      "tiket": "TK/MDN/2026/12/00416",
+      "faktur": "INV/MDN/2026/12/00298"
+     },
+     "lines": [
+      {
+       "barang": "Gula aren 500 g",
+       "jumlah": 2,
+       "satuan": "DUS",
+       "harga": 480000,
+       "total": 960000,
+       "sku": "GUL-500"
+      }
+     ]
+    },
+    {
+     "number": "RD/MDN/2026/12/00007",
+     "status": "submitted",
+     "date": "2026-12-27",
+     "amount": 185000,
+     "data": {
+      "pelanggan_ket": "Kemasan penyok",
+      "pelanggan": "Toko Amanah",
+      "cara": "Transfer bank"
+     }
+    },
+    {
+     "number": "RD/MDN/2026/12/00006",
+     "status": "posted",
+     "date": "2026-12-27",
+     "amount": 42000,
+     "data": {
+      "pelanggan_ket": "Salah harga",
+      "pelanggan": "Warung Bu Tini",
+      "cara": "Potong faktur"
+     }
+    },
+    {
+     "number": "RD/MDN/2026/12/00005",
+     "status": "posted",
+     "date": "2026-12-24",
+     "amount": 412000,
+     "data": {
+      "pelanggan_ket": "Gula menggumpal",
+      "pelanggan": "RM Pagaruyung",
+      "cara": "Potong faktur"
+     }
+    },
+    {
+     "number": "RD/MDN/2026/12/00004",
+     "status": "posted",
+     "date": "2026-12-23",
+     "amount": 1240000,
+     "data": {
+      "pelanggan_ket": "Pesanan batal",
+      "pelanggan": "Toko Sinar Pagi",
+      "cara": "Transfer bank"
+     }
+    },
+    {
+     "number": "RD/MDN/2026/12/00003",
+     "status": "posted",
+     "date": "2026-12-22",
+     "amount": 500000,
+     "data": {
+      "pelanggan_ket": "Kelebihan bayar",
+      "pelanggan": "Koperasi Harapan",
+      "cara": "Transfer bank"
+     }
+    },
+    {
+     "number": "RD/MDN/2026/12/00002",
+     "status": "posted",
+     "date": "2026-12-21",
+     "amount": 96000,
+     "data": {
+      "pelanggan_ket": "Salah harga",
+      "pelanggan": "Kedai Kopi Lintong",
+      "cara": "Potong faktur"
+     }
+    },
+    {
+     "number": "RD/MDN/2026/12/00001",
+     "status": "posted",
+     "date": "2026-12-19",
+     "amount": 720000,
+     "data": {
+      "pelanggan_ket": "Barang kurang",
+      "pelanggan": "Minimarket Simpang Pos",
+      "cara": "Potong faktur"
+     }
+    }
+   ]
+  }
+ }
+}

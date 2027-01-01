@@ -1,0 +1,649 @@
+{
+ "masters": {
+  "peralatan": [
+   {
+    "name": "Mesin sangrai 15 kg",
+    "code": "ALT-001",
+    "stage": "Siap",
+    "data": {
+     "lokasi": "Rumah produksi",
+     "rawat": 2,
+     "berikutnya": "2026-12-28",
+     "merek": "Froco FR-15",
+     "nomor_seri": "FR15-23-0092",
+     "dibeli": "2023-05-12",
+     "garansi": "Habis 12 Mei 2025",
+     "penanggung_jawab": "Rudi Tarigan",
+     "ringkas": "ALT-001, Rumah produksi",
+     "angka": [
+      [
+       "98%",
+       "90 hari terakhir"
+      ],
+      [
+       "1.842 jam",
+       "tahun ini"
+      ],
+      [
+       "Rp7.260.000",
+       "tahun ini"
+      ],
+      [
+       "2 kali",
+       "tahun ini"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "Bersihkan cerobong",
+        "WO 00058"
+       ],
+       [
+        "14 Des 2026"
+       ],
+       [
+        "1,5 jam"
+       ],
+       [
+        "Rp0"
+       ]
+      ],
+      [
+       [
+        "Ganti bearing drum",
+        "WO 00049"
+       ],
+       [
+        "8 Nov 2026"
+       ],
+       [
+        "4 jam"
+       ],
+       [
+        "Rp1.450.000"
+       ]
+      ],
+      [
+       [
+        "Ganti termokopel",
+        "WO 00041"
+       ],
+       [
+        "2 Sep 2026"
+       ],
+       [
+        "1 jam"
+       ],
+       [
+        "Rp380.000"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Mesin giling industri",
+    "code": "ALT-002",
+    "stage": "Siap",
+    "data": {
+     "lokasi": "Rumah produksi",
+     "rawat": 1,
+     "berikutnya": "2027-01-12"
+    }
+   },
+   {
+    "name": "Mesin segel",
+    "code": "ALT-003",
+    "stage": "Rusak",
+    "data": {
+     "lokasi": "Rumah produksi",
+     "rawat": 1,
+     "berikutnya": "2026-12-30"
+    }
+   },
+   {
+    "name": "Forklift Toyota",
+    "code": "ALT-004",
+    "stage": "Siap",
+    "data": {
+     "lokasi": "Gudang utama",
+     "rawat": 250,
+     "berikutnya": "2026-12-29"
+    }
+   },
+   {
+    "name": "Genset 20 kVA",
+    "code": "ALT-005",
+    "stage": "Siap",
+    "data": {
+     "lokasi": "Gudang utama",
+     "rawat": 1,
+     "berikutnya": "2026-12-31"
+    }
+   },
+   {
+    "name": "Timbangan lantai 500 kg",
+    "code": "ALT-006",
+    "stage": "Siap",
+    "data": {
+     "lokasi": "Gudang Belawan",
+     "rawat": 6,
+     "berikutnya": "2027-01-03"
+    }
+   },
+   {
+    "name": "AC ruang server",
+    "code": "ALT-007",
+    "stage": "Siap",
+    "data": {
+     "lokasi": "Kantor lantai 2",
+     "rawat": 3,
+     "berikutnya": "2027-01-02"
+    }
+   },
+   {
+    "name": "Konveyor kemas",
+    "code": "ALT-008",
+    "stage": "Siap",
+    "data": {
+     "lokasi": "Rumah produksi",
+     "rawat": 1,
+     "berikutnya": "2027-01-18"
+    }
+   }
+  ]
+ },
+ "documents": {
+  "laporan-kerusakan": {
+   "counts": {
+    "Semua": 143,
+    "Baru": 1,
+    "Dikerjakan": 1,
+    "Selesai": 141
+   },
+   "rows": [
+    {
+     "number": "WR/MDN/2026/12/00019",
+     "status": "approved",
+     "data": {
+      "peralatan_ket": "Tidak panas",
+      "peralatan": "Mesin segel",
+      "dilaporkan": "Lestari Ginting",
+      "mendesak": "Berhenti kerja",
+      "waktu": "2026-12-28T08:40",
+      "lokasi": "Rumah produksi",
+      "dampak": "Kemas kopi berhenti",
+      "apa_yang_terjadi": "Tidak panas"
+     },
+     "lines": [
+      {
+       "gejala": "Tidak panas",
+       "sejak": "2026-12-28T08:30",
+       "foto": 2,
+       "gejala_ket": "Lampu indikator menyala"
+      },
+      {
+       "gejala": "Bau gosong",
+       "sejak": "2026-12-28T08:35",
+       "foto": 0,
+       "gejala_ket": "Sebentar saja"
+      }
+     ]
+    },
+    {
+     "number": "WR/MDN/2026/12/00018",
+     "status": "submitted",
+     "data": {
+      "peralatan_ket": "Mati 2 buah",
+      "peralatan": "Lampu gudang rak C",
+      "dilaporkan": "Yusuf Lubis",
+      "mendesak": "Biasa",
+      "waktu": "2026-12-28T07:55"
+     }
+    },
+    {
+     "number": "WR/MDN/2026/12/00017",
+     "status": "posted",
+     "data": {
+      "peralatan_ket": "Rem bunyi",
+      "peralatan": "Forklift Toyota",
+      "dilaporkan": "Joko Santoso",
+      "mendesak": "Penting",
+      "waktu": "2026-12-26T08:00"
+     }
+    },
+    {
+     "number": "WR/MDN/2026/12/00016",
+     "status": "posted",
+     "data": {
+      "peralatan_ket": "Bocor",
+      "peralatan": "Keran kamar mandi",
+      "dilaporkan": "Maria Simbolon",
+      "mendesak": "Biasa",
+      "waktu": "2026-12-23T08:00"
+     }
+    },
+    {
+     "number": "WR/MDN/2026/12/00015",
+     "status": "posted",
+     "data": {
+      "peralatan_ket": "Drum bergetar",
+      "peralatan": "Mesin sangrai 15 kg",
+      "dilaporkan": "Dimas Prakoso",
+      "mendesak": "Penting",
+      "waktu": "2026-12-18T08:00"
+     }
+    },
+    {
+     "number": "WR/MDN/2026/12/00014",
+     "status": "posted",
+     "data": {
+      "peralatan_ket": "Macet",
+      "peralatan": "Pintu rol gudang",
+      "dilaporkan": "Yusuf Lubis",
+      "mendesak": "Penting",
+      "waktu": "2026-12-14T08:00"
+     }
+    },
+    {
+     "number": "WR/MDN/2026/12/00013",
+     "status": "posted",
+     "data": {
+      "peralatan_ket": "Tidak dingin",
+      "peralatan": "AC ruang server",
+      "dilaporkan": "Maria Simbolon",
+      "mendesak": "Berhenti kerja",
+      "waktu": "2026-12-09T08:00"
+     }
+    },
+    {
+     "number": "WR/MDN/2026/12/00012",
+     "status": "posted",
+     "data": {
+      "peralatan_ket": "Sabuk kendur",
+      "peralatan": "Konveyor kemas",
+      "dilaporkan": "Lestari Ginting",
+      "mendesak": "Biasa",
+      "waktu": "2026-12-04T08:00"
+     }
+    }
+   ]
+  },
+  "perintah-kerja": {
+   "counts": {
+    "Semua": 198,
+    "Terbuka": 2,
+    "Selesai": 196
+   },
+   "rows": [
+    {
+     "number": "WO/MDN/2026/12/00061",
+     "status": "approved",
+     "data": {
+      "peralatan_ket": "Ganti elemen pemanas",
+      "peralatan": "Mesin segel",
+      "teknisi": "Rudi Tarigan",
+      "jenis": "Perbaikan",
+      "batas": "2026-12-28T13:00",
+      "mulai": "2026-12-28T09:10",
+      "pekerjaan": "Ganti elemen pemanas",
+      "dari_laporan": "WR/MDN/2026/12/00019",
+      "perlu_mesin_berhenti": "Ya"
+     },
+     "lines": [
+      {
+       "langkah": "Matikan dan cabut listrik",
+       "lama": 5,
+       "hasil": "Aman",
+       "status": "Belum",
+       "langkah_ket": "Pasang tanda bahaya"
+      },
+      {
+       "langkah": "Ukur elemen pemanas",
+       "lama": 15,
+       "hasil": "Putus",
+       "status": "Belum",
+       "langkah_ket": "Pakai multimeter"
+      },
+      {
+       "langkah": "Pasang elemen baru",
+       "lama": 60,
+       "hasil": "-",
+       "status": "Belum",
+       "langkah_ket": "ELM-350"
+      },
+      {
+       "langkah": "Coba segel 10 kemasan",
+       "lama": 15,
+       "hasil": "-",
+       "status": "Belum",
+       "langkah_ket": "Direndam 30 detik"
+      }
+     ]
+    },
+    {
+     "number": "WO/MDN/2026/12/00060",
+     "status": "submitted",
+     "data": {
+      "peralatan_ket": "Bersihkan cerobong",
+      "peralatan": "Mesin sangrai 15 kg",
+      "teknisi": "Rudi Tarigan",
+      "jenis": "Perawatan",
+      "batas": "2026-12-28T17:00"
+     }
+    },
+    {
+     "number": "WO/MDN/2026/12/00059",
+     "status": "posted",
+     "data": {
+      "peralatan_ket": "Ganti kampas rem",
+      "peralatan": "Forklift Toyota",
+      "teknisi": "Bengkel Toyota",
+      "jenis": "Perbaikan",
+      "batas": "2026-12-26T08:00"
+     }
+    },
+    {
+     "number": "WO/MDN/2026/12/00058",
+     "status": "posted",
+     "data": {
+      "peralatan_ket": "Bersihkan cerobong",
+      "peralatan": "Mesin sangrai 15 kg",
+      "teknisi": "Rudi Tarigan",
+      "jenis": "Perawatan",
+      "batas": "2026-12-14T08:00"
+     }
+    },
+    {
+     "number": "WO/MDN/2026/12/00057",
+     "status": "posted",
+     "data": {
+      "peralatan_ket": "Nyalakan 30 menit",
+      "peralatan": "Genset 20 kVA",
+      "teknisi": "Joko Santoso",
+      "jenis": "Perawatan",
+      "batas": "2026-11-30T08:00"
+     }
+    },
+    {
+     "number": "WO/MDN/2026/12/00056",
+     "status": "posted",
+     "data": {
+      "peralatan_ket": "Asah pisau",
+      "peralatan": "Mesin giling industri",
+      "teknisi": "Rudi Tarigan",
+      "jenis": "Perawatan",
+      "batas": "2026-12-12T08:00"
+     }
+    },
+    {
+     "number": "WO/MDN/2026/12/00055",
+     "status": "posted",
+     "data": {
+      "peralatan_ket": "Tambah freon",
+      "peralatan": "AC ruang server",
+      "teknisi": "Dingin Jaya",
+      "jenis": "Perbaikan",
+      "batas": "2026-12-09T08:00"
+     }
+    },
+    {
+     "number": "WO/MDN/2026/12/00054",
+     "status": "posted",
+     "data": {
+      "peralatan_ket": "Kencangkan sabuk",
+      "peralatan": "Konveyor kemas",
+      "teknisi": "Joko Santoso",
+      "jenis": "Perbaikan",
+      "batas": "2026-12-04T08:00"
+     }
+    }
+   ]
+  },
+  "jadwal-perawatan": {
+   "counts": {
+    "Semua": 23,
+    "Pekan ini": 6,
+    "Terlewat": 0
+   },
+   "rows": [
+    {
+     "number": "JP/MDN/2026/12/00012",
+     "status": "approved",
+     "data": {
+      "peralatan_ket": "Bersihkan cerobong",
+      "peralatan": "Mesin sangrai 15 kg",
+      "setiap": 2,
+      "terakhir": "2026-12-14",
+      "berikutnya": "2026-12-28",
+      "pekerjaan": "Bersihkan cerobong",
+      "teknisi": "Rudi Tarigan",
+      "mulai": "2026-12-28"
+     },
+     "lines": [
+      {
+       "yang_dikerjakan": "Dinginkan mesin 1 jam",
+       "alat": "-",
+       "lama": 60,
+       "yang_dikerjakan_ket": "Wajib sebelum mulai"
+      },
+      {
+       "yang_dikerjakan": "Sikat cerobong",
+       "alat": "Sikat kawat 4 inci",
+       "lama": 30,
+       "yang_dikerjakan_ket": "Dari atas ke bawah"
+      },
+      {
+       "yang_dikerjakan": "Kosongkan penampung kulit ari",
+       "alat": "Karung",
+       "lama": 10,
+       "yang_dikerjakan_ket": "Buang ke karung"
+      },
+      {
+       "yang_dikerjakan": "Foto hasil",
+       "alat": "Ponsel",
+       "lama": 5,
+       "yang_dikerjakan_ket": "2 foto"
+      }
+     ]
+    },
+    {
+     "number": "JP/MDN/2026/12/00011",
+     "status": "approved",
+     "data": {
+      "peralatan_ket": "Cek oli dan rem",
+      "peralatan": "Forklift Toyota",
+      "setiap": 250,
+      "terakhir": "2026-12-02",
+      "berikutnya": "2026-12-29"
+     }
+    },
+    {
+     "number": "JP/MDN/2026/12/00010",
+     "status": "approved",
+     "data": {
+      "peralatan_ket": "Ganti elemen",
+      "peralatan": "Mesin segel",
+      "setiap": 6,
+      "terakhir": "2026-06-30",
+      "berikutnya": "2026-12-30"
+     }
+    },
+    {
+     "number": "JP/MDN/2026/12/00009",
+     "status": "approved",
+     "data": {
+      "peralatan_ket": "Nyalakan 30 menit",
+      "peralatan": "Genset 20 kVA",
+      "setiap": 1,
+      "terakhir": "2026-11-30",
+      "berikutnya": "2026-12-31"
+     }
+    },
+    {
+     "number": "JP/MDN/2026/12/00008",
+     "status": "approved",
+     "data": {
+      "peralatan_ket": "Cuci saringan",
+      "peralatan": "AC ruang server",
+      "setiap": 3,
+      "terakhir": "2026-10-02",
+      "berikutnya": "2026-01-02"
+     }
+    },
+    {
+     "number": "JP/MDN/2026/12/00007",
+     "status": "approved",
+     "data": {
+      "peralatan_ket": "Kalibrasi",
+      "peralatan": "Timbangan lantai 500 kg",
+      "setiap": 6,
+      "terakhir": "2026-07-03",
+      "berikutnya": "2026-01-03"
+     }
+    },
+    {
+     "number": "JP/MDN/2026/12/00006",
+     "status": "approved",
+     "data": {
+      "peralatan_ket": "Asah pisau",
+      "peralatan": "Mesin giling industri",
+      "setiap": 1,
+      "terakhir": "2026-12-12",
+      "berikutnya": "2026-01-12"
+     }
+    },
+    {
+     "number": "JP/MDN/2026/12/00005",
+     "status": "approved",
+     "data": {
+      "peralatan_ket": "Lumasi",
+      "peralatan": "Konveyor kemas",
+      "setiap": 1,
+      "terakhir": "2026-12-18",
+      "berikutnya": "2026-01-18"
+     }
+    }
+   ]
+  },
+  "suku-cadang": {
+   "counts": {
+    "Semua": 96,
+    "Draf": 1,
+    "Diposting": 95
+   },
+   "rows": [
+    {
+     "number": "SC/MDN/2026/12/00027",
+     "status": "posted",
+     "date": "2026-12-28",
+     "amount": 375000,
+     "data": {
+      "untuk_ket": "WO 00061",
+      "untuk": "Mesin segel",
+      "diambil": "Rudi Tarigan",
+      "perintah_kerja": "WO/MDN/2026/12/00061",
+      "gudang": "Gudang utama, rak T-01",
+      "teknisi": "Rudi Tarigan"
+     },
+     "lines": [
+      {
+       "barang": "Elemen pemanas 350 W",
+       "jumlah": 1,
+       "satuan": "PCS",
+       "harga": 285000,
+       "total": 285000,
+       "sku": "ELM-350"
+      },
+      {
+       "barang": "Pita teflon",
+       "jumlah": 2,
+       "satuan": "ROL",
+       "harga": 45000,
+       "total": 90000,
+       "sku": "TFL-20"
+      }
+     ]
+    },
+    {
+     "number": "SC/MDN/2026/12/00026",
+     "status": "draft",
+     "date": "2026-12-27",
+     "amount": 18720000,
+     "data": {
+      "untuk_ket": "WO 00059",
+      "untuk": "Forklift Toyota",
+      "diambil": "Joko Santoso"
+     }
+    },
+    {
+     "number": "SC/MDN/2026/12/00025",
+     "status": "posted",
+     "date": "2026-12-27",
+     "amount": 41250000,
+     "data": {
+      "untuk_ket": "WO 00049",
+      "untuk": "Mesin sangrai 15 kg",
+      "diambil": "Rudi Tarigan"
+     }
+    },
+    {
+     "number": "SC/MDN/2026/12/00024",
+     "status": "posted",
+     "date": "2026-12-24",
+     "amount": 9860000,
+     "data": {
+      "untuk_ket": "WO 00056",
+      "untuk": "AC ruang server",
+      "diambil": "Rudi Tarigan"
+     }
+    },
+    {
+     "number": "SC/MDN/2026/12/00023",
+     "status": "posted",
+     "date": "2026-12-23",
+     "amount": 12600000,
+     "data": {
+      "untuk_ket": "WO 00041",
+      "untuk": "Mesin sangrai 15 kg",
+      "diambil": "Rudi Tarigan"
+     }
+    },
+    {
+     "number": "SC/MDN/2026/12/00022",
+     "status": "posted",
+     "date": "2026-12-22",
+     "amount": 7425000,
+     "data": {
+      "untuk_ket": "WO 00055",
+      "untuk": "Konveyor kemas",
+      "diambil": "Joko Santoso"
+     }
+    },
+    {
+     "number": "SC/MDN/2026/12/00021",
+     "status": "posted",
+     "date": "2026-12-21",
+     "amount": 31080000,
+     "data": {
+      "untuk_ket": "WO 00052",
+      "untuk": "Genset 20 kVA",
+      "diambil": "Joko Santoso"
+     }
+    },
+    {
+     "number": "SC/MDN/2026/12/00020",
+     "status": "posted",
+     "date": "2026-12-19",
+     "amount": 5940000,
+     "data": {
+      "untuk_ket": "WO 00050",
+      "untuk": "Mesin giling industri",
+      "diambil": "Rudi Tarigan"
+     }
+    }
+   ]
+  }
+ }
+}

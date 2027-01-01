@@ -1,0 +1,697 @@
+{
+ "masters": {
+  "resep": [
+   {
+    "name": "Kopi Sidikalang 250 g",
+    "code": "RSP-001",
+    "data": {
+     "hasil_sekali_buat": 200,
+     "bahan": "4",
+     "biaya": 23150,
+     "lama": 3,
+     "produk_jadi": "KOP-250",
+     "pusat_kerja": "Sangrai dan kemas",
+     "lama_pengerjaan": 3,
+     "berlaku_sejak": "2026-09-01",
+     "ringkas": "RSP-001, versi 3",
+     "angka": [
+      [
+       "200 pcs",
+       "50 kg barang jadi"
+      ],
+      [
+       "Rp23.150",
+       "Harga jual Rp32.000"
+      ],
+      [
+       "16%",
+       "Batas 18%"
+      ],
+      [
+       "32 kali",
+       "Tahun ini"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "Biji kopi Sidikalang",
+        "BHN-001"
+       ],
+       [
+        "60 kg"
+       ],
+       [
+        "Rp68.000"
+       ],
+       [
+        "Rp4.080.000"
+       ]
+      ],
+      [
+       [
+        "Kemasan stand up 250 g",
+        "BHN-014"
+       ],
+       [
+        "200 lbr"
+       ],
+       [
+        "Rp1.850"
+       ],
+       [
+        "Rp370.000"
+       ]
+      ],
+      [
+       [
+        "Label 250 g",
+        "BHN-021"
+       ],
+       [
+        "200 lbr"
+       ],
+       [
+        "Rp450"
+       ],
+       [
+        "Rp90.000"
+       ]
+      ],
+      [
+       [
+        "Gas LPG 12 kg",
+        "BHN-030"
+       ],
+       [
+        "0,4 tabung"
+       ],
+       [
+        "Rp225.000"
+       ],
+       [
+        "Rp90.000"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Kopi Sidikalang 1 kg",
+    "code": "RSP-002",
+    "data": {
+     "hasil_sekali_buat": 60,
+     "bahan": "4",
+     "biaya": 88400,
+     "lama": 3
+    }
+   },
+   {
+    "name": "Teh Simalungun 100 g",
+    "code": "RSP-003",
+    "data": {
+     "hasil_sekali_buat": 300,
+     "bahan": "3",
+     "biaya": 9820,
+     "lama": 2
+    }
+   },
+   {
+    "name": "Cokelat bubuk Karo 200 g",
+    "code": "RSP-004",
+    "data": {
+     "hasil_sekali_buat": 150,
+     "bahan": "4",
+     "biaya": 18300,
+     "lama": 4
+    }
+   },
+   {
+    "name": "Gula aren bubuk 250 g",
+    "code": "RSP-005",
+    "stage": "Nonaktif",
+    "data": {
+     "hasil_sekali_buat": 180,
+     "bahan": "3",
+     "biaya": 14750,
+     "lama": 2
+    }
+   },
+   {
+    "name": "Kopi susu gula aren 25 g",
+    "code": "RSP-006",
+    "data": {
+     "hasil_sekali_buat": 400,
+     "bahan": "6",
+     "biaya": 3980,
+     "lama": 5
+    }
+   },
+   {
+    "name": "Bumbu andaliman 50 g",
+    "code": "RSP-007",
+    "data": {
+     "hasil_sekali_buat": 500,
+     "bahan": "5",
+     "biaya": 6420,
+     "lama": 1
+    }
+   },
+   {
+    "name": "Teh rempah 20 kantong",
+    "code": "RSP-008",
+    "data": {
+     "hasil_sekali_buat": 120,
+     "bahan": "7",
+     "biaya": 21600,
+     "lama": 3
+    }
+   }
+  ]
+ },
+ "documents": {
+  "rencana-produksi": {
+   "counts": {
+    "Semua": 48,
+    "Menunggu": 1,
+    "Berjalan": 1,
+    "Selesai": 46
+   },
+   "rows": [
+    {
+     "number": "RP/MDN/2026/12/00005",
+     "status": "approved",
+     "data": {
+      "periode": "28 Des sampai 3 Jan",
+      "produk": "5",
+      "jumlah": 4800,
+      "tercapai": "12%",
+      "pabrik": "Rumah produksi Medan",
+      "penanggung_jawab": "Andi Wijaya",
+      "hitung_dari": "Pesanan dan stok minimum"
+     },
+     "lines": [
+      {
+       "produk": "Kopi Sidikalang 250 g",
+       "stok": 128,
+       "pesanan": 2400,
+       "dibuat": 2400,
+       "mulai": "2026-12-28",
+       "sku": "KOP-250"
+      },
+      {
+       "produk": "Kopi Sidikalang 1 kg",
+       "stok": 31,
+       "pesanan": 540,
+       "dibuat": 600,
+       "mulai": "2026-12-28",
+       "sku": "KOP-1000"
+      },
+      {
+       "produk": "Teh Simalungun 100 g",
+       "stok": 132,
+       "pesanan": 900,
+       "dibuat": 900,
+       "mulai": "2026-12-29",
+       "sku": "TEH-100"
+      },
+      {
+       "produk": "Cokelat bubuk Karo 200 g",
+       "stok": 94,
+       "pesanan": 420,
+       "dibuat": 450,
+       "mulai": "2026-12-30",
+       "sku": "CKL-200"
+      },
+      {
+       "produk": "Gula aren bubuk 250 g",
+       "stok": 60,
+       "pesanan": 400,
+       "dibuat": 450,
+       "mulai": "2026-01-02",
+       "sku": "GUL-250"
+      }
+     ]
+    },
+    {
+     "number": "RP/MDN/2026/12/00004",
+     "status": "posted",
+     "data": {
+      "periode": "21 sampai 27 Des",
+      "produk": "6",
+      "jumlah": 5200,
+      "tercapai": "97%"
+     }
+    },
+    {
+     "number": "RP/MDN/2026/12/00003",
+     "status": "posted",
+     "data": {
+      "periode": "14 sampai 20 Des",
+      "produk": "5",
+      "jumlah": 4650,
+      "tercapai": "100%"
+     }
+    },
+    {
+     "number": "RP/MDN/2026/12/00002",
+     "status": "posted",
+     "data": {
+      "periode": "7 sampai 13 Des",
+      "produk": "4",
+      "jumlah": 4100,
+      "tercapai": "94%"
+     }
+    },
+    {
+     "number": "RP/MDN/2026/12/00001",
+     "status": "posted",
+     "data": {
+      "periode": "1 sampai 6 Des",
+      "produk": "6",
+      "jumlah": 4900,
+      "tercapai": "99%"
+     }
+    },
+    {
+     "number": "RP/MDN/2026/12/00000",
+     "status": "posted",
+     "data": {
+      "periode": "23 sampai 30 Nov",
+      "produk": "5",
+      "jumlah": 4700,
+      "tercapai": "100%"
+     }
+    },
+    {
+     "number": "RP/MDN/2026/12/000-1",
+     "status": "posted",
+     "data": {
+      "periode": "16 sampai 22 Nov",
+      "produk": "5",
+      "jumlah": 4420,
+      "tercapai": "96%"
+     }
+    },
+    {
+     "number": "RP/MDN/2026/12/000-2",
+     "status": "posted",
+     "data": {
+      "periode": "9 sampai 15 Nov",
+      "produk": "4",
+      "jumlah": 3980,
+      "tercapai": "100%"
+     }
+    }
+   ]
+  },
+  "perintah-produksi": {
+   "counts": {
+    "Semua": 186,
+    "Berjalan": 4,
+    "Terlambat": 1,
+    "Selesai": 181
+   },
+   "rows": [
+    {
+     "number": "MO/MDN/2026/12/00032",
+     "status": "approved",
+     "data": {
+      "sku": "KOP-250",
+      "produk": "Kopi Sidikalang 250 g",
+      "jumlah": 800,
+      "kemajuan": "78%",
+      "selesai": "2026-12-28T15:00",
+      "pusat_kerja": "Sangrai dan kemas",
+      "jadwal": "28 Des, 08.00 sampai 15.00",
+      "resep": "RSP-001, versi 3",
+      "mulai": "2026-12-28T08:00"
+     },
+     "lines": [
+      {
+       "langkah": "Timbang bahan",
+       "petugas": "Joko Santoso",
+       "rencana": 30,
+       "nyata": 25,
+       "status": "Selesai",
+       "langkah_ket": "240 kg biji kopi"
+      },
+      {
+       "langkah": "Sangrai",
+       "petugas": "Dimas Prakoso",
+       "rencana": 160,
+       "nyata": 172,
+       "status": "Selesai",
+       "langkah_ket": "4 kali, suhu 210 derajat"
+      },
+      {
+       "langkah": "Giling",
+       "petugas": "Dimas Prakoso",
+       "rencana": 60,
+       "nyata": 40,
+       "status": "Berjalan",
+       "langkah_ket": "Halus sedang"
+      },
+      {
+       "langkah": "Kemas dan label",
+       "petugas": "Lestari Ginting",
+       "rencana": 170,
+       "status": "Belum",
+       "langkah_ket": "800 pcs"
+      }
+     ]
+    },
+    {
+     "number": "MO/MDN/2026/12/00031",
+     "status": "approved",
+     "data": {
+      "sku": "KOP-1000",
+      "produk": "Kopi Sidikalang 1 kg",
+      "jumlah": 200,
+      "kemajuan": "45%",
+      "selesai": "2026-12-28T16:30"
+     }
+    },
+    {
+     "number": "MO/MDN/2026/12/00030",
+     "status": "approved",
+     "stage": "Terlambat",
+     "data": {
+      "sku": "TEH-100",
+      "produk": "Teh Simalungun 100 g",
+      "jumlah": 300,
+      "kemajuan": "90%",
+      "selesai": "2026-12-28T09:00"
+     }
+    },
+    {
+     "number": "MO/MDN/2026/12/00029",
+     "status": "approved",
+     "data": {
+      "sku": "CKL-200",
+      "produk": "Cokelat bubuk Karo 200 g",
+      "jumlah": 150,
+      "kemajuan": "20%",
+      "selesai": "2026-12-29T12:00"
+     }
+    },
+    {
+     "number": "MO/MDN/2026/12/00028",
+     "status": "posted",
+     "data": {
+      "sku": "KOP-250",
+      "produk": "Kopi Sidikalang 250 g",
+      "jumlah": 800,
+      "kemajuan": "100%",
+      "selesai": "2026-12-27T08:00"
+     }
+    },
+    {
+     "number": "MO/MDN/2026/12/00027",
+     "status": "posted",
+     "data": {
+      "sku": "BMB-050",
+      "produk": "Bumbu andaliman 50 g",
+      "jumlah": 500,
+      "kemajuan": "100%",
+      "selesai": "2026-12-26T08:00"
+     }
+    },
+    {
+     "number": "MO/MDN/2026/12/00026",
+     "status": "posted",
+     "data": {
+      "sku": "TEH-020",
+      "produk": "Teh rempah 20 kantong",
+      "jumlah": 120,
+      "kemajuan": "100%",
+      "selesai": "2026-12-24T08:00"
+     }
+    },
+    {
+     "number": "MO/MDN/2026/12/00025",
+     "status": "posted",
+     "data": {
+      "sku": "KOP-1000",
+      "produk": "Kopi Sidikalang 1 kg",
+      "jumlah": 180,
+      "kemajuan": "100%",
+      "selesai": "2026-12-23T08:00"
+     }
+    }
+   ]
+  },
+  "pemakaian-bahan": {
+   "counts": {
+    "Semua": 214,
+    "Draf": 1,
+    "Diposting": 213
+   },
+   "rows": [
+    {
+     "number": "MI/MDN/2026/12/00041",
+     "status": "posted",
+     "amount": 18375100,
+     "data": {
+      "untuk_ket": "MO 00032",
+      "untuk": "Kopi Sidikalang 250 g",
+      "tanggal": "2026-12-28",
+      "gudang": "Gudang utama",
+      "perintah_produksi": "MO/MDN/2026/12/00032",
+      "petugas": "Joko Santoso"
+     },
+     "lines": [
+      {
+       "bahan": "Biji kopi Sidikalang",
+       "resep": 240,
+       "diambil": 243,
+       "satuan": "KG",
+       "nilai": 16524000,
+       "sku": "BHN-001"
+      },
+      {
+       "bahan": "Kemasan 250 g",
+       "resep": 800,
+       "diambil": 806,
+       "satuan": "LBR",
+       "nilai": 1491100,
+       "sku": "BHN-014"
+      },
+      {
+       "bahan": "Label 250 g",
+       "resep": 800,
+       "diambil": 800,
+       "satuan": "LBR",
+       "nilai": 360000,
+       "sku": "BHN-021"
+      }
+     ]
+    },
+    {
+     "number": "MI/MDN/2026/12/00040",
+     "status": "posted",
+     "amount": 18720000,
+     "data": {
+      "untuk_ket": "MO 00031",
+      "untuk": "Kopi Sidikalang 1 kg",
+      "tanggal": "2026-12-27",
+      "gudang": "Gudang Belawan"
+     }
+    },
+    {
+     "number": "MI/MDN/2026/12/00039",
+     "status": "posted",
+     "amount": 41250000,
+     "data": {
+      "untuk_ket": "MO 00030",
+      "untuk": "Teh Simalungun 100 g",
+      "tanggal": "2026-12-27",
+      "gudang": "Gudang utama"
+     }
+    },
+    {
+     "number": "MI/MDN/2026/12/00038",
+     "status": "draft",
+     "amount": 9860000,
+     "data": {
+      "untuk_ket": "MO 00029",
+      "untuk": "Cokelat bubuk Karo 200 g",
+      "tanggal": "2026-12-24",
+      "gudang": "Gudang utama"
+     }
+    },
+    {
+     "number": "MI/MDN/2026/12/00037",
+     "status": "posted",
+     "amount": 12600000,
+     "data": {
+      "untuk_ket": "MO 00028",
+      "untuk": "Kopi Sidikalang 250 g",
+      "tanggal": "2026-12-23",
+      "gudang": "Gudang Belawan"
+     }
+    },
+    {
+     "number": "MI/MDN/2026/12/00036",
+     "status": "posted",
+     "amount": 7425000,
+     "data": {
+      "untuk_ket": "MO 00027",
+      "untuk": "Bumbu andaliman 50 g",
+      "tanggal": "2026-12-22",
+      "gudang": "Gudang utama"
+     }
+    },
+    {
+     "number": "MI/MDN/2026/12/00035",
+     "status": "posted",
+     "amount": 31080000,
+     "data": {
+      "untuk_ket": "MO 00026",
+      "untuk": "Teh rempah 20 kantong",
+      "tanggal": "2026-12-21",
+      "gudang": "Gudang utama"
+     }
+    },
+    {
+     "number": "MI/MDN/2026/12/00034",
+     "status": "posted",
+     "amount": 5940000,
+     "data": {
+      "untuk_ket": "MO 00025",
+      "untuk": "Kopi Sidikalang 1 kg",
+      "tanggal": "2026-12-19",
+      "gudang": "Gudang Belawan"
+     }
+    }
+   ]
+  },
+  "hasil-produksi": {
+   "counts": {
+    "Semua": 181,
+    "Menunggu diperiksa": 1,
+    "Diposting": 180
+   },
+   "rows": [
+    {
+     "number": "FG/MDN/2026/12/00028",
+     "status": "posted",
+     "date": "2026-12-28",
+     "data": {
+      "produk_ket": "MO 00028",
+      "produk": "Kopi Sidikalang 250 g",
+      "bagus": 788,
+      "rusak": 12,
+      "biaya_per_pcs": 23320,
+      "perintah_produksi": "MO/MDN/2026/12/00028",
+      "lot": "LOT-261227-A",
+      "kedaluwarsa": "2027-12-27",
+      "masuk_ke_gudang": "Gudang utama, rak A-01"
+     },
+     "lines": [
+      {
+       "hasil": "Barang bagus",
+       "jumlah": 788,
+       "satuan": "PCS",
+       "biaya": 23320,
+       "total": 18376160,
+       "hasil_ket": "Masuk Gudang utama, rak A-01"
+      },
+      {
+       "hasil": "Rusak saat kemas",
+       "jumlah": 12,
+       "satuan": "PCS",
+       "biaya": 0,
+       "total": 0,
+       "hasil_ket": "Tidak masuk stok"
+      }
+     ]
+    },
+    {
+     "number": "FG/MDN/2026/12/00027",
+     "status": "posted",
+     "date": "2026-12-27",
+     "data": {
+      "produk_ket": "MO 00027",
+      "produk": "Bumbu andaliman 50 g",
+      "bagus": 496,
+      "rusak": 4,
+      "biaya_per_pcs": 6480
+     }
+    },
+    {
+     "number": "FG/MDN/2026/12/00026",
+     "status": "submitted",
+     "date": "2026-12-27",
+     "data": {
+      "produk_ket": "MO 00026",
+      "produk": "Teh rempah 20 kantong",
+      "bagus": 118,
+      "rusak": 2,
+      "biaya_per_pcs": 21750
+     }
+    },
+    {
+     "number": "FG/MDN/2026/12/00025",
+     "status": "posted",
+     "date": "2026-12-24",
+     "data": {
+      "produk_ket": "MO 00025",
+      "produk": "Kopi Sidikalang 1 kg",
+      "bagus": 178,
+      "rusak": 2,
+      "biaya_per_pcs": 88900
+     }
+    },
+    {
+     "number": "FG/MDN/2026/12/00024",
+     "status": "posted",
+     "date": "2026-12-23",
+     "data": {
+      "produk_ket": "MO 00024",
+      "produk": "Kopi Sidikalang 250 g",
+      "bagus": 792,
+      "rusak": 8,
+      "biaya_per_pcs": 23080
+     }
+    },
+    {
+     "number": "FG/MDN/2026/12/00023",
+     "status": "posted",
+     "date": "2026-12-22",
+     "data": {
+      "produk_ket": "MO 00023",
+      "produk": "Teh Simalungun 100 g",
+      "bagus": 294,
+      "rusak": 6,
+      "biaya_per_pcs": 9910
+     }
+    },
+    {
+     "number": "FG/MDN/2026/12/00022",
+     "status": "posted",
+     "date": "2026-12-21",
+     "data": {
+      "produk_ket": "MO 00022",
+      "produk": "Cokelat bubuk Karo 200 g",
+      "bagus": 147,
+      "rusak": 3,
+      "biaya_per_pcs": 18420
+     }
+    },
+    {
+     "number": "FG/MDN/2026/12/00021",
+     "status": "posted",
+     "date": "2026-12-19",
+     "data": {
+      "produk_ket": "MO 00021",
+      "produk": "Gula aren bubuk 250 g",
+      "bagus": 176,
+      "rusak": 4,
+      "biaya_per_pcs": 14900
+     }
+    }
+   ]
+  }
+ }
+}

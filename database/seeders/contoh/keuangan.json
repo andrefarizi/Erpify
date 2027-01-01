@@ -1,0 +1,683 @@
+{
+ "masters": {
+  "rekening": [
+   {
+    "name": "BCA Operasional",
+    "data": {
+     "ket": "8290 1122 77",
+     "dipakai_untuk": "Bayar pemasok",
+     "akun": "1110 BCA",
+     "saldo": 842300000,
+     "bank": "BCA, KCU Medan",
+     "batas_transfer": "Rp500.000.000 per hari",
+     "terakhir_dicocokkan": "2026-12-28",
+     "ringkas": "8290 1122 77, atas nama PT Toba Rasa Grosir",
+     "angka": [
+      [
+       "Rp842.300.000",
+       "Per 28 Des 2026"
+      ],
+      [
+       "Rp612.000.000",
+       "31 transaksi"
+      ],
+      [
+       "Rp574.800.000",
+       "68 transaksi"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "PAY/MDN/2026/12/00048"
+       ],
+       [
+        "CV Kemasan Prima"
+       ],
+       [
+        "27 Des 2026"
+       ],
+       [
+        "-Rp9.860.000"
+       ]
+      ],
+      [
+       [
+        "RCV/MDN/2026/12/00075"
+       ],
+       [
+        "Grosir Padang Bulan"
+       ],
+       [
+        "26 Des 2026"
+       ],
+       [
+        "Rp41.250.000"
+       ]
+      ],
+      [
+       [
+        "PAY/MDN/2026/12/00047"
+       ],
+       [
+        "UD Garam Belawan"
+       ],
+       [
+        "24 Des 2026"
+       ],
+       [
+        "-Rp7.425.000"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Mandiri Penjualan",
+    "data": {
+     "ket": "106 00 4455 821",
+     "dipakai_untuk": "Terima dari pelanggan",
+     "akun": "1120 Mandiri",
+     "saldo": 318600000
+    }
+   },
+   {
+    "name": "BRI Gaji",
+    "data": {
+     "ket": "0336 01 778899",
+     "dipakai_untuk": "Gaji karyawan",
+     "akun": "1130 BRI",
+     "saldo": 98400000
+    }
+   },
+   {
+    "name": "Kas kecil",
+    "data": {
+     "ket": "Dipegang Sari Nasution",
+     "dipakai_untuk": "Belanja harian",
+     "akun": "1190 Kas kecil",
+     "saldo": 25200000
+    }
+   },
+   {
+    "name": "BCA Lama",
+    "stage": "Nonaktif",
+    "data": {
+     "ket": "8290 0011 23",
+     "akun": "1111 BCA Lama",
+     "saldo": 0
+    }
+   }
+  ],
+  "aset": [
+   {
+    "name": "Truk engkel BK 8123 XY",
+    "code": "AST-0003",
+    "data": {
+     "dibeli": "2023-03-12",
+     "harga_beli": 420000000,
+     "sudah_disusutkan": 196875000,
+     "nilai_buku": 223125000,
+     "lokasi": "Gudang utama",
+     "penanggung_jawab": "Joko Santoso",
+     "umur_manfaat": 8,
+     "metode": "Garis lurus",
+     "pajak_kendaraan": "Jatuh tempo 12 Mar 2027",
+     "ringkas": "AST-0003, Kendaraan",
+     "angka": [
+      [
+       "Rp420.000.000",
+       "12 Maret 2023"
+      ],
+      [
+       "Rp196.875.000",
+       "45 dari 96 bulan"
+      ],
+      [
+       "Rp223.125.000",
+       "Per 28 Des 2026"
+      ],
+      [
+       "Rp4.375.000",
+       "Garis lurus"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "JV/MDN/2026/11/00377"
+       ],
+       [
+        "November 2026"
+       ],
+       [
+        "Rp4.375.000"
+       ],
+       [
+        "Rp227.500.000"
+       ]
+      ],
+      [
+       [
+        "JV/MDN/2026/10/00361"
+       ],
+       [
+        "Oktober 2026"
+       ],
+       [
+        "Rp4.375.000"
+       ],
+       [
+        "Rp231.875.000"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "Truk engkel BK 8450 AB",
+    "code": "AST-0004",
+    "data": {
+     "dibeli": "2024-07-04",
+     "harga_beli": 445000000,
+     "sudah_disusutkan": 134427000,
+     "nilai_buku": 310573000
+    }
+   },
+   {
+    "name": "Forklift 2 ton",
+    "code": "AST-0007",
+    "data": {
+     "dibeli": "2024-01-18",
+     "harga_beli": 285000000,
+     "sudah_disusutkan": 103906000,
+     "nilai_buku": 181094000
+    }
+   },
+   {
+    "name": "Rak besi Gudang utama",
+    "code": "AST-0009",
+    "data": {
+     "dibeli": "2026-12-09",
+     "harga_beli": 28500000,
+     "sudah_disusutkan": 0,
+     "nilai_buku": 28500000
+    }
+   },
+   {
+    "name": "Komputer kantor",
+    "code": "AST-0012",
+    "stage": "Nonaktif",
+    "data": {
+     "dibeli": "2025-02-02",
+     "harga_beli": 36000000,
+     "sudah_disusutkan": 17250000,
+     "nilai_buku": 18750000
+    }
+   }
+  ]
+ },
+ "documents": {
+  "tagihan-pemasok": {
+   "counts": {
+    "Semua": 198,
+    "Perlu dicocokkan": 2,
+    "Siap dibayar": 27,
+    "Lewat jatuh tempo": 5,
+    "Lunas": 164
+   },
+   "rows": [
+    {
+     "number": "BILL/MDN/2026/12/00061",
+     "status": "approved",
+     "amount": 21356400,
+     "data": {
+      "pemasok": "CV Kopi Sidikalang",
+      "faktur_pemasok": "KS-7781",
+      "jatuh_tempo": "2027-01-04",
+      "pencocokan": "Cocok",
+      "penerimaan": "GRN/MDN/2026/12/00053"
+     },
+     "lines": [
+      {
+       "barang": "Kopi Sidikalang 250 g",
+       "jumlah": 10,
+       "satuan": "Dus",
+       "harga": 1080000,
+       "total": 10800000,
+       "sku": "KOP-250"
+      },
+      {
+       "barang": "Kopi Sidikalang 1 kg",
+       "jumlah": 4,
+       "satuan": "Dus",
+       "harga": 1150000,
+       "total": 4600000,
+       "sku": "KOP-1000"
+      },
+      {
+       "barang": "Gula aren 500 g",
+       "jumlah": 8,
+       "satuan": "Dus",
+       "harga": 480000,
+       "total": 3840000,
+       "sku": "GUL-500"
+      }
+     ]
+    },
+    {
+     "number": "BILL/MDN/2026/12/00060",
+     "status": "submitted",
+     "amount": 18720000,
+     "data": {
+      "pemasok": "PT Gula Deli Makmur",
+      "faktur_pemasok": "GDM/12/204",
+      "jatuh_tempo": "2027-01-03",
+      "pencocokan": "Beda jumlah"
+     }
+    },
+    {
+     "number": "BILL/MDN/2026/12/00059",
+     "status": "posted",
+     "amount": 41250000,
+     "data": {
+      "pemasok": "UD Beras Tanjung",
+      "faktur_pemasok": "BT-0912",
+      "jatuh_tempo": "2027-01-02",
+      "pencocokan": "Cocok"
+     }
+    },
+    {
+     "number": "BILL/MDN/2026/12/00058",
+     "status": "approved",
+     "amount": 9860000,
+     "data": {
+      "pemasok": "CV Kemasan Prima",
+      "faktur_pemasok": "KP-3310",
+      "jatuh_tempo": "2026-12-30",
+      "pencocokan": "Cocok"
+     }
+    },
+    {
+     "number": "BILL/MDN/2026/12/00057",
+     "status": "posted",
+     "amount": 12600000,
+     "data": {
+      "pemasok": "PT Minyak Sawit Asri",
+      "faktur_pemasok": "MSA-8841",
+      "jatuh_tempo": "2026-12-30",
+      "pencocokan": "Cocok"
+     }
+    },
+    {
+     "number": "BILL/MDN/2026/12/00056",
+     "status": "draft",
+     "amount": 7425000,
+     "data": {
+      "pemasok": "CV Teh Simalungun",
+      "faktur_pemasok": "KS-7781",
+      "jatuh_tempo": "2026-12-29",
+      "pencocokan": "Beda jumlah"
+     }
+    },
+    {
+     "number": "BILL/MDN/2026/12/00055",
+     "status": "posted",
+     "amount": 31080000,
+     "data": {
+      "pemasok": "UD Garam Belawan",
+      "faktur_pemasok": "GDM/12/204",
+      "jatuh_tempo": "2026-12-28",
+      "pencocokan": "Cocok"
+     }
+    },
+    {
+     "number": "BILL/MDN/2026/12/00054",
+     "status": "approved",
+     "stage": "Lewat jatuh tempo",
+     "amount": 5940000,
+     "data": {
+      "pemasok": "PT Plastik Andalas",
+      "faktur_pemasok": "BT-0912",
+      "jatuh_tempo": "2026-12-26",
+      "pencocokan": "Cocok"
+     }
+    }
+   ]
+  },
+  "pembayaran": {
+   "counts": {
+    "Semua": 142,
+    "Menunggu": 1,
+    "Terbayar": 138,
+    "Batal": 3
+   },
+   "rows": [
+    {
+     "number": "PAY/MDN/2026/12/00049",
+     "status": "submitted",
+     "amount": 77226500,
+     "data": {
+      "pemasok": "PT Gula Deli Makmur",
+      "rekening": "BCA Operasional",
+      "tanggal_bayar": "2026-12-28",
+      "tagihan": 3,
+      "cara_bayar": "Transfer bank"
+     },
+     "lines": [
+      {
+       "tagihan": "BILL/MDN/2026/11/00052",
+       "jatuh_tempo": "2026-12-24",
+       "sisa_tagihan": 58500000,
+       "dibayar": 58500000,
+       "tagihan_ket": "GDM/11/188"
+      },
+      {
+       "tagihan": "BILL/MDN/2026/12/00055",
+       "jatuh_tempo": "2027-01-08",
+       "sisa_tagihan": 18720000,
+       "dibayar": 18720000,
+       "tagihan_ket": "GDM/12/196"
+      }
+     ]
+    },
+    {
+     "number": "PAY/MDN/2026/12/00048",
+     "status": "posted",
+     "amount": 18720000,
+     "data": {
+      "pemasok": "PT Gula Deli Makmur",
+      "rekening": "Mandiri Penjualan",
+      "tanggal_bayar": "2026-12-27",
+      "tagihan": 5
+     }
+    },
+    {
+     "number": "PAY/MDN/2026/12/00047",
+     "status": "posted",
+     "amount": 41250000,
+     "data": {
+      "pemasok": "UD Beras Tanjung",
+      "rekening": "BCA Operasional",
+      "tanggal_bayar": "2026-12-27",
+      "tagihan": 2
+     }
+    },
+    {
+     "number": "PAY/MDN/2026/12/00046",
+     "status": "posted",
+     "amount": 9860000,
+     "data": {
+      "pemasok": "CV Kemasan Prima",
+      "rekening": "BCA Operasional",
+      "tanggal_bayar": "2026-12-24",
+      "tagihan": 6
+     }
+    },
+    {
+     "number": "PAY/MDN/2026/12/00045",
+     "status": "void",
+     "amount": 12600000,
+     "data": {
+      "pemasok": "PT Minyak Sawit Asri",
+      "rekening": "Mandiri Penjualan",
+      "tanggal_bayar": "2026-12-23",
+      "tagihan": 4
+     }
+    },
+    {
+     "number": "PAY/MDN/2026/12/00044",
+     "status": "posted",
+     "amount": 7425000,
+     "data": {
+      "pemasok": "CV Teh Simalungun",
+      "rekening": "BCA Operasional",
+      "tanggal_bayar": "2026-12-22",
+      "tagihan": 1
+     }
+    },
+    {
+     "number": "PAY/MDN/2026/12/00043",
+     "status": "submitted",
+     "amount": 31080000,
+     "data": {
+      "pemasok": "UD Garam Belawan",
+      "rekening": "BCA Operasional",
+      "tanggal_bayar": "2026-12-21",
+      "tagihan": 8
+     }
+    },
+    {
+     "number": "PAY/MDN/2026/12/00042",
+     "status": "posted",
+     "amount": 5940000,
+     "data": {
+      "pemasok": "PT Plastik Andalas",
+      "rekening": "Mandiri Penjualan",
+      "tanggal_bayar": "2026-12-19",
+      "tagihan": 3
+     }
+    }
+   ]
+  },
+  "uang-masuk": {
+   "counts": {
+    "Semua": 267,
+    "Giro belum cair": 3,
+    "Masuk": 262,
+    "Batal": 2
+   },
+   "rows": [
+    {
+     "number": "RCV/MDN/2026/12/00077",
+     "status": "posted",
+     "amount": 12600000,
+     "data": {
+      "pelanggan": "Toko Berkah Jaya",
+      "rekening": "Mandiri Penjualan",
+      "cara_bayar": "Transfer",
+      "tanggal_terima": "2026-12-28"
+     },
+     "lines": [
+      {
+       "faktur": "INV/MDN/2026/12/00098",
+       "jatuh_tempo": "2026-12-30",
+       "sisa_faktur": 12600000,
+       "dibayar": 12600000,
+       "faktur_ket": "Dari SJ/MDN/2026/12/00106"
+      }
+     ]
+    },
+    {
+     "number": "RCV/MDN/2026/12/00076",
+     "status": "posted",
+     "amount": 18720000,
+     "data": {
+      "pelanggan": "Minimarket Simpang Pos",
+      "rekening": "Mandiri Penjualan",
+      "cara_bayar": "Transfer",
+      "tanggal_terima": "2026-12-27"
+     }
+    },
+    {
+     "number": "RCV/MDN/2026/12/00075",
+     "status": "approved",
+     "amount": 41250000,
+     "data": {
+      "pelanggan": "Warung Bu Tini",
+      "rekening": "BCA Operasional",
+      "cara_bayar": "Giro",
+      "tanggal_terima": "2026-12-27"
+     }
+    },
+    {
+     "number": "RCV/MDN/2026/12/00074",
+     "status": "posted",
+     "amount": 9860000,
+     "data": {
+      "pelanggan": "RM Pagaruyung",
+      "rekening": "Kas kecil",
+      "cara_bayar": "Tunai",
+      "tanggal_terima": "2026-12-24"
+     }
+    },
+    {
+     "number": "RCV/MDN/2026/12/00073",
+     "status": "posted",
+     "amount": 12600000,
+     "data": {
+      "pelanggan": "Toko Sinar Pagi",
+      "rekening": "Mandiri Penjualan",
+      "cara_bayar": "Transfer",
+      "tanggal_terima": "2026-12-23"
+     }
+    },
+    {
+     "number": "RCV/MDN/2026/12/00072",
+     "status": "posted",
+     "amount": 7425000,
+     "data": {
+      "pelanggan": "Koperasi Harapan",
+      "rekening": "Mandiri Penjualan",
+      "cara_bayar": "Transfer",
+      "tanggal_terima": "2026-12-22"
+     }
+    },
+    {
+     "number": "RCV/MDN/2026/12/00071",
+     "status": "approved",
+     "amount": 31080000,
+     "data": {
+      "pelanggan": "Kedai Kopi Lintong",
+      "rekening": "BCA Operasional",
+      "cara_bayar": "Giro",
+      "tanggal_terima": "2026-12-21"
+     }
+    },
+    {
+     "number": "RCV/MDN/2026/12/00070",
+     "status": "posted",
+     "amount": 5940000,
+     "data": {
+      "pelanggan": "Toko Amanah",
+      "rekening": "Kas kecil",
+      "cara_bayar": "Tunai",
+      "tanggal_terima": "2026-12-19"
+     }
+    }
+   ]
+  },
+  "jurnal-umum": {
+   "counts": {
+    "Semua": 402,
+    "Otomatis": 388,
+    "Manual": 14
+   },
+   "rows": [
+    {
+     "number": "JV/MDN/2026/12/00402",
+     "status": "posted",
+     "data": {
+      "keterangan": "Penyusutan aset Desember",
+      "sumber": "Manual",
+      "tanggal": "2026-12-28",
+      "debit": 21500000,
+      "kredit": 21500000,
+      "cabang": "Medan"
+     },
+     "lines": [
+      {
+       "akun": "5310 Beban penyusutan",
+       "keterangan": "Kendaraan dan rak",
+       "debit": 21500000,
+       "akun_ket": "Beban"
+      },
+      {
+       "akun": "1590 Akumulasi penyusutan",
+       "keterangan": "Kendaraan dan rak",
+       "kredit": 21500000,
+       "akun_ket": "Aset tetap"
+      }
+     ]
+    },
+    {
+     "number": "JV/MDN/2026/12/00401",
+     "status": "posted",
+     "data": {
+      "keterangan": "Pengiriman SJ/MDN/2026/12/00112",
+      "sumber": "Otomatis",
+      "tanggal": "2026-12-27",
+      "debit": 8560000,
+      "kredit": 8560000
+     }
+    },
+    {
+     "number": "JV/MDN/2026/12/00400",
+     "status": "posted",
+     "data": {
+      "keterangan": "Faktur INV/MDN/2026/12/00104",
+      "sumber": "Otomatis",
+      "tanggal": "2026-12-27",
+      "debit": 10861350,
+      "kredit": 10861350
+     }
+    },
+    {
+     "number": "JV/MDN/2026/12/00399",
+     "status": "posted",
+     "data": {
+      "keterangan": "Penerimaan GRN/MDN/2026/12/00052",
+      "sumber": "Otomatis",
+      "tanggal": "2026-12-24",
+      "debit": 18720000,
+      "kredit": 18720000
+     }
+    },
+    {
+     "number": "JV/MDN/2026/12/00398",
+     "status": "posted",
+     "data": {
+      "keterangan": "Pembayaran RCV/MDN/2026/12/00077",
+      "sumber": "Otomatis",
+      "tanggal": "2026-12-23",
+      "debit": 12600000,
+      "kredit": 12600000
+     }
+    },
+    {
+     "number": "JV/MDN/2026/12/00397",
+     "status": "posted",
+     "data": {
+      "keterangan": "Penyusutan aset Desember",
+      "sumber": "Manual",
+      "tanggal": "2026-12-22",
+      "debit": 21500000,
+      "kredit": 21500000
+     }
+    },
+    {
+     "number": "JV/MDN/2026/12/00396",
+     "status": "posted",
+     "data": {
+      "keterangan": "Pengiriman SJ/MDN/2026/12/00112",
+      "sumber": "Otomatis",
+      "tanggal": "2026-12-21",
+      "debit": 8560000,
+      "kredit": 8560000
+     }
+    },
+    {
+     "number": "JV/MDN/2026/12/00395",
+     "status": "posted",
+     "data": {
+      "keterangan": "Faktur INV/MDN/2026/12/00104",
+      "sumber": "Otomatis",
+      "tanggal": "2026-12-19",
+      "debit": 10861350,
+      "kredit": 10861350
+     }
+    }
+   ]
+  }
+ }
+}

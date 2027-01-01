@@ -1,0 +1,656 @@
+{
+ "masters": {
+  "kendaraan": [
+   {
+    "name": "BK 8123 XL",
+    "data": {
+     "ket": "Mitsubishi Colt Diesel",
+     "pengemudi": "Joko Santoso",
+     "daya_angkut": 4000,
+     "stnk": "2027-08-12",
+     "servis_berikutnya": "45.000 km",
+     "nomor_rangka": "MHMFE74P5NK018842",
+     "kir_sampai": "2027-02-20",
+     "asuransi": "Askrida, sampai 1 Maret 2027",
+     "ringkas": "Mitsubishi Colt Diesel, 2022",
+     "angka": [
+      [
+       "42.318 km",
+       "1.204 km bulan ini"
+      ],
+      [
+       "Rp4.260.000",
+       "7,1 km per liter"
+      ],
+      [
+       "Rp3.480.000",
+       "tahun ini"
+      ],
+      [
+       "94%",
+       "30 hari terakhir"
+      ]
+     ],
+     "terkait": [
+      [
+       [
+        "Ganti oli dan saringan",
+        "SV 00018"
+       ],
+       [
+        "12 Nov 2026"
+       ],
+       [
+        "40.120 km"
+       ],
+       [
+        "Rp1.180.000"
+       ]
+      ],
+      [
+       [
+        "Ganti kampas rem depan",
+        "SV 00015"
+       ],
+       [
+        "3 Sep 2026"
+       ],
+       [
+        "35.460 km"
+       ],
+       [
+        "Rp1.450.000"
+       ]
+      ],
+      [
+       [
+        "Ganti 2 ban belakang",
+        "SV 00011"
+       ],
+       [
+        "18 Jun 2026"
+       ],
+       [
+        "30.050 km"
+       ],
+       [
+        "Rp850.000"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "name": "BK 8207 MD",
+    "data": {
+     "ket": "Isuzu Traga",
+     "pengemudi": "Andi Siahaan",
+     "daya_angkut": 2200,
+     "stnk": "2027-01-18",
+     "servis_berikutnya": "32.500 km"
+    }
+   },
+   {
+    "name": "BK 1442 ACE",
+    "data": {
+     "ket": "Suzuki Carry",
+     "pengemudi": "Rudi Tarigan",
+     "daya_angkut": 950,
+     "stnk": "2027-05-03",
+     "servis_berikutnya": "61.000 km"
+    }
+   },
+   {
+    "name": "BK 8331 LN",
+    "data": {
+     "ket": "Hino Dutro",
+     "pengemudi": "Bona Sitorus",
+     "daya_angkut": 5500,
+     "stnk": "2027-09-21",
+     "servis_berikutnya": "88.000 km"
+    }
+   },
+   {
+    "name": "BK 1509 ADF",
+    "data": {
+     "ket": "Daihatsu Gran Max",
+     "pengemudi": "Rudi Tarigan",
+     "daya_angkut": 1050,
+     "stnk": "2027-01-09",
+     "servis_berikutnya": "27.500 km"
+    }
+   },
+   {
+    "name": "BK 1388 AB",
+    "stage": "Diservis",
+    "data": {
+     "ket": "Suzuki Carry",
+     "pengemudi": "Andi Siahaan",
+     "daya_angkut": 950,
+     "stnk": "2027-06-14",
+     "servis_berikutnya": "Sekarang"
+    }
+   },
+   {
+    "name": "BK 8290 KT",
+    "data": {
+     "ket": "Isuzu Traga",
+     "pengemudi": "Joko Santoso",
+     "daya_angkut": 2200,
+     "stnk": "2027-11-02",
+     "servis_berikutnya": "18.000 km"
+    }
+   }
+  ]
+ },
+ "documents": {
+  "rencana-muat": {
+   "counts": {
+    "Semua": 264,
+    "Disiapkan": 2,
+    "Di jalan": 5,
+    "Selesai": 257
+   },
+   "rows": [
+    {
+     "number": "RM/MDN/2026/12/00088",
+     "status": "approved",
+     "data": {
+      "rute_ket": "BK 8123 XL, 9 titik",
+      "rute": "Medan Kota",
+      "pengemudi": "Joko Santoso",
+      "muatan": 3520,
+      "terkirim": "6/9",
+      "kendaraan": "BK 8123 XL",
+      "berangkat": "2026-12-28T08:15"
+     },
+     "lines": [
+      {
+       "titik_kirim": "Toko Berkah Jaya",
+       "dus": 42,
+       "berat": 504,
+       "perkiraan": "08.50",
+       "status": "Belum",
+       "titik_kirim_ket": "SJ 00121"
+      },
+      {
+       "titik_kirim": "Warung Bu Tini",
+       "dus": 12,
+       "berat": 144,
+       "perkiraan": "09.25",
+       "status": "Belum",
+       "titik_kirim_ket": "SJ 00122"
+      },
+      {
+       "titik_kirim": "Minimarket Simpang Pos",
+       "dus": 96,
+       "berat": 1152,
+       "perkiraan": "10.10",
+       "status": "Belum",
+       "titik_kirim_ket": "SJ 00123"
+      },
+      {
+       "titik_kirim": "RM Pagaruyung",
+       "dus": 18,
+       "berat": 216,
+       "perkiraan": "14.05",
+       "status": "Belum",
+       "titik_kirim_ket": "SJ 00124"
+      },
+      {
+       "titik_kirim": "Toko Sinar Pagi",
+       "dus": 36,
+       "berat": 432,
+       "perkiraan": "14.40",
+       "status": "Belum",
+       "titik_kirim_ket": "SJ 00125"
+      }
+     ]
+    },
+    {
+     "number": "RM/MDN/2026/12/00087",
+     "status": "approved",
+     "data": {
+      "rute_ket": "BK 8207 MD, 7 titik",
+      "rute": "Binjai",
+      "pengemudi": "Andi Siahaan",
+      "muatan": 1628,
+      "terkirim": "3/7"
+     }
+    },
+    {
+     "number": "RM/MDN/2026/12/00086",
+     "status": "approved",
+     "stage": "Telat",
+     "data": {
+      "rute_ket": "BK 8331 LN, 12 titik",
+      "rute": "Pematangsiantar",
+      "pengemudi": "Rudi Tarigan",
+      "muatan": 5280,
+      "terkirim": "6/12"
+     }
+    },
+    {
+     "number": "RM/MDN/2026/12/00085",
+     "status": "approved",
+     "data": {
+      "rute_ket": "BK 1442 ACE, 8 titik",
+      "rute": "Medan Johor",
+      "pengemudi": "Bona Sitorus",
+      "muatan": 494,
+      "terkirim": "8/8"
+     }
+    },
+    {
+     "number": "RM/MDN/2026/12/00084",
+     "status": "approved",
+     "data": {
+      "rute_ket": "BK 1509 ADF, 8 titik",
+      "rute": "Belawan",
+      "pengemudi": "Rudi Tarigan",
+      "muatan": 640,
+      "terkirim": "8/8"
+     }
+    },
+    {
+     "number": "RM/MDN/2026/12/00083",
+     "status": "posted",
+     "data": {
+      "rute_ket": "BK 8123 XL, 10 titik",
+      "rute": "Medan Kota",
+      "pengemudi": "Joko Santoso",
+      "muatan": 3310,
+      "terkirim": "10/10"
+     }
+    },
+    {
+     "number": "RM/MDN/2026/12/00082",
+     "status": "posted",
+     "data": {
+      "rute_ket": "BK 8207 MD, 6 titik",
+      "rute": "Lubuk Pakam",
+      "pengemudi": "Andi Siahaan",
+      "muatan": 1480,
+      "terkirim": "6/6"
+     }
+    },
+    {
+     "number": "RM/MDN/2026/12/00081",
+     "status": "posted",
+     "data": {
+      "rute_ket": "BK 8331 LN, 9 titik",
+      "rute": "Tebing Tinggi",
+      "pengemudi": "Bona Sitorus",
+      "muatan": 4720,
+      "terkirim": "9/9"
+     }
+    }
+   ]
+  },
+  "bbm": {
+   "counts": {
+    "Semua": 388,
+    "Menunggu": 3,
+    "Disetujui": 385
+   },
+   "rows": [
+    {
+     "number": "BM/MDN/2026/12/00046",
+     "status": "submitted",
+     "amount": 408000,
+     "data": {
+      "kendaraan_ket": "Mitsubishi Colt Diesel",
+      "kendaraan": "BK 8123 XL",
+      "liter": 60,
+      "konsumsi": 7.1,
+      "tanggal": "2026-12-28",
+      "pengemudi": "Joko Santoso",
+      "spbu": "14.201.101 Jl. Gatot Subroto",
+      "odometer_sekarang": 42318
+     },
+     "lines": [
+      {
+       "bahan_bakar": "Solar",
+       "liter": 60,
+       "harga": 6800,
+       "total": 408000,
+       "bahan_bakar_ket": "Struk 004821"
+      }
+     ]
+    },
+    {
+     "number": "BM/MDN/2026/12/00045",
+     "status": "submitted",
+     "amount": 285600,
+     "data": {
+      "kendaraan_ket": "Isuzu Traga",
+      "kendaraan": "BK 8207 MD",
+      "liter": 42,
+      "konsumsi": 9.4,
+      "tanggal": "2026-12-27"
+     }
+    },
+    {
+     "number": "BM/MDN/2026/12/00044",
+     "status": "submitted",
+     "amount": 300000,
+     "data": {
+      "kendaraan_ket": "Suzuki Carry",
+      "kendaraan": "BK 1442 ACE",
+      "liter": 30,
+      "konsumsi": 8.2,
+      "tanggal": "2026-12-27"
+     }
+    },
+    {
+     "number": "BM/MDN/2026/12/00043",
+     "status": "approved",
+     "amount": 510000,
+     "data": {
+      "kendaraan_ket": "Hino Dutro",
+      "kendaraan": "BK 8331 LN",
+      "liter": 75,
+      "konsumsi": 5.8,
+      "tanggal": "2026-12-24"
+     }
+    },
+    {
+     "number": "BM/MDN/2026/12/00042",
+     "status": "approved",
+     "amount": 280000,
+     "data": {
+      "kendaraan_ket": "Daihatsu Gran Max",
+      "kendaraan": "BK 1509 ADF",
+      "liter": 28,
+      "konsumsi": 11.6,
+      "tanggal": "2026-12-23"
+     }
+    },
+    {
+     "number": "BM/MDN/2026/12/00041",
+     "status": "approved",
+     "amount": 374000,
+     "data": {
+      "kendaraan_ket": "Mitsubishi Colt Diesel",
+      "kendaraan": "BK 8123 XL",
+      "liter": 55,
+      "konsumsi": 7.3,
+      "tanggal": "2026-12-22"
+     }
+    },
+    {
+     "number": "BM/MDN/2026/12/00040",
+     "status": "approved",
+     "amount": 272000,
+     "data": {
+      "kendaraan_ket": "Isuzu Traga",
+      "kendaraan": "BK 8207 MD",
+      "liter": 40,
+      "konsumsi": 9.1,
+      "tanggal": "2026-12-21"
+     }
+    },
+    {
+     "number": "BM/MDN/2026/12/00039",
+     "status": "approved",
+     "amount": 489600,
+     "data": {
+      "kendaraan_ket": "Hino Dutro",
+      "kendaraan": "BK 8331 LN",
+      "liter": 72,
+      "konsumsi": 5.9,
+      "tanggal": "2026-12-19"
+     }
+    }
+   ]
+  },
+  "servis": {
+   "counts": {
+    "Semua": 58,
+    "Dijadwalkan": 2,
+    "Dikerjakan": 1,
+    "Selesai": 55
+   },
+   "rows": [
+    {
+     "number": "SV/MDN/2026/12/00021",
+     "status": "approved",
+     "amount": 1860000,
+     "data": {
+      "kendaraan_ket": "Servis 60.000 km",
+      "kendaraan": "BK 1388 AB",
+      "bengkel": "Bengkel Maju Motor",
+      "masuk_bengkel": "2026-12-28",
+      "odometer": 60140,
+      "selesai": "2026-12-29",
+      "kendaraan_pengganti": "BK 8290 KT"
+     },
+     "lines": [
+      {
+       "pekerjaan": "Oli mesin",
+       "jumlah": 4,
+       "harga": 95000,
+       "total": 380000,
+       "pekerjaan_ket": "4 liter"
+      },
+      {
+       "pekerjaan": "Saringan oli dan udara",
+       "jumlah": 1,
+       "harga": 280000,
+       "total": 280000,
+       "pekerjaan_ket": "Asli Suzuki"
+      },
+      {
+       "pekerjaan": "Kampas kopling",
+       "jumlah": 1,
+       "harga": 750000,
+       "total": 750000,
+       "pekerjaan_ket": "Asli Suzuki"
+      },
+      {
+       "pekerjaan": "Jasa servis",
+       "jumlah": 1,
+       "harga": 450000,
+       "total": 450000,
+       "pekerjaan_ket": "60.000 km"
+      }
+     ]
+    },
+    {
+     "number": "SV/MDN/2026/12/00020",
+     "status": "submitted",
+     "amount": 980000,
+     "data": {
+      "kendaraan_ket": "Ganti oli",
+      "kendaraan": "BK 8207 MD",
+      "bengkel": "Isuzu Astra Medan",
+      "masuk_bengkel": "2026-12-27"
+     }
+    },
+    {
+     "number": "SV/MDN/2026/12/00019",
+     "status": "submitted",
+     "amount": 2450000,
+     "data": {
+      "kendaraan_ket": "Rem belakang",
+      "kendaraan": "BK 8331 LN",
+      "bengkel": "Hino Medan",
+      "masuk_bengkel": "2026-12-27"
+     }
+    },
+    {
+     "number": "SV/MDN/2026/12/00018",
+     "status": "posted",
+     "amount": 1180000,
+     "data": {
+      "kendaraan_ket": "Ganti oli dan saringan",
+      "kendaraan": "BK 8123 XL",
+      "bengkel": "Bengkel Maju Motor",
+      "masuk_bengkel": "2026-12-24"
+     }
+    },
+    {
+     "number": "SV/MDN/2026/12/00017",
+     "status": "posted",
+     "amount": 1640000,
+     "data": {
+      "kendaraan_ket": "Servis 60.000 km",
+      "kendaraan": "BK 1442 ACE",
+      "bengkel": "Suzuki Trans Sumatera",
+      "masuk_bengkel": "2026-12-23"
+     }
+    },
+    {
+     "number": "SV/MDN/2026/12/00016",
+     "status": "posted",
+     "amount": 1050000,
+     "data": {
+      "kendaraan_ket": "Ganti aki",
+      "kendaraan": "BK 1509 ADF",
+      "bengkel": "Bengkel Maju Motor",
+      "masuk_bengkel": "2026-12-22"
+     }
+    },
+    {
+     "number": "SV/MDN/2026/12/00015",
+     "status": "posted",
+     "amount": 1450000,
+     "data": {
+      "kendaraan_ket": "Kampas rem depan",
+      "kendaraan": "BK 8123 XL",
+      "bengkel": "Bengkel Maju Motor",
+      "masuk_bengkel": "2026-12-21"
+     }
+    },
+    {
+     "number": "SV/MDN/2026/12/00014",
+     "status": "posted",
+     "amount": 940000,
+     "data": {
+      "kendaraan_ket": "Ganti oli",
+      "kendaraan": "BK 8290 KT",
+      "bengkel": "Isuzu Astra Medan",
+      "masuk_bengkel": "2026-12-19"
+     }
+    }
+   ]
+  },
+  "insiden": {
+   "counts": {
+    "Semua": 12,
+    "Diproses": 1,
+    "Selesai": 11
+   },
+   "rows": [
+    {
+     "number": "IK/MDN/2026/12/00003",
+     "status": "approved",
+     "date": "2026-12-26",
+     "amount": 2350000,
+     "data": {
+      "kejadian_ket": "BK 8207 MD, Andi Siahaan",
+      "kejadian": "Terserempet mobil lain",
+      "tingkat": "Sedang",
+      "kendaraan": "BK 8207 MD",
+      "pengemudi": "Andi Siahaan",
+      "waktu": "2026-12-26T11:20",
+      "korban": "Tidak ada",
+      "asuransi": "Askrida, klaim diajukan",
+      "tempat": "Simpang Pos, Medan"
+     },
+     "lines": [
+      {
+       "kerusakan": "Pintu kiri penyok",
+       "ditanggung": "Asuransi",
+       "biaya": 1900000,
+       "kerusakan_ket": "Perlu cat ulang"
+      },
+      {
+       "kerusakan": "Lampu sein kiri",
+       "ditanggung": "Perusahaan",
+       "biaya": 450000,
+       "kerusakan_ket": "Pecah"
+      }
+     ]
+    },
+    {
+     "number": "IK/MDN/2026/12/00002",
+     "status": "posted",
+     "date": "2026-12-09",
+     "amount": 1200000,
+     "data": {
+      "kejadian_ket": "BK 8331 LN, Bona Sitorus",
+      "kejadian": "Ban pecah di tol",
+      "tingkat": "Ringan"
+     }
+    },
+    {
+     "number": "IK/MDN/2026/12/00001",
+     "status": "posted",
+     "date": "2026-12-02",
+     "amount": 486000,
+     "data": {
+      "kejadian_ket": "BK 8123 XL, Joko Santoso",
+      "kejadian": "Barang jatuh saat bongkar",
+      "tingkat": "Ringan"
+     }
+    },
+    {
+     "number": "IK/MDN/2026/12/00000",
+     "status": "posted",
+     "date": "2026-11-18",
+     "amount": 175000,
+     "data": {
+      "kejadian_ket": "BK 1442 ACE, Rudi Tarigan",
+      "kejadian": "Kaca spion pecah",
+      "tingkat": "Ringan"
+     }
+    },
+    {
+     "number": "IK/MDN/2026/12/000-1",
+     "status": "posted",
+     "date": "2026-10-30",
+     "amount": 640000,
+     "data": {
+      "kejadian_ket": "BK 1388 AB, Andi Siahaan",
+      "kejadian": "Mogok di Lubuk Pakam",
+      "tingkat": "Sedang"
+     }
+    },
+    {
+     "number": "IK/MDN/2026/12/000-2",
+     "status": "posted",
+     "date": "2026-10-11",
+     "amount": 500000,
+     "data": {
+      "kejadian_ket": "BK 8331 LN, Bona Sitorus",
+      "kejadian": "Tilang muatan",
+      "tingkat": "Ringan"
+     }
+    },
+    {
+     "number": "IK/MDN/2026/12/000-3",
+     "status": "approved",
+     "date": "2026-12-26",
+     "amount": 2350000,
+     "data": {
+      "kejadian_ket": "BK 8207 MD, Andi Siahaan",
+      "kejadian": "Terserempet mobil lain",
+      "tingkat": "Sedang"
+     }
+    },
+    {
+     "number": "IK/MDN/2026/12/000-4",
+     "status": "posted",
+     "date": "2026-12-09",
+     "amount": 1200000,
+     "data": {
+      "kejadian_ket": "BK 8331 LN, Bona Sitorus",
+      "kejadian": "Ban pecah di tol",
+      "tingkat": "Ringan"
+     }
+    }
+   ]
+  }
+ }
+}

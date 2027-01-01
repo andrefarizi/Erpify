@@ -1,0 +1,367 @@
+{
+ "documents": {
+  "transfer": {
+   "counts": {
+    "Semua": 73,
+    "Draf": 1,
+    "Dalam perjalanan": 3,
+    "Diterima": 67
+   },
+   "rows": [
+    {
+     "number": "TRF/MDN/2026/12/00024",
+     "status": "approved",
+     "data": {
+      "dari": "Gudang utama",
+      "ke": "Gudang Belawan",
+      "tanggal_kirim": "2026-12-28",
+      "barang": "3",
+      "dibuat_oleh": "Sari Nasution",
+      "dikirim": "2026-12-28T08:30",
+      "sopir": "Joko Santoso",
+      "warehouse_id": "Gudang utama",
+      "to_warehouse_id": "Gudang Belawan"
+     },
+     "lines": [
+      {
+       "barang": "Kopi Sidikalang 250 g",
+       "jumlah": 48,
+       "satuan": "Pcs",
+       "dari_rak": "A-03",
+       "ke_rak": "A-01",
+       "sku": "KOP-250"
+      },
+      {
+       "barang": "Gula aren 500 g",
+       "jumlah": 20,
+       "satuan": "Pcs",
+       "dari_rak": "B-01",
+       "ke_rak": "A-02",
+       "sku": "GUL-500"
+      },
+      {
+       "barang": "Minyak goreng 1 L",
+       "jumlah": 36,
+       "satuan": "Pcs",
+       "dari_rak": "C-02",
+       "ke_rak": "B-04",
+       "sku": "MNY-001"
+      }
+     ]
+    },
+    {
+     "number": "TRF/MDN/2026/12/00023",
+     "status": "posted",
+     "data": {
+      "dari": "Gudang Belawan",
+      "ke": "Gudang utama",
+      "tanggal_kirim": "2026-12-27",
+      "barang": "5",
+      "dibuat_oleh": "Yusuf Lubis"
+     }
+    },
+    {
+     "number": "TRF/MDN/2026/12/00022",
+     "status": "posted",
+     "data": {
+      "dari": "Gudang utama",
+      "ke": "Gudang Belawan",
+      "tanggal_kirim": "2026-12-27",
+      "barang": "2",
+      "dibuat_oleh": "Maria Simbolon"
+     }
+    },
+    {
+     "number": "TRF/MDN/2026/12/00021",
+     "status": "draft",
+     "data": {
+      "dari": "Gudang utama",
+      "ke": "Gudang Belawan",
+      "tanggal_kirim": "2026-12-24",
+      "barang": "6",
+      "dibuat_oleh": "Dimas Prakoso"
+     }
+    },
+    {
+     "number": "TRF/MDN/2026/12/00020",
+     "status": "posted",
+     "data": {
+      "dari": "Gudang Belawan",
+      "ke": "Gudang utama",
+      "tanggal_kirim": "2026-12-23",
+      "barang": "4",
+      "dibuat_oleh": "Andi Wijaya"
+     }
+    },
+    {
+     "number": "TRF/MDN/2026/12/00019",
+     "status": "posted",
+     "data": {
+      "dari": "Gudang utama",
+      "ke": "Gudang Belawan",
+      "tanggal_kirim": "2026-12-22",
+      "barang": "1",
+      "dibuat_oleh": "Putri Harahap"
+     }
+    },
+    {
+     "number": "TRF/MDN/2026/12/00018",
+     "status": "void",
+     "data": {
+      "dari": "Gudang utama",
+      "ke": "Gudang utama",
+      "tanggal_kirim": "2026-12-21",
+      "barang": "8",
+      "dibuat_oleh": "Joko Santoso"
+     }
+    },
+    {
+     "number": "TRF/MDN/2026/12/00017",
+     "status": "posted",
+     "data": {
+      "dari": "Gudang Belawan",
+      "ke": "Gudang Belawan",
+      "tanggal_kirim": "2026-12-19",
+      "barang": "3",
+      "dibuat_oleh": "Lestari Ginting"
+     }
+    }
+   ]
+  },
+  "stok-opname": {
+   "counts": {
+    "Semua": 16,
+    "Sedang dihitung": 1,
+    "Menunggu diperiksa": 1,
+    "Selesai": 14
+   },
+   "rows": [
+    {
+     "number": "OPN/MDN/2026/12/00004",
+     "status": "approved",
+     "data": {
+      "gudang": "Gudang utama",
+      "rak": "Rak A",
+      "dihitung": "42 dari 42",
+      "selisih": -4,
+      "petugas": "Sari Nasution",
+      "mulai": "2026-12-27T13:00"
+     },
+     "lines": [
+      {
+       "barang": "Beras Tanjung 5 kg",
+       "catatan_sistem": 124,
+       "hasil_hitung": 120,
+       "selisih": -4,
+       "nilai_selisih": -272000,
+       "sku": "BRS-005"
+      },
+      {
+       "barang": "Kopi Sidikalang 250 g",
+       "catatan_sistem": 128,
+       "hasil_hitung": 128,
+       "selisih": 0,
+       "nilai_selisih": 0,
+       "sku": "KOP-250"
+      },
+      {
+       "barang": "Teh Simalungun 100 g",
+       "catatan_sistem": 86,
+       "hasil_hitung": 86,
+       "selisih": 0,
+       "nilai_selisih": 0,
+       "sku": "TEH-100"
+      }
+     ]
+    },
+    {
+     "number": "OPN/MDN/2026/12/00003",
+     "status": "posted",
+     "data": {
+      "gudang": "Gudang Belawan",
+      "rak": "Semua rak",
+      "dihitung": "128 dari 128",
+      "selisih": 0,
+      "petugas": "Yusuf Lubis"
+     }
+    },
+    {
+     "number": "OPN/MDN/2026/12/00002",
+     "status": "posted",
+     "data": {
+      "gudang": "Gudang utama",
+      "rak": "Rak B dan C",
+      "dihitung": "63 dari 63",
+      "selisih": -2,
+      "petugas": "Maria Simbolon"
+     }
+    },
+    {
+     "number": "OPN/MDN/2026/12/00001",
+     "status": "posted",
+     "data": {
+      "gudang": "Gudang utama",
+      "rak": "Rak A",
+      "dihitung": "42 dari 42",
+      "selisih": 1,
+      "petugas": "Dimas Prakoso"
+     }
+    },
+    {
+     "number": "OPN/MDN/2026/11/00005",
+     "status": "approved",
+     "data": {
+      "gudang": "Gudang Belawan",
+      "rak": "Rak A",
+      "dihitung": "42 dari 42",
+      "selisih": -4,
+      "petugas": "Andi Wijaya"
+     }
+    },
+    {
+     "number": "OPN/MDN/2026/11/00004",
+     "status": "posted",
+     "data": {
+      "gudang": "Gudang utama",
+      "rak": "Semua rak",
+      "dihitung": "128 dari 128",
+      "selisih": 0,
+      "petugas": "Putri Harahap"
+     }
+    },
+    {
+     "number": "OPN/MDN/2026/11/00003",
+     "status": "posted",
+     "data": {
+      "gudang": "Gudang utama",
+      "rak": "Rak B dan C",
+      "dihitung": "63 dari 63",
+      "selisih": -2,
+      "petugas": "Joko Santoso"
+     }
+    },
+    {
+     "number": "OPN/MDN/2026/11/00002",
+     "status": "posted",
+     "data": {
+      "gudang": "Gudang Belawan",
+      "rak": "Rak A",
+      "dihitung": "42 dari 42",
+      "selisih": 1,
+      "petugas": "Lestari Ginting"
+     }
+    }
+   ]
+  },
+  "penyesuaian": {
+   "counts": {
+    "Semua": 41,
+    "Menunggu": 1,
+    "Diposting": 38,
+    "Ditolak": 2
+   },
+   "rows": [
+    {
+     "number": "ADJ/MDN/2026/12/00009",
+     "status": "submitted",
+     "date": "2026-12-28",
+     "amount": -272000,
+     "data": {
+      "reason": "Selisih opname",
+      "warehouse_id": "Gudang utama",
+      "barang": "3",
+      "dari_opname": "OPN/MDN/2026/12/00004",
+      "account_id": "5900 Selisih stok"
+     },
+     "lines": [
+      {
+       "barang": "Beras Tanjung 5 kg",
+       "sebelum": 124,
+       "perubahan": -4,
+       "sesudah": 120,
+       "nilai": -272000,
+       "sku": "BRS-005"
+      }
+     ]
+    },
+    {
+     "number": "ADJ/MDN/2026/12/00008",
+     "status": "posted",
+     "date": "2026-12-27",
+     "amount": -480000,
+     "data": {
+      "reason": "Barang rusak",
+      "warehouse_id": "Gudang Belawan",
+      "barang": "5"
+     }
+    },
+    {
+     "number": "ADJ/MDN/2026/12/00007",
+     "status": "posted",
+     "date": "2026-12-27",
+     "amount": 18400000,
+     "data": {
+      "reason": "Saldo awal",
+      "warehouse_id": "Gudang utama",
+      "barang": "2"
+     }
+    },
+    {
+     "number": "ADJ/MDN/2026/12/00006",
+     "status": "posted",
+     "date": "2026-12-24",
+     "amount": -96000,
+     "data": {
+      "reason": "Dipakai sendiri",
+      "warehouse_id": "Gudang utama",
+      "barang": "6"
+     }
+    },
+    {
+     "number": "ADJ/MDN/2026/12/00005",
+     "status": "rejected",
+     "date": "2026-12-23",
+     "amount": -1120000,
+     "data": {
+      "reason": "Barang rusak",
+      "warehouse_id": "Gudang Belawan",
+      "barang": "4"
+     }
+    },
+    {
+     "number": "ADJ/MDN/2026/12/00004",
+     "status": "posted",
+     "date": "2026-12-22",
+     "amount": 68000,
+     "data": {
+      "reason": "Selisih opname",
+      "warehouse_id": "Gudang utama",
+      "barang": "1"
+     }
+    },
+    {
+     "number": "ADJ/MDN/2026/12/00003",
+     "status": "submitted",
+     "date": "2026-12-21",
+     "amount": -272000,
+     "data": {
+      "reason": "Selisih opname",
+      "warehouse_id": "Gudang utama",
+      "barang": "8"
+     }
+    },
+    {
+     "number": "ADJ/MDN/2026/12/00002",
+     "status": "posted",
+     "date": "2026-12-19",
+     "amount": -480000,
+     "data": {
+      "reason": "Barang rusak",
+      "warehouse_id": "Gudang Belawan",
+      "barang": "3"
+     }
+    }
+   ]
+  }
+ }
+}
