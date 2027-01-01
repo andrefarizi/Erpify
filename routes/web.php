@@ -1,15 +1,24 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Cashier\CashierController;
 use App\Http\Controllers\Dashboard\ApprovalController;
 use App\Http\Controllers\Dashboard\HomeController;
 use App\Http\Controllers\Dashboard\ModuleController;
+use App\Http\Controllers\Dashboard\NotificationController;
+use App\Http\Controllers\Dashboard\ProfileController;
 use App\Http\Controllers\Dashboard\SearchController;
+use App\Http\Controllers\Documents\AttachmentController;
 use App\Http\Controllers\Documents\DocumentController;
+use App\Http\Controllers\Masters\ImportController;
 use App\Http\Controllers\Masters\MasterController;
 use App\Http\Controllers\Reports\ReportController;
-use App\Http\Controllers\Settings\SettingController;
+use App\Http\Controllers\Settings\AuditController;
+use App\Http\Controllers\Settings\CompanyController;
+use App\Http\Controllers\Settings\FlowController;
+use App\Http\Controllers\Settings\NumberController;
+use App\Http\Controllers\Settings\RoleController;
 use App\Http\Controllers\Stock\StockController;
 use App\Support\Modules;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +29,10 @@ Route::pattern('id', '[0-9]{1,18}');
 Route::middleware('guest')->group(function () {
     Route::view('/masuk', 'pages.auth.login')->name('login');
     Route::post('/masuk', [AuthController::class, 'login'])->middleware('throttle:10,1');
+    Route::view('/lupa-kata-sandi', 'pages.auth.forgot')->name('password.request');
+    Route::post('/lupa-kata-sandi', [PasswordController::class, 'send'])->middleware('throttle:5,1');
+    Route::get('/kata-sandi/{token}', [PasswordController::class, 'edit'])->name('password.reset');
+    Route::post('/kata-sandi', [PasswordController::class, 'update'])->middleware('throttle:5,1')->name('password.update');
 });
 
 // Sudah masuk, belum memilih cabang
@@ -37,6 +50,10 @@ Route::middleware(['auth', 'tenant'])->group(function () {
     Route::get('/', HomeController::class)->name('home');
     Route::get('/persetujuan', ApprovalController::class)->name('approvals');
     Route::get('/cari', SearchController::class)->name('search');
+    Route::get('/notifikasi', NotificationController::class)->name('notifications');
+    Route::get('/profil', [ProfileController::class, 'show'])->name('profile');
+    Route::put('/profil/kata-sandi', [ProfileController::class, 'password'])->middleware('throttle:5,1')->name('profile.password');
+    Route::put('/profil/notifikasi', [ProfileController::class, 'notifications'])->name('profile.notifications');
     Route::get('/modul', [ModuleController::class, 'index'])->name('modules');
     Route::get('/modul/{module}', [ModuleController::class, 'show'])->whereIn('module', array_keys(Modules::all()))->name('modules.show');
 
@@ -44,9 +61,13 @@ Route::middleware(['auth', 'tenant'])->group(function () {
     Route::prefix('dokumen/{type}')->whereIn('type', array_keys(Modules::documents()))->name('documents.')->controller(DocumentController::class)->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/buat', 'create')->name('create');
+        Route::get('/unduh', 'export')->name('export');
         Route::post('/', 'store')->name('store');
         Route::get('/{id}', 'show')->name('show');
+        Route::get('/{id}/cetak', 'print')->name('print');
         Route::get('/{id}/ubah', 'edit')->name('edit');
+        Route::post('/{id}/lampiran', [AttachmentController::class, 'store'])->name('files.store');
+        Route::get('/{id}/lampiran/{file}', [AttachmentController::class, 'show'])->name('files.show')->whereNumber('file');
         Route::put('/{id}', 'update')->name('update');
         Route::delete('/{id}', 'destroy')->name('destroy');
         Route::post('/{id}/{action}', 'transition')->whereIn('action', ['ajukan', 'revisi', 'setujui', 'tolak', 'posting', 'selesaikan', 'batalkan'])->name('transition');
@@ -57,10 +78,16 @@ Route::middleware(['auth', 'tenant'])->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/tambah', 'create')->name('create');
         Route::post('/', 'store')->name('store');
-        Route::get('/{id}', 'edit')->name('edit');
+        Route::get('/impor', [ImportController::class, 'create'])->name('import');
+        Route::get('/impor/contoh', [ImportController::class, 'template'])->name('import.template');
+        Route::post('/impor', [ImportController::class, 'check'])->name('import.check');
+        Route::get('/impor/dilewati', [ImportController::class, 'skipped'])->name('import.skipped');
+        Route::post('/impor/simpan', [ImportController::class, 'store'])->name('import.store');
+        Route::get('/{id}', 'show')->name('show');
+        Route::get('/{id}/ubah', 'edit')->name('edit');
         Route::put('/{id}', 'update')->name('update');
+        Route::post('/{id}/status', 'toggle')->name('toggle');
     });
-    Route::post('/data/produk/{id}/satuan', [MasterController::class, 'addUnit'])->name('products.unit');
 
     // Gudang
     Route::get('/stok', [StockController::class, 'index'])->name('stock');
@@ -78,13 +105,19 @@ Route::middleware(['auth', 'tenant'])->group(function () {
     Route::get('/pemeriksaan-data', [ReportController::class, 'integrity'])->name('integrity');
 
     // Pengaturan
-    Route::get('/riwayat', [ReportController::class, 'audit'])->name('audit');
-    Route::controller(SettingController::class)->group(function () {
-        Route::get('/pengguna', 'users')->name('users');
-        Route::post('/pengguna', 'storeUser');
-        Route::post('/pengguna/{id}/status', 'toggleUser')->name('users.toggle');
-        Route::get('/hak-akses', 'roles')->name('roles');
-        Route::post('/hak-akses', 'storeRole');
-        Route::put('/hak-akses/{id}', 'updateRole')->name('roles.update');
+    Route::get('/perusahaan', [CompanyController::class, 'show'])->name('company');
+    Route::put('/perusahaan', [CompanyController::class, 'update']);
+    Route::get('/perusahaan/logo', [CompanyController::class, 'logo'])->name('company.logo');
+    Route::get('/hak-akses', [RoleController::class, 'show'])->name('roles');
+    Route::put('/hak-akses/{id}', [RoleController::class, 'update'])->name('roles.update');
+    Route::get('/nomor-dokumen', [NumberController::class, 'show'])->name('numbers');
+    Route::put('/nomor-dokumen', [NumberController::class, 'update']);
+    Route::get('/riwayat', [AuditController::class, 'index'])->name('audit');
+    Route::get('/riwayat/unduh', [AuditController::class, 'export'])->name('audit.export');
+    Route::get('/alur-persetujuan', [FlowController::class, 'index'])->name('flows');
+    Route::prefix('alur-persetujuan/{type}')->whereIn('type', array_keys(array_filter(Modules::documents(), fn ($d) => $d->flow === 'approval')))->name('flows.')->controller(FlowController::class)->group(function () {
+        Route::get('/', 'edit')->name('edit');
+        Route::put('/', 'update')->name('update');
+        Route::post('/status', 'toggle')->name('toggle');
     });
 });
