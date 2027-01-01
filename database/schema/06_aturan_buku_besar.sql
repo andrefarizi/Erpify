@@ -15,7 +15,9 @@ create function before_journal_entry() returns trigger
 language plpgsql security definer set search_path = public, pg_temp as $$
 begin
   perform assert_period_open(new.company_id, new.entry_date);
-  new.number := next_number(new.branch_id, 'JV', new.entry_date);
+  -- Jurnal umum memakai nomor dokumennya sendiri. Jurnal pembatalannya tetap bernomor baru.
+  select number into new.number from records r where new.source_type = 'records' and r.id = new.source_id and r.type = 'jurnal-umum' and r.status = 'posted';
+  new.number := coalesce(nullif(new.number, ''), next_number(new.branch_id, 'JV', new.entry_date));
   new.created_at := now(); -- dipakai before_journal_line, jadi tidak boleh diisi aplikasi
   return new;
 end $$;
