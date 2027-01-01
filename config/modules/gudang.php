@@ -9,7 +9,7 @@ return [
     'about' => 'Stok, pergerakan, dan tugas gudang.',
     'compact' => true,
     'menu' => [
-        'Stok' => 'stok pesan-ulang umur-stok',
+        'Stok' => 'stok pesan-ulang',
         'Kartu stok' => 'kartu-stok',
         'Transfer' => 'dokumen/transfer',
         'Stok opname' => 'dokumen/stok-opname',

@@ -12,10 +12,10 @@ return [
         'Hutang' => 'hutang dokumen/tagihan-pemasok dokumen/pembayaran',
         'Piutang' => 'piutang dokumen/uang-masuk',
         'Kas dan bank' => 'kas-bank data/rekening',
-        'Jurnal' => 'dokumen/jurnal-umum jurnal',
+        'Jurnal' => 'jurnal dokumen/jurnal-umum',
         'Rekonsiliasi' => 'rekonsiliasi',
         'Aset tetap' => 'data/aset',
-        'Laporan' => 'laporan neraca-saldo pemeriksaan-data',
+        'Laporan' => 'laporan pemeriksaan-data',
     ],
     'masters' => [
         'rekening' => [
@@ -241,6 +241,7 @@ return [
             'next' => ['status' => 'posted', 'text' => null, 'buttons' => []],
         ],
         'jurnal-umum' => [
+            'index' => 'jurnal', // daftarnya digabung dengan jurnal otomatis
             'flow' => 'direct',
             'prefix' => 'JV',
             'title' => 'Jurnal umum',

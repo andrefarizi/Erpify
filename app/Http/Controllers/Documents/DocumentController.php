@@ -34,9 +34,12 @@ class DocumentController extends Controller
 
     public function __construct(private readonly Writer $writer, private readonly Approvals $approvals) {}
 
-    public function index(Request $request, string $type): View
+    public function index(Request $request, string $type): View|RedirectResponse
     {
         $doc = $this->doc($type, 'view');
+        if ($page = $doc->config['page'] ?? $doc->config['index'] ?? null) {
+            return redirect($page);
+        }
         [$query, $months, $month] = $this->filtered($request, $doc);
         $counts = DocumentFilter::counts((clone $query), $doc);
         $tab = (string) $request->query('tab');
@@ -96,9 +99,12 @@ class DocumentController extends Controller
         return $this->save($request, $doc, $this->findOrFail($doc, $id, 'draft'));
     }
 
-    public function show(Request $request, string $type, int $id): View
+    public function show(Request $request, string $type, int $id): View|RedirectResponse
     {
         $doc = $this->doc($type, 'view');
+        if (isset($doc->config['page'])) {
+            return redirect("{$doc->config['page']}/$id");
+        }
         $tab = $request->query('tab');
         $row = $this->detail($doc, $id);
 
