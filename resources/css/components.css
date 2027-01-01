@@ -7,7 +7,7 @@
     .tombol-putih,
     .tombol-merah,
     .tombol-teks {
-        @apply inline-flex h-10 items-center justify-center gap-1.5 rounded-[10px] px-4 font-semibold whitespace-nowrap;
+        @apply inline-flex h-(--tombol) items-center justify-center gap-1.5 rounded-[10px] px-4 font-semibold whitespace-nowrap;
     }
     .tombol-utama {
         @apply bg-brand-600 text-white hover:bg-brand-700;
@@ -24,26 +24,52 @@
     .isian {
         @apply h-10 w-full rounded-[10px] border border-abu-300 bg-white px-3 placeholder:text-abu-500 focus:border-brand-600 focus:outline-2 focus:outline-offset-0 focus:outline-brand-600 aria-invalid:border-merah-700;
     }
+    /* Halaman masuk memakai isian dan tombol yang lebih besar */
+    .isian-besar {
+        @apply h-12 text-[15px]/6;
+    }
+    .tombol-besar {
+        @apply flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-brand-600 text-[15px]/6 font-semibold text-white hover:bg-brand-700;
+    }
     .tabel {
-        @apply w-full;
+        @apply w-full border-separate border-spacing-0;
     }
     .tabel th {
-        @apply h-10 bg-abu-50 px-3 text-left text-[11px] font-semibold whitespace-nowrap text-abu-500 first:rounded-l-[10px] last:rounded-r-[10px];
+        @apply h-9 bg-abu-50 px-3 text-left text-[11px]/4 font-semibold whitespace-nowrap text-abu-500 first:rounded-l-[10px] last:rounded-r-[10px];
     }
     .tabel td {
-        @apply h-[52px] border-b border-abu-200 px-3 py-2;
-    }
-    .tabel td:first-child {
-        min-width: 10rem;
+        @apply h-[53px] border-b border-abu-200 px-3 py-1;
     }
     .tabel tbody tr:last-child td {
-        @apply border-b-0;
+        @apply h-[52px] border-b-0;
     }
     .tabel tfoot td {
         @apply border-t border-b-0 border-abu-300 font-semibold;
     }
     .tabel .angka {
         @apply text-right whitespace-nowrap;
+    }
+    .saklar {
+        @apply relative h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full bg-abu-300 before:absolute before:top-0.5 before:left-0.5 before:size-5 before:rounded-full before:bg-white before:transition-transform checked:bg-brand-600 checked:before:translate-x-4;
+    }
+    .kotak {
+        @apply size-5 shrink-0 cursor-pointer appearance-none rounded-md border border-abu-300 bg-white bg-center bg-no-repeat checked:border-brand-600 checked:bg-brand-600;
+    }
+    .kotak:checked {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E");
+    }
+    /* Kartu di penyusun alur persetujuan, disambung garis tegak */
+    .langkah {
+        @apply relative flex min-h-[68px] items-center gap-3 rounded-[10px] border border-abu-300 bg-white px-4 py-3;
+    }
+    .langkah + .langkah {
+        @apply mt-6 before:absolute before:-top-[25px] before:left-1/2 before:h-6 before:w-0.5 before:bg-abu-300;
+    }
+    .langkah > span:first-child {
+        @apply grid size-9 shrink-0 place-items-center rounded-[10px];
+    }
+    .langkah-pilih {
+        @apply border-2 border-brand-600 px-[15px] py-[11px];
     }
     /* Menu samping */
     .menu-modul,
@@ -55,6 +81,10 @@
     }
     .menu-buka {
         @apply text-abu-900;
+    }
+    .menu-modul,
+    .menu-isi {
+        @apply mb-0.5;
     }
     .menu-isi {
         @apply h-9 pl-11 text-abu-600;

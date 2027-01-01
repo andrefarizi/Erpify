@@ -1,4 +1,15 @@
 @layer base {
+    /* Ukuran modul tambahan. Modul inti memakai .padat yang sedikit lebih rapat. */
+    :root {
+        --bilah: 4rem;
+        --tombol: 2.5rem;
+        --tab: 2.75rem;
+    }
+    .padat {
+        --bilah: 3.75rem;
+        --tombol: 2.25rem;
+        --tab: 2.5rem;
+    }
     body {
         @apply bg-abu-50 text-[13px]/5 text-abu-900 antialiased;
         font-variant-numeric: tabular-nums;
@@ -16,6 +27,12 @@
     button,
     summary {
         @apply cursor-pointer;
+    }
+    summary {
+        @apply list-none;
+    }
+    summary::-webkit-details-marker {
+        display: none;
     }
     dialog::backdrop {
         background: rgb(20 42 102 / 0.55);

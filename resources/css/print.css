@@ -1,19 +1,21 @@
-.hanya-cetak {
-    display: none;
-}
-
 @media print {
-    .hanya-cetak {
-        display: block !important;
-    }
     .tak-cetak {
         display: none !important;
     }
     body {
         background: white;
     }
-    .kartu {
+    main {
+        padding: 0 !important;
+    }
+    .kertas {
+        width: auto;
+        min-height: 0;
         border: 0;
-        box-shadow: none;
+        padding: 0;
+        break-after: page;
+    }
+    .kertas:last-child {
+        break-after: auto;
     }
 }
