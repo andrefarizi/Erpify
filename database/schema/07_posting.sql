@@ -155,10 +155,10 @@ begin
 end $$;
 
 create trigger post after update of status on goods_receipts
-  for each row when (old.status <> new.status) execute function post_goods_receipt();
+  for each row when (old.status <> new.status and 'posted' in (old.status, new.status)) execute function post_goods_receipt();
 create trigger post after update of status on stock_adjustments
-  for each row when (old.status <> new.status) execute function post_stock_adjustment();
+  for each row when (old.status <> new.status and 'posted' in (old.status, new.status)) execute function post_stock_adjustment();
 create trigger post after update of status on stock_transfers
-  for each row when (old.status <> new.status) execute function post_stock_transfer();
+  for each row when (old.status <> new.status and 'posted' in (old.status, new.status)) execute function post_stock_transfer();
 create trigger check_void after update of status on purchase_orders
   for each row when (new.status = 'void') execute function check_purchase_order_void();
