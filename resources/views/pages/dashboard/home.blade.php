@@ -1,20 +1,17 @@
 @extends('layouts.app')
 @section('title', 'Ringkasan')
-@php($quick = array_filter([['Buat permintaan', 'shopping-cart', 'purchase_requisitions.create', route('documents.create', 'permintaan')], ['Terima barang', 'inbox', 'goods_receipts.create', route('documents.create', 'penerimaan')], ['Layar kasir', 'cash-register', 'kasir.create', route('cashier')], ['Semua modul', 'layout-grid', null, route('modules')]], fn ($q) => $q[2] === null || Gate::allows($q[2])))
 @section('main')
-<x-ui.head title="Ringkasan" :sub="now()->translatedFormat('l, j F Y')" />
-<x-bento.grid>
-    <x-bento.waiting :waiting="$waiting" />
-    <x-bento.stat size="2x1" title="Nilai persediaan" :value="rupiah($value)" :note="'Semua gudang di cabang '.session('branch')" />
-    <x-bento.stat title="Belum diterima" :value="$toReceive" note="pesanan yang sudah disetujui" />
-    <x-bento.stat title="Di bawah minimum" :value="$low->count()" note="produk perlu dipesan" :danger="$low->isNotEmpty()" />
-    <x-bento.tile size="2x2" title="Stok hampir habis">
-        @forelse ($low->take(5) as $p)
-            <x-bento.progress :label="$p->name" :text="angka($p->qty).' dari '.angka($p->min_stock)" :percent="$p->qty / $p->min_stock * 100" danger :href="Gate::allows('stock.view') ? route('stock.card', $p->id) : null" />
-        @empty
-            <p class="text-abu-600">Semua produk di atas batas minimum.</p>
-        @endforelse
-    </x-bento.tile>
-    @foreach ($quick as [$label, $icon, , $url])<x-bento.action :label="$label" :icon="$icon" :href="$url" />@endforeach
-</x-bento.grid>
+<x-ui.head title="Ringkasan" :sub="$summary->date()">
+    @if ($documents->isNotEmpty())<button type="button" class="tombol-utama" data-dialog="buat"><x-ui.icon name="plus" />Buat dokumen</button>@endif
+</x-ui.head>
+<x-bento.grid :tiles="$tiles" />
+<dialog id="buat" class="m-auto max-h-[85vh] w-full max-w-[720px] rounded-2xl p-6" aria-labelledby="buat-judul">
+    <div class="flex items-center justify-between"><h2 id="buat-judul">Buat dokumen</h2><button type="button" data-close class="grid size-10 place-items-center rounded-[10px] hover:bg-abu-100" aria-label="Tutup"><x-ui.icon name="x" class="size-5" /></button></div>
+    <div class="mt-2 gap-x-6 sm:columns-2 md:columns-3">
+        @foreach ($documents as $module => $group)
+            <section class="mb-5 break-inside-avoid"><h3 class="flex items-center gap-2 font-semibold"><span class="size-2 rounded-[2px] {{ $modules[$module]['color'] }}"></span>{{ $modules[$module]['title'] }}</h3>
+                @foreach ($group as $type => $doc)<a href="{{ route('documents.create', $type) }}" class="block py-1.5 text-brand-600 hover:underline">{{ $doc->menu }}</a>@endforeach</section>
+        @endforeach
+    </div>
+</dialog>
 @endsection
