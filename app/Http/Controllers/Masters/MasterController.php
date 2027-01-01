@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers\Masters;
 
+use App\Documents\ChangeLog;
 use App\Http\Controllers\Controller;
+use App\Support\MasterProfile;
 use App\Support\MasterType;
+use App\Support\MasterWriter;
 use App\Support\Modules;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -15,16 +18,40 @@ use Illuminate\View\View;
 /** Halaman semua data induk, baik yang punya tabel sendiri maupun yang disimpan di entries. */
 class MasterController extends Controller
 {
+    public function __construct(private readonly MasterWriter $writer) {}
+
     public function index(Request $request, string $type): View
     {
         $master = $this->master($type, 'view');
-        $rows = $this->query($master)
-            ->when($request->string('q')->trim()->value(), function ($query, $q) use ($master) {
-                $like = '%'.addcslashes($q, '%_\\').'%';
-                $query->where(fn ($w) => $w->where('name', 'ilike', $like)->orWhere($master->code, 'ilike', $like));
-            })->orderBy($type === 'akun' ? 'code' : 'name')->paginate(15)->withQueryString()->through(fn ($row) => $this->unpack($master, $row));
+        $query = $this->query($master)->when($request->string('q')->trim()->value(), function ($query, $q) use ($master) {
+            $like = '%'.addcslashes($q, '%_\\').'%';
+            $query->where(fn ($w) => $w->where('name', 'ilike', $like)->orWhere($master->code, 'ilike', $like));
+        });
+        $counts = ['Semua' => (clone $query)->count()];
+        foreach ($master->config['tabs'] as $name => $rule) {
+            $counts[$name] = $this->filter(clone $query, $master, $rule)->count();
+        }
+        $tab = (string) $request->query('tab');
+        if ($rule = $master->config['tabs'][$tab] ?? null) {
+            $this->filter($query, $master, $rule);
+        }
+        $rows = $query->orderBy(in_array($type, ['akun'], true) ? 'code' : 'id')->paginate(8)->withQueryString()->through(fn ($row) => MasterProfile::values($master, $row));
 
-        return view('pages.masters.index', compact('master', 'rows'));
+        return view('pages.masters.index', compact('master', 'rows', 'counts', 'tab'));
+    }
+
+    public function show(Request $request, string $type, int $id): View
+    {
+        $master = $this->master($type, 'view');
+        $row = $this->find($master, $id);
+        $values = MasterProfile::values($master, $row);
+        $tabs = ['Ringkasan', ...($master->config['detail_tabs'] ?? []), 'Riwayat perubahan'];
+        $tab = in_array($request->query('tab'), $tabs, true) ? $request->query('tab') : 'Ringkasan';
+
+        return view('pages.masters.show', compact('master', 'row', 'values', 'tabs', 'tab') + [
+            'profile' => new MasterProfile($master, $row, $values),
+            'changes' => $tab === 'Riwayat perubahan' ? ChangeLog::rows($master->table, $id, $master->known) : [],
+        ]);
     }
 
     public function create(string $type): View
@@ -40,37 +67,47 @@ class MasterController extends Controller
     public function store(Request $request, string $type): RedirectResponse
     {
         $master = $this->master($type, 'manage');
-        $data = $this->validated($request, $master);
-        if ($type === 'produk') {
-            $unit = $request->validate(['unit_id' => 'bail|required|integer|exists:units,id'], attributes: ['unit_id' => 'satuan dasar'])['unit_id'];
-        }
-        DB::transaction(function () use ($master, $data, $type, &$unit) {
-            $id = DB::table($master->table)->insertGetId($data + $master->where() + (isset($master->config['branch']) ? ['branch_id' => session('branch_id')] : []));
+        $input = $this->validated($request, $master);
+        $id = DB::transaction(function () use ($request, $master, $input, $type) {
+            $id = $this->writer->store($master, $input);
             if ($type === 'produk') {
-                DB::table('product_units')->insert(['product_id' => $id, 'unit_id' => $unit, 'factor' => 1]);
+                $this->saveUnits($request, $id);
             }
+
+            return $id;
         });
 
-        return redirect()->route('masters.index', $type)->with('ok', ucfirst($master->one).' ditambahkan.');
+        return redirect()->route('masters.show', [$type, $id])->with('ok', ucfirst($master->one).' ditambahkan.');
     }
 
     public function update(Request $request, string $type, int $id): RedirectResponse
     {
         $master = $this->master($type, 'manage');
-        $this->query($master)->find($id) ?? abort(404);
-        DB::table($master->table)->where('id', $id)->update($this->validated($request, $master));
+        $this->find($master, $id);
+        $input = $this->validated($request, $master);
+        DB::transaction(function () use ($request, $master, $input, $type, $id) {
+            $this->writer->update($master, $id, $input);
+            if ($type === 'produk') {
+                $this->saveUnits($request, $id);
+            }
+        });
 
-        return redirect()->route('masters.index', $type)->with('ok', ucfirst($master->one).' disimpan.');
+        return redirect()->route('masters.show', [$type, $id])->with('ok', ucfirst($master->one).' disimpan.');
     }
 
-    public function addUnit(Request $request, int $id): RedirectResponse
+    /** Menonaktifkan atau mengaktifkan lagi. Data lama tetap tersimpan karena masih dipakai dokumen. */
+    public function toggle(Request $request, string $type, int $id): RedirectResponse
     {
-        $this->master('produk', 'manage');
-        DB::table('products')->find($id) ?? abort(404);
-        $data = $request->validate(['unit_id' => 'bail|required|integer|exists:units,id', 'factor' => 'required|numeric|gt:0|max:999999|not_in:1'], attributes: ['unit_id' => 'satuan', 'factor' => 'isi']);
-        DB::table('product_units')->insert($data + ['product_id' => $id]);
+        $master = $this->master($type, 'manage');
+        $row = $this->find($master, $id);
+        abort_unless(property_exists($row, 'is_active'), 404);
+        if ($type === 'pengguna' && $id === $request->user()->id) {
+            return back()->withErrors(['aturan' => 'Anda tidak bisa menonaktifkan akun sendiri.']);
+        }
+        $reason = $row->is_active ? $request->validate(['alasan' => 'required|string|max:500'])['alasan'] : null;
+        DB::table($master->table)->where('id', $id)->update(['is_active' => ! $row->is_active, 'data' => json_encode(['alasan_nonaktif' => $reason] + json_decode($row->data, true), JSON_UNESCAPED_UNICODE)]);
 
-        return back()->with('ok', 'Satuan ditambahkan.');
+        return redirect()->route('masters.show', [$type, $id])->with('ok', ucfirst($master->one).($row->is_active ? ' dinonaktifkan.' : ' diaktifkan lagi.'));
     }
 
     private function master(string $type, string $action): MasterType
@@ -83,43 +120,60 @@ class MasterController extends Controller
 
     private function query(MasterType $master): Builder
     {
-        return DB::table($master->table)->where($master->where())
-            ->when(isset($master->config['branch']), fn ($q) => $q->where('branch_id', session('branch_id')));
+        $computed = implode('', array_map(fn ($sql, $name) => ", $sql as $name", $master->config['computed'] ?? [], array_keys($master->config['computed'] ?? [])));
+
+        return DB::table("$master->table as t")->selectRaw("t.*$computed")->where($master->where())
+            ->when(isset($master->config['branch']), fn ($q) => $q->where('branch_id', session('branch_id')))
+            // Tabel users dipakai semua perusahaan, jadi dibatasi lewat user_roles yang terkunci per perusahaan.
+            ->when($master->table === 'users', fn ($q) => $q->whereExists(fn ($w) => $w->from('user_roles as r')->whereColumn('r.user_id', 't.id')));
     }
 
-    /** Isian tambahan di entries disimpan sebagai JSON, di halaman dibaca seperti kolom biasa. */
-    private function unpack(MasterType $master, object $row): object
+    private function find(MasterType $master, int $id): object
     {
-        return $master->isEntry ? (object) (json_decode($row->data, true) + (array) $row) : $row;
+        return $this->query($master)->where('t.id', $id)->first() ?? abort(404);
+    }
+
+    /** Aturan tab: aktif, nonaktif, undangan, atau isian=nilai. */
+    private function filter(Builder $query, MasterType $master, string $rule): Builder
+    {
+        [$key, $value] = explode('=', $rule, 2) + [1 => null];
+
+        return match (true) {
+            $rule === 'undangan' => $query->where('is_active', true)->whereNull('last_login_at'),
+            $rule === 'aktif' && $master->table === 'users' => $query->where('is_active', true)->whereNotNull('last_login_at'),
+            $value === null => $query->where('is_active', $rule === 'aktif'),
+            in_array($key, MasterWriter::COLUMNS[$master->table], true) => $query->where($key, $value),
+            default => $query->whereIn("data->$key", explode('|', $value)),
+        };
     }
 
     private function validated(Request $request, MasterType $master): array
     {
-        $rules = $labels = [];
-        foreach ($master->fields as $name => $field) {
-            $rules[$name] = $field->rules();
-            $labels[$name] = lcfirst($field->label);
-            if ($field->kind === 'checkbox') {
-                $request->merge([$name => $request->boolean($name)]);
-            }
-        }
-        $data = $request->validate($rules, attributes: $labels);
-        if (! $master->isEntry) {
-            return $data;
-        }
-        $columns = array_flip(['code', 'name', 'is_active']);
+        [$rules, $labels] = $this->writer->rules($master);
 
-        return array_intersect_key($data, $columns) + ['data' => json_encode((object) array_diff_key($data, $columns), JSON_UNESCAPED_UNICODE)];
+        return $request->merge($this->writer->clean($master, $request->all()))->validate($rules, attributes: $labels);
+    }
+
+    /** Satuan lain produk, misalnya 1 dus = 48 pcs. Isi yang sudah dipakai dokumen ditolak database. */
+    private function saveUnits(Request $request, int $id): void
+    {
+        $lines = array_filter((array) $request->input('units', []), fn ($u) => is_array($u) && ($u['satuan'] ?? null) && ($u['isi'] ?? null));
+        $request->merge(['units' => array_values(array_map(fn ($u) => ['satuan' => $u['satuan'], 'isi' => (float) str_replace(['.', ','], ['', '.'], $u['isi'])], $lines))]);
+        $units = $request->validate(['units.*.satuan' => 'required|string|exists:units,name', 'units.*.isi' => 'required|numeric|gt:0|max:999999|not_in:1'], attributes: ['units.*.satuan' => 'satuan', 'units.*.isi' => 'isi'])['units'] ?? [];
+        foreach ($units as $u) {
+            DB::table('product_units')->updateOrInsert(['product_id' => $id, 'unit_id' => MasterWriter::unit($u['satuan'])], ['factor' => $u['isi']]);
+        }
     }
 
     private function form(string $type, ?int $id): View
     {
         $master = $this->master($type, 'manage');
-        $row = $id ? $this->unpack($master, $this->query($master)->find($id) ?? abort(404)) : null;
+        $row = $id ? $this->find($master, $id) : null;
 
         return view('pages.masters.form', compact('master', 'row') + [
-            'units' => $type === 'produk' ? DB::table('units')->orderBy('name')->pluck('name', 'id') : [],
-            'productUnits' => $type === 'produk' && $row ? DB::table('product_units as pu')->join('units as u', 'u.id', 'pu.unit_id')->where('pu.product_id', $row->id)->orderBy('pu.factor')->get(['u.name', 'pu.factor']) : [],
+            'values' => $row ? MasterProfile::values($master, $row) : [],
+            'units' => $type === 'produk' ? DB::table('units')->orderBy('name')->pluck('name', 'name')->all() : [],
+            'productUnits' => $type === 'produk' && $row ? DB::table('product_units as pu')->join('units as u', 'u.id', 'pu.unit_id')->where('pu.product_id', $row->id)->where('pu.factor', '<>', 1)->orderByDesc('pu.factor')->get(['u.name', 'pu.factor'])->all() : [],
         ]);
     }
 }
