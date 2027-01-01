@@ -11,23 +11,23 @@ create table records (
   number text,
   doc_date date not null,
   status doc_status not null default 'draft',
+  stage text,                    -- keterangan status yang lebih rinci, misalnya Dibayar sebagian
   void_date date,
   void_reason text,
   party text not null,           -- isian utama, dipakai di daftar dan pencarian
   amount numeric(18,2),          -- jumlah semua baris, kosong bila jenisnya tidak bernilai uang
   data jsonb not null default '{}',
-  source_id bigint,              -- dokumen sebelumnya
+  source text,                   -- nomor dokumen sebelumnya, bisa dari tabel dokumen mana pun
   created_by bigint not null default app_user_id() references users,
   created_at timestamptz not null default now(),
   check ((status = 'void') = (void_date is not null) and (status = 'void') = (void_reason is not null)),
   check (void_date >= doc_date),
   unique (company_id, number),
   unique (company_id, id),
-  foreign key (company_id, branch_id) references branches (company_id, id),
-  foreign key (company_id, source_id) references records (company_id, id)
+  foreign key (company_id, branch_id) references branches (company_id, id)
 );
 create index on records (branch_id, type, id);
-create index on records (source_id);
+create index on records (source);
 
 create table record_lines (
   id bigint generated always as identity primary key,
@@ -51,7 +51,21 @@ create table entries (
   unique (company_id, id)
 );
 
-select setup_tenant_table(t) from unnest(array['records', 'record_lines', 'entries']) t;
+create table attachments (
+  id bigint generated always as identity primary key,
+  company_id bigint not null default app_company_id() references companies,
+  table_name text not null,
+  row_id bigint not null,
+  name text not null,
+  path text not null,            -- di disk local, tidak bisa dibuka langsung dari alamat web
+  size bigint not null check (size > 0),
+  created_by bigint not null default app_user_id() references users,
+  created_at timestamptz not null default now(),
+  unique (company_id, id)
+);
+create index on attachments (table_name, row_id);
+
+select setup_tenant_table(t) from unnest(array['records', 'record_lines', 'entries', 'attachments']) t;
 select setup_document('records', 'record_lines', '-');
 delete from permissions where code like 'records.%'; -- hak aksesnya per modul, misalnya produksi.create
 

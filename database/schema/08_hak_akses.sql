@@ -62,6 +62,7 @@ create trigger audit after insert or update or delete on companies for each row 
 create trigger audit after insert or update or delete on users for each row execute function write_audit();
 grant select, update on companies to erpify_app;
 grant select, insert, update on users to erpify_app;
+grant select, insert, update, delete on password_reset_tokens to erpify_app;
 grant select on permissions to erpify_app;
 
 -- Supaya user bisa memilih perusahaan setelah login, sebelum app.company_id diisi.
