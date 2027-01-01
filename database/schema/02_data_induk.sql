@@ -16,6 +16,7 @@ create table products (
   name text not null,
   min_stock numeric(18,4) not null default 0 check (min_stock >= 0), -- satuan dasar
   is_active boolean not null default true,
+  data jsonb not null default '{}', -- isian lain dari config/modules
   unique (company_id, sku),
   unique (company_id, id)
 );
@@ -39,6 +40,8 @@ create table warehouses (
   branch_id bigint not null,
   code text not null,
   name text not null,
+  is_active boolean not null default true,
+  data jsonb not null default '{}',
   unique (company_id, code),
   unique (company_id, id),
   unique (company_id, branch_id, id),
@@ -53,6 +56,8 @@ create table partners (
   npwp text,
   is_vendor boolean not null default false,
   is_customer boolean not null default false,
+  is_active boolean not null default true,
+  data jsonb not null default '{}',
   check (is_vendor or is_customer),
   unique (company_id, code),
   unique (company_id, id)
@@ -64,6 +69,8 @@ create table accounts (
   code text not null,
   name text not null,
   type account_type not null,
+  is_active boolean not null default true,
+  data jsonb not null default '{}',
   unique (company_id, code),
   unique (company_id, id)
 );
