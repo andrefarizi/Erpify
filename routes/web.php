@@ -11,6 +11,11 @@ use App\Http\Controllers\Dashboard\ProfileController;
 use App\Http\Controllers\Dashboard\SearchController;
 use App\Http\Controllers\Documents\AttachmentController;
 use App\Http\Controllers\Documents\DocumentController;
+use App\Http\Controllers\Finance\BillController;
+use App\Http\Controllers\Finance\CashController;
+use App\Http\Controllers\Finance\ClosingController;
+use App\Http\Controllers\Finance\JournalController;
+use App\Http\Controllers\Finance\ReconciliationController;
 use App\Http\Controllers\Masters\ImportController;
 use App\Http\Controllers\Masters\MasterController;
 use App\Http\Controllers\Reports\ReportController;
@@ -92,17 +97,36 @@ Route::middleware(['auth', 'tenant'])->group(function () {
     // Gudang
     Route::get('/stok', [StockController::class, 'index'])->name('stock');
     Route::get('/stok/{id}', [StockController::class, 'card'])->name('stock.card');
-    Route::get('/umur-stok', [ReportController::class, 'stockAging'])->name('stock.aging');
 
     // Kasir
     Route::get('/kasir', [CashierController::class, 'show'])->name('cashier');
     Route::post('/kasir', [CashierController::class, 'store']);
 
     // Keuangan
-    Route::get('/jurnal', [ReportController::class, 'journals'])->name('journals');
-    Route::get('/jurnal/{id}', [ReportController::class, 'journal'])->name('journals.show');
-    Route::get('/neraca-saldo', [ReportController::class, 'trialBalance'])->name('trial-balance');
+    Route::get('/{kind}', [BillController::class, 'index'])->whereIn('kind', ['hutang', 'piutang'])->name('bills');
+    Route::get('/{kind}/unduh', [BillController::class, 'export'])->whereIn('kind', ['hutang', 'piutang'])->name('bills.export');
+    Route::post('/hutang/bayar', [BillController::class, 'pay'])->name('bills.pay');
+    Route::post('/piutang/ingatkan', [BillController::class, 'remind'])->middleware('throttle:5,1')->name('bills.remind');
+    Route::get('/kas-bank', [CashController::class, 'index'])->name('cash');
+    Route::post('/kas-bank/pindah', [CashController::class, 'transfer'])->name('cash.transfer');
+    Route::get('/rekonsiliasi', [ReconciliationController::class, 'show'])->name('reconciliation');
+    Route::prefix('rekonsiliasi/{id}')->name('reconciliation.')->controller(ReconciliationController::class)->group(function () {
+        Route::post('/unggah', 'upload')->name('upload');
+        Route::post('/selesai', 'finish')->name('finish');
+        Route::post('/{mutation}/catat', 'book')->whereNumber('mutation')->name('book');
+        Route::post('/{mutation}/pasangkan', 'pair')->whereNumber('mutation')->name('pair');
+    });
+    Route::get('/jurnal', [JournalController::class, 'index'])->name('journals');
+    Route::get('/jurnal/{id}', [JournalController::class, 'show'])->name('journals.show');
     Route::get('/pemeriksaan-data', [ReportController::class, 'integrity'])->name('integrity');
+
+    // Laporan
+    Route::get('/laporan', [ReportController::class, 'index'])->name('reports');
+    Route::get('/laporan/tutup-buku', [ClosingController::class, 'show'])->name('closing');
+    Route::post('/laporan/tutup-buku', [ClosingController::class, 'close']);
+    Route::post('/laporan/tutup-buku/penyusutan', [ClosingController::class, 'depreciate'])->name('closing.depreciate');
+    Route::get('/laporan/{report}', [ReportController::class, 'show'])->name('reports.show');
+    Route::get('/laporan/{report}/unduh', [ReportController::class, 'export'])->name('reports.export');
 
     // Pengaturan
     Route::get('/perusahaan', [CompanyController::class, 'show'])->name('company');
