@@ -52,7 +52,7 @@ class PipelineSeeder extends Seeder
     {
         $today = Sample::today();
         $bank = DB::table('entries')->where(['type' => 'rekening', 'name' => 'Mandiri Penjualan'])->value('id');
-        $receipts = DB::table('records')->where(['type' => 'uang-masuk', 'status' => 'posted'])->where('data->rekening', 'Mandiri Penjualan')->where('doc_date', '>=', $today->copy()->subDays(8)->toDateString())->orderBy('doc_date')->get(['id', 'doc_date', 'party', 'amount']);
+        $receipts = DB::table('records')->where(['type' => 'uang-masuk', 'status' => 'posted'])->where('data->rekening', 'Mandiri Penjualan')->orderByDesc('number')->limit(4)->get(['id', 'doc_date', 'party', 'amount']);
         $rows = $receipts->map(fn ($r) => ['bank_id' => $bank, 'tx_date' => $r->doc_date, 'description' => 'TRSF '.mb_strtoupper($r->party), 'amount' => $r->amount, 'record_id' => $r->id, 'auto' => true])->all();
         foreach ([[2, 'BIAYA ADM', -15000], [2, 'BUNGA', 65000], [4, 'SETORAN TUNAI', 2800000]] as [$back, $text, $amount]) {
             $rows[] = ['bank_id' => $bank, 'tx_date' => $today->copy()->subDays($back)->toDateString(), 'description' => $text, 'amount' => $amount, 'record_id' => null, 'auto' => false];
