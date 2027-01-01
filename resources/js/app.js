@@ -2,6 +2,8 @@
 import './menu';
 import './dialog';
 import './submit';
+import './inputs';
 import './document-lines';
 import './stock-lines';
+import './approval-flow';
 import './cashier';
