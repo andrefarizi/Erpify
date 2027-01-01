@@ -54,21 +54,21 @@ final class Modules
         return $module === null ? $all : array_filter($all, fn (MasterType $m) => $m->module === $module);
     }
 
-    /** Modul yang dokumennya memakai hak akses per modul, misalnya produksi.create. */
-    public static function withRecords(): array
-    {
-        return array_filter(self::all(), fn ($m) => isset($m['records']));
-    }
-
-    /** Dipanggil sebagai pemilik database setelah modul baru ditambahkan. */
+    /**
+     * Dipanggil sebagai pemilik database setelah modul baru ditambahkan.
+     * Tiap jenis dokumen punya empat hak. Halaman dan data milik modul memakai hak modul, misalnya keuangan.view.
+     */
     public static function syncPermissions(string $connection): void
     {
         $codes = [];
-        foreach (array_keys(self::withRecords()) as $module) {
+        foreach (array_keys(self::all()) as $module) {
+            array_push($codes, "$module.view", "$module.create");
+        }
+        foreach (self::documents() as $doc) {
             foreach (['view', 'create', 'approve', 'void'] as $action) {
-                $codes[] = ['code' => "$module.$action"];
+                $codes[] = $doc->ability($action);
             }
         }
-        DB::connection($connection)->table('permissions')->insertOrIgnore($codes);
+        DB::connection($connection)->table('permissions')->insertOrIgnore(array_map(fn ($c) => ['code' => $c], array_unique($codes)));
     }
 }
