@@ -22,6 +22,7 @@ create table companies (
   id bigint generated always as identity primary key,
   code text not null unique,
   name text not null,
+  data jsonb not null default '{}', -- alamat, telepon, dan keterangan lain
   npwp text,
   books_closed_until date, -- tutup buku: transaksi bertanggal <= ini ditolak
   created_at timestamptz not null default now()
@@ -32,6 +33,8 @@ create table branches (
   company_id bigint not null default app_company_id() references companies,
   code text not null,
   name text not null,
+  is_active boolean not null default true,
+  data jsonb not null default '{}', -- alamat, telepon, dan keterangan lain
   unique (company_id, code),
   unique (company_id, id)
 );
@@ -45,9 +48,18 @@ create table users (
   password text not null,
   remember_token text,
   is_active boolean not null default true,
+  last_login_at timestamptz, -- kosong berarti undangannya belum dipakai
+  data jsonb not null default '{}',
   created_at timestamptz not null default now()
 );
 create unique index on users (lower(email));
+
+-- Tautan untuk membuat kata sandi, dipakai undangan dan lupa kata sandi. Diisi oleh Laravel.
+create table password_reset_tokens (
+  email text primary key,
+  token text not null,
+  created_at timestamp
+);
 
 create table permissions (code text primary key);
 
@@ -55,6 +67,8 @@ create table roles (
   id bigint generated always as identity primary key,
   company_id bigint not null default app_company_id() references companies,
   name text not null,
+  is_active boolean not null default true,
+  data jsonb not null default '{}', -- keterangan dan batas nilai persetujuan
   unique (company_id, name),
   unique (company_id, id)
 );
