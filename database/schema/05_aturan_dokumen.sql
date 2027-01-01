@@ -1,26 +1,29 @@
 -- Aturan semua dokumen: nomor, perubahan status, kunci, dan riwayat.
 
--- shortcut: format tetap TIPE/CABANG/TAHUN/BULAN/00001, buat tabel format bila ada perusahaan yang minta pola lain
+-- Polanya AWALAN/CABANG/TAHUN/BULAN/URUT. Awalan dan kapan urutannya mulai lagi bisa diatur di number_formats.
 create or replace function next_number(p_branch bigint, p_type text, p_date date) returns text
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   b branches;
   n bigint;
-  v_period text := to_char(p_date, 'YYYY/MM');
+  v_prefix text := p_type;
+  v_yearly boolean := false;
 begin
   select * into strict b from branches where id = p_branch;
+  select prefix, yearly into v_prefix, v_yearly from number_formats where company_id = b.company_id and doc_type = p_type;
   insert into document_sequences as s (company_id, branch_id, doc_type, period, last_number)
-  values (b.company_id, b.id, p_type, v_period, 1)
+  values (b.company_id, b.id, p_type, to_char(p_date, case when v_yearly then 'YYYY' else 'YYYY/MM' end), 1)
   on conflict (branch_id, doc_type, period) do update set last_number = s.last_number + 1
   returning s.last_number into n;
-  return format('%s/%s/%s/%s', p_type, b.code, v_period, lpad(n::text, greatest(5, length(n::text)), '0'));
+  return format('%s/%s/%s/%s', coalesce(v_prefix, p_type), b.code, to_char(p_date, 'YYYY/MM'), lpad(n::text, greatest(5, length(n::text)), '0'));
 end $$;
 
 -- Argumen trigger: prefix nomor, tabel baris. Tabel yang punya kolom prefix memakai isi kolom itu.
 create or replace function guard_document() returns trigger language plpgsql as $$
 declare
   has_lines boolean;
-  ignored text[] := '{status,void_date,void_reason}';
+  ignored text[] := '{status,stage,void_date,void_reason}';
+  nested boolean := pg_trigger_depth() > 1; -- diubah oleh posting dokumen lain, misalnya faktur yang dilunasi
 begin
   if tg_op = 'INSERT' then
     if new.status <> 'draft' or new.number is not null then
@@ -41,8 +44,12 @@ begin
     raise exception 'Nomor, tanggal, dan cabang dokumen % tidak bisa diubah', old.number;
   end if;
 
+  if not nested and to_jsonb(new)->>'paid' is distinct from to_jsonb(old)->>'paid' then
+    raise exception 'Jumlah yang sudah dibayar hanya berubah lewat dokumen pembayaran';
+  end if;
+
   if new.status = old.status then
-    if old.status <> 'draft' and new is distinct from old then
+    if old.status <> 'draft' and to_jsonb(new) - '{stage,paid}'::text[] is distinct from to_jsonb(old) - '{stage,paid}'::text[] then
       raise exception 'Dokumen % berstatus %, tidak bisa diedit', old.number, old.status;
     end if;
     return new;
@@ -51,11 +58,12 @@ begin
   if format('%s>%s', old.status, new.status) <> all (array[
     'draft>submitted', 'submitted>draft', 'submitted>approved', 'submitted>rejected', 'approved>void',
     'draft>posted', 'approved>posted', 'posted>void'
-  ]) then
+  ]) and not (nested and old.status = 'posted' and new.status = 'approved') then
     raise exception 'Status dokumen tidak bisa berubah dari % ke %', old.status, new.status;
   end if;
 
   if old.status <> 'draft' then
+    ignored := ignored || 'paid'::text;
     if to_jsonb(new) - ignored is distinct from to_jsonb(old) - ignored then
       raise exception 'Dokumen % berstatus %, tidak bisa diedit', old.number, old.status;
     end if;
