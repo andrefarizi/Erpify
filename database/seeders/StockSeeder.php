@@ -73,9 +73,10 @@ class StockSeeder extends Seeder
         }
         $this->requests(array_reverse($buying['permintaan']['rows']));
         $this->others();
+        $this->reservations();
         // Sembilan barang di bawah minimum, seperti di desain.
         DB::update('update products p set min_stock = greatest(1, floor(s.qty * 0.4)) from (select product_id, sum(qty) as qty from stock_balances group by 1) s where s.product_id = p.id and p.id > 30');
-        DB::update('update products p set min_stock = floor(s.qty) + 1 from (select product_id, sum(qty) as qty from stock_balances where qty > 60 and product_id > 30 group by 1 having count(*) = 1 order by 1 limit 6) s where s.product_id = p.id');
+        DB::update('update products p set min_stock = floor(s.qty) + 1 from (select product_id, sum(qty) as qty from stock_balances where qty > 60 and product_id > 30 group by 1 having count(*) filter (where qty > 0) = 1 order by 1 limit 6) s where s.product_id = p.id');
         SetTenant::use($this->company, $this->users['Hendra Lim']);
     }
 
@@ -208,10 +209,10 @@ class StockSeeder extends Seeder
     {
         $products = DB::table('products')->whereNotIn('id', fn ($q) => $q->from('stock_balances')->select('product_id'))->orderBy('id')->get(['id', 'price']);
         $account = DB::table('accounts')->where('code', '3200')->value('id');
+        $plan = []; // gudang => produk => jumlah dan nilai akhirnya
         foreach (['Gudang utama' => 3118400000, 'Gudang Belawan' => 781300000, 'Karantina' => 6500000] as $name => $target) {
             $left = $target - DB::table('stock_balances')->where('warehouse_id', $this->warehouses[$name])->sum('value');
             $chosen = $name === 'Gudang utama' ? $products : $products->nth($name === 'Karantina' ? 80 : 3);
-            $lines = [];
             $total = $left;
             $weight = $chosen->sum(fn ($p) => 6 + $p->id * 7 % 9);
             foreach ($chosen as $i => $p) {
@@ -219,11 +220,76 @@ class StockSeeder extends Seeder
                 $last = $i === $chosen->count() - 1;
                 $qty = max(1, round(($last ? $left : $total * (6 + $p->id * 7 % 9) / $weight) / $cost));
                 $value = $last ? round($left, 2) : $qty * $cost; // barang terakhir menampung sisa pembulatan
-                $lines[] = ['product_id' => $p->id, 'qty' => $qty, 'value' => $value];
+                $plan[$name][$p->id] = [$qty, $value];
                 $left -= $value;
             }
-            $this->document('stock_adjustments', 'Maria Simbolon', Sample::today()->startOfMonth()->subMonths(11), ['warehouse_id' => $this->warehouses[$name], 'account_id' => $account, 'reason' => 'Saldo awal', 'data' => []], $lines, ['submitted', 'approved', 'posted']);
         }
+        $moves = $this->shelving($plan);
+        foreach ($plan as $name => $lines) {
+            $this->document('stock_adjustments', 'Maria Simbolon', Sample::today()->startOfMonth()->subMonths(11), ['warehouse_id' => $this->warehouses[$name], 'account_id' => $account, 'reason' => 'Saldo awal', 'data' => []],
+                array_map(fn ($id, $l) => ['product_id' => $id, 'qty' => $l[0], 'value' => $l[1]], array_keys($lines), $lines), ['submitted', 'approved', 'posted']);
+        }
+        foreach (array_chunk($moves, 45) as $i => $lines) {
+            $this->transfer('Gudang Belawan', Sample::today()->startOfMonth()->subMonths(2)->addDays($i * 4), 'Maria Simbolon', $lines, ['submitted', 'approved', 'posted']);
+        }
+    }
+
+    /**
+     * Tujuh belas barang tidak pernah bergerak. Sisanya awalnya punya satu lebih di Belawan, lalu dipindah ke Gudang utama
+     * di bulan Oktober dan November. Nilai akhir tiap gudang tidak berubah karena harga pokoknya sama.
+     *
+     * @return list<array{product_id: int, qty: int}>
+     */
+    private function shelving(array &$plan): array
+    {
+        $main = array_map(fn ($l) => $l[1], array_slice($plan['Gudang utama'], 0, -1, true));
+        foreach ($plan['Gudang Belawan'] + $plan['Karantina'] as $id => $l) {
+            unset($main[$id]);
+        }
+        asort($main);
+        // Barang terakhir tiap gudang menampung sisa pembulatan, jadi harga pokoknya beda sendiri dan tidak dipindah. Yang cuma satu juga diam.
+        $last = array_unique([array_key_last($plan['Gudang utama']), array_key_last($plan['Gudang Belawan']), ...array_keys(array_filter($plan['Gudang utama'], fn ($l) => $l[0] < 2))]);
+        $main = array_diff_key($main, array_flip($last));
+        $count = 17 - count($last);
+        $left = 84100000 - array_sum(array_map(fn ($id) => ($plan['Gudang utama'][$id][1] ?? 0) + ($plan['Gudang Belawan'][$id][1] ?? 0), $last));
+        $start = collect(range(0, count($main) - $count))->sortBy(fn (int $i) => abs(array_sum(array_slice($main, $i, $count)) - $left))->first();
+        $idle = [...$last, ...array_slice(array_keys($main), $start, $count)];
+        $moves = [];
+        foreach ($plan['Gudang utama'] as $id => [$qty, $value]) {
+            if (in_array($id, $idle, true)) {
+                continue;
+            }
+            $cost = $value / $qty;
+            $plan['Gudang utama'][$id] = [$qty - 1, $value - $cost];
+            [$q, $v] = $plan['Gudang Belawan'][$id] ?? [0, 0];
+            $plan['Gudang Belawan'][$id] = [$q + 1, $v + $cost];
+            $moves[] = ['product_id' => $id, 'qty' => 1];
+        }
+
+        return $moves;
+    }
+
+    /** Pesanan yang belum dikirim memesan barang sebanyak yang tampil di halaman stok. Sisa nilainya dari barang lain yang stoknya banyak. */
+    private function reservations(): void
+    {
+        $plan = [['KOP-250' => [24, 'Pcs']], ['BRS-005' => [20, 'Sak'], 'KOP-1000' => [6, 'Pcs']], ['MNY-001' => [10, 'Botol'], 'GRM-500' => [40, 'Pcs']], ['CKL-200' => [12, 'Pcs']]];
+        $orders = DB::table('records as d')->where(['d.type' => 'pesanan-penjualan', 'd.status' => 'approved'])->whereNotExists(fn ($q) => $q->from('records as s')->where('s.type', 'surat-jalan')->whereIn('s.status', ['approved', 'posted'])->whereRaw("s.data->>'pesanan' = d.number"))
+            ->orderBy('d.id')->get(['d.id', 'd.amount']);
+        $others = DB::table('products as p')->join('stock_balances as s', 's.product_id', 'p.id')->where(['s.warehouse_id' => $this->warehouses['Gudang utama'], 'p.is_active' => true])->where('p.id', '>', 30)->orderByDesc('s.value')->orderBy('p.id')->limit(5 * $orders->count())->get(['p.sku', 'p.name', 'p.price', 'p.data']);
+        $names = DB::table('products')->pluck('name', 'sku');
+        DB::statement('alter table record_lines disable trigger user');
+        foreach ($orders as $i => $order) {
+            $line = fn (string $sku, string $name, float $qty, string $unit, float $price) => ['sku' => $sku, 'barang' => $name, 'jumlah' => $qty, 'satuan' => $unit, 'harga' => $price, 'total' => round($qty * $price, 2)];
+            $lines = array_map(fn ($sku, $l) => $line($sku, $names[$sku], $l[0], $l[1], (float) $this->products[$sku]->price), array_keys($plan[$i] ?? []), $plan[$i] ?? []);
+            $left = $order->amount / 1.11 - array_sum(array_column($lines, 'total'));
+            foreach ($others->slice($i * 5, 5) as $other) {
+                $qty = max(1, round($left / 5 / $other->price));
+                $lines[] = ['total' => round($left / 5, 2)] + $line($other->sku, $other->name, $qty, json_decode($other->data)->satuan_dasar ?? 'Pcs', round($left / 5 / $qty, 2));
+            }
+            DB::table('record_lines')->where('doc_id', $order->id)->delete();
+            DB::table('record_lines')->insert(array_map(fn ($l) => ['company_id' => $this->company, 'doc_id' => $order->id, 'data' => json_encode($l, JSON_UNESCAPED_UNICODE)], $lines));
+        }
+        DB::statement('alter table record_lines enable trigger user');
     }
 
     /** Permintaan terbaru dari data contoh, yang belum menjadi pesanan. */
